@@ -136,7 +136,12 @@ export async function renewLease(actor: Actor, leaseId: number, input: { end: st
 
 /** End an assignment (3.6). Today or earlier ends it now; a later date ends it on that date (lease-ending job). */
 export async function endLease(actor: Actor, leaseId: number, input: { effective: string; reason: string; notes?: string }) {
-  return tx(async (c) => {
+  return tx((c) => endLeaseIn(c, actor, leaseId, input));
+}
+
+/** End Assignment inside an open transaction (03 3.6). Termination (10.6) passes `terminated`. */
+export async function endLeaseIn(c: PoolClient, actor: Actor, leaseId: number, input: { effective: string; reason: string; notes?: string }, finalStatus: "ended" | "terminated" = "ended") {
+  {
     const l = (await c.query<{ id: number; unit_code: string; vendor_id: string; start_date: string; end_date: string; status: string }>(
       "SELECT id, unit_code, vendor_id, start_date, end_date, status FROM leases WHERE id = $1 FOR UPDATE", [leaseId])).rows[0];
     if (!l || !["active", "conditional", "ending"].includes(l.status)) throw new LeaseError("Lease already ended", "Refresh the page to see its current state.", 409);
@@ -144,14 +149,14 @@ export async function endLease(actor: Actor, leaseId: number, input: { effective
     const endDate = input.effective <= l.start_date ? addDays(l.start_date, 1) : input.effective; // CHECK end_date > start_date
     const now = input.effective <= todayISO();
     await c.query("UPDATE leases SET end_date = $2, end_reason = $3, status = $4 WHERE id = $1",
-      [l.id, endDate, input.reason, now ? "ended" : "ending"]);
+      [l.id, endDate, input.reason, now ? finalStatus : "ending"]);
     if (now) await c.query("UPDATE units SET status = 'available' WHERE code = $1 AND status = 'occupied'", [l.unit_code]);
     const { balance } = await vendorBalance(l.vendor_id, c);
     await audit({
       actorId: actor.userId, action: "LEASE_ENDED", entity: `Lease ${l.id} · Unit ${l.unit_code}`, ip: actor.ip,
       before: { status: l.status, end: l.end_date },
-      after: { status: now ? "ended" : "ending", effective: input.effective, reason: input.reason, notes: input.notes || undefined, balance_left: Number(balance), unit: now ? "available" : "occupied until effective date" },
+      after: { status: now ? finalStatus : "ending", effective: input.effective, reason: input.reason, notes: input.notes || undefined, balance_left: Number(balance), unit: now ? "available" : "occupied until effective date" },
     }, c);
     return { unit: l.unit_code, endedNow: now, balance };
-  });
+  }
 }

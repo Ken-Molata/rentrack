@@ -119,3 +119,27 @@ Run: `npx playwright test --trace off` from a fresh database (76 e2e tests acros
 | M6-7 | Pass | rey submits a proof through the form (hold paused); with the deadline past, finance rejects ("Choose a reason." first) and the hold becomes Holding with 24 hours left; `RESERVATION_HOLD_RESUMED` logged; rey's card shows the countdown again |
 
 Extra checks: vendors get 403 on proof decisions, reservations and the finance page; Compliance gets 403 on proof decisions; the finance detail opens an uploaded receipt through a 5-minute signed link. Screens checked visually against Payments-Proofs (AR) and Proofs-Reservations (AS).
+
+## M7. Violations and standing
+
+Run: `npx playwright test --trace off` from a fresh database (91 e2e tests across M0–M7 pass together). 22 unit tests pass; typecheck clean.
+
+| ID | Result | Evidence |
+|---|---|---|
+| M7-1 | Pass | As Property Manager, John's Coffee (V-104) shows "3 of 4" and "Suspension recommended" with a Suspend vendor button |
+| M7-2 | Pass | A 5-character description shows "Describe what happened in at least 10 characters."; no violation saved |
+| M7-3 | Pass | Suspended with a reason; juan sees the suspended banner and opens My Ledger and Permit Compliance (200); a contact change returns 403; Front Desk shows "Access: suspended" |
+| M7-4 | Pass | Admin records a 4th violation, then Terminate and ban (disabled until TERMINATE is typed exactly). Lease Terminated, Unit 104 Available, user Banned, ban row with all 7 identity fields, no live sessions, juan's open session is sent to login |
+| M7-5 | Pass | The registry check reports blocked and the submit returns 422 "We can't accept this online. Please visit the property office with your valid ID."; "banned" appears nowhere |
+| M7-6 | Pass | bea's My Standing shows Boutique 7, "1 of 4", the expired-permit violation Under dispute |
+| M7-7 | Pass | PM removes it with a reason; status Removed and still listed; bea notified "Violation removed" |
+| M7-8 | Pass | The Nov 11 late payment shows "dispute window closed" and no Dispute button |
+| M7-9 | Pass | A 2nd violation for V-205 sends lito to My Standing from every page; the API answers "Acknowledge first"; I acknowledge stores the time and logs `FINAL_WARNING_ACKNOWLEDGED` |
+| M7-10 | Pass | System Health lists 8 counters; Access denied's Log entries opens its audit rows |
+| M7-11 | Pass | The Final warning dialog lists both violations with "can be disputed for 7 more days" or "dispute window closed"; no Dispute buttons until acknowledged |
+| M7-12 | Pass | Info banner "Final warning acknowledged …" explaining the Dispute button and the 7 days; standing tile "Acknowledged …" |
+| M7-13 | Pass | 5 characters: "Write at least 10 characters."; photo.heic: "photo.heic can't be used. Attach a PDF, PNG or JPEG."; no dispute saved |
+| M7-14 | Pass | Toast "Dispute sent"; Under dispute; count back to 1 of 4; My dispute shows the 3 steps, "decision due by", Waiting, the text and trap-photo.png |
+| M7-15 | Pass | PM upholds; lito notified "Violation upheld"; My dispute shows Upheld with the reason; no Dispute button; no second acknowledgment asked |
+
+Extra checks: vendors get 403 on the violations page, suspend and dispute decisions; Compliance gets 403 on suspend; the Property Manager gets 403 on terminate and settings. Screens checked visually: Violations (AK), My Standing (AL), System Health (AM), Settings (AN), Front Desk (AG).

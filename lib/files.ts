@@ -37,14 +37,14 @@ const secret = () => process.env.SESSION_SECRET || "dev-secret";
 
 /** Signed link to a stored file, valid for 5 minutes (screen AJ "Signed link · expires in 5 minutes"). */
 // `kind` keeps a document link from opening a permit with the same number, and the other way round.
-export type FileKind = "doc" | "permit" | "proof";
-const ROUTE: Record<FileKind, string> = { doc: "/api/files", permit: "/api/permit-files", proof: "/api/proof-files" };
+export type FileKind = "doc" | "permit" | "proof" | "violation" | "dispute";
+const ROUTE: Record<FileKind, string> = { doc: "/api/files", permit: "/api/permit-files", proof: "/api/proof-files", violation: "/api/violation-files", dispute: "/api/violation-files" };
 const payload = (kind: FileKind, id: number, exp: number | string) => (kind === "doc" ? `${id}.${exp}` : `${kind}:${id}.${exp}`);
 
 export function signedFileUrl(docId: number, now = Date.now(), kind: FileKind = "doc") {
   const exp = Math.floor(now / 1000) + 300;
   const sig = createHmac("sha256", secret()).update(payload(kind, docId, exp)).digest("hex").slice(0, 32);
-  return `${ROUTE[kind]}/${docId}?exp=${exp}&sig=${sig}`;
+  return `${ROUTE[kind]}/${docId}?${kind === "violation" || kind === "dispute" ? `k=${kind === "dispute" ? "dispute" : "photo"}&` : ""}exp=${exp}&sig=${sig}`;
 }
 
 export function checkSignature(docId: number, exp: string | null, sig: string | null, kind: FileKind = "doc") {

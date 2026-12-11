@@ -30,6 +30,9 @@ export async function AppShell({ user, active, children }: { user: SessionUser; 
     [user.userId],
   );
   const idleMinutes = await setting("idle_timeout_minutes");
+  // 10.5 step 4: a suspended vendor sees why most actions are disabled (screen AO, vendor portal banners).
+  const suspended = user.role === "vendor" && user.vendorId
+    ? (await q1<{ standing: string }>("SELECT standing FROM vendors WHERE id = $1", [user.vendorId]))?.standing === "suspended" : false;
   const isVendor = user.role === "vendor";
   const display = isVendor && user.businessName ? user.businessName : shortName(user.fullName);
   const subtitle = isVendor ? `${user.vendorId} · Vendor` : ROLE_LABEL[user.role];
@@ -73,7 +76,10 @@ export async function AppShell({ user, active, children }: { user: SessionUser; 
             notifHref={notifHref} profileHref={profileHref} idleMinutes={idleMinutes}
           />
         </header>
-        <main className="content">{children}</main>
+        <main className="content">
+          {suspended && <div className="alert a-error" role="status" data-banner="suspended"><Icon name="lock" /><div><b>Your account is suspended</b>You can view your ledger, pay and upload a permit. Contact the property office to resolve the suspension.</div></div>}
+          {children}
+        </main>
       </div>
     </div>
   );

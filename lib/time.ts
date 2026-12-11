@@ -163,3 +163,15 @@ export function stampLabel(v: TimeInput, now: TimeInput = Date.now()): string {
   const n = calendarDays(v, now);
   return n === 0 ? `Today ${clock(v)}` : n === 1 ? `Yesterday ${clock(v)}` : n === -1 ? `Tomorrow ${clock(v)}` : `${shortDate(v, now)}, ${clock(v)}`;
 }
+
+/** Screen AK date suffix: "today", "1 day ago", "4 days ago" (Manila calendar days). */
+export function daysAgoLabel(v: TimeInput, now: TimeInput = Date.now()): string {
+  const n = dayIndex(now) - dayIndex(v);
+  return n <= 0 ? "today" : `${plural(n, "day")} ago`;
+}
+
+/** Dispute decision timing (03 10.8 step 3): "decide within 4 days", "decide today", "decision overdue by 2 days". */
+export function decideLabel(filedAt: TimeInput, now: TimeInput = Date.now(), days = 7): string {
+  const n = dayIndex(filedAt) + days - dayIndex(now);
+  return n > 0 ? `decide within ${plural(n, "day")}` : n === 0 ? "decide today" : `decision overdue by ${plural(-n, "day")}`;
+}

@@ -7,6 +7,10 @@ import { q1 } from "./db";
 import { notifyRole } from "./notify";
 import { canOpen, ROLE_LABEL, type Role } from "./rbac";
 import { clientIp, readSession, touch, type SessionUser } from "./session";
+import { mustAcknowledge } from "./violations";
+
+/** API paths a vendor can use before acknowledging a final warning. */
+const ACK_FREE = ["/api/standing", "/api/auth", "/portal/standing"];
 
 const ACCESS_DENIED_ALERT_AT = 5; // per user per day (03 10.9)
 
@@ -39,6 +43,10 @@ export async function requirePage(path: string, roles?: Role[]): Promise<Session
     await logAccessDenied(user, path);
     forbidden();
   }
+  // 10.4 step 3: a vendor with an unacknowledged final warning can only open My Standing until they acknowledge.
+  if (user.role === "vendor" && user.vendorId && path !== "/portal/standing" && await mustAcknowledge(user.vendorId)) {
+    redirect("/portal/standing");
+  }
   await touch(user.sessionId);
   return user;
 }
@@ -56,6 +64,9 @@ export async function requireApi(req: Request, opts: { roles?: Role[]; path?: st
   if (!ok) {
     await logAccessDenied(user, path);
     return { error: deniedJson(user.role, path) };
+  }
+  if (user.role === "vendor" && user.vendorId && !ACK_FREE.some((p) => path.startsWith(p)) && await mustAcknowledge(user.vendorId)) {
+    return { error: NextResponse.json({ title: "Acknowledge first", error: "Press I acknowledge on your final warning first." }, { status: 403 }) };
   }
   await touch(user.sessionId);
   return { user };
