@@ -235,7 +235,7 @@ export function ApplyClient(props: {
             const isOk = u?.state === "ok", failed = u?.state === "err", busy = u?.state === "uploading";
             return (
               <div key={d.k} style={{ display: "contents" }}>
-              {optHead && <p className="flabel" style={{ marginTop: 8 }}>Optional</p>}
+              {optHead && <p className="flabel" style={{ marginTop: 8 }}>Supporting documents (not required)</p>}
               <div data-doc={d.k} style={{ display: "flex", flexDirection: "column", gap: 8, padding: "10px 14px", border: `1px solid ${isOk ? "#BBF7D0" : failed ? "#FECACA" : "#E2E8F0"}`, borderRadius: 12, background: isOk ? "#F0FDF4" : failed ? "#FEF2F2" : "#fff" }}>
                 <div style={{ display: "flex", gap: 14, alignItems: "center", flexWrap: "wrap" }}>
                   <span className={`ico ${isOk ? "ico-green" : failed ? "ico-red" : "ico-slate"}`} style={{ width: 30, height: 30 }}><Icon name={isOk ? "tick" : "file"} size="sm" /></span>
@@ -264,7 +264,7 @@ export function ApplyClient(props: {
               </div>
             );
           })}
-          <p className="small muted">The business owner must apply in person or online. Representatives can&apos;t apply for the owner.</p>
+          <p className="small muted">Applications must be submitted by the business owner. Applications filed by a representative are not accepted.</p>
           {footer(go(4))}
         </section>
       )}

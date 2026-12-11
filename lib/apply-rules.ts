@@ -79,8 +79,8 @@ export function docList(f: Pick<ApplyForm, "ptype" | "reg" | "btype" | "idtype" 
     { k: "id", docType: "government_id", label: "Government-issued ID, front and back", hint: `${f.idtype} · all four corners visible`, req: true },
     { k: "selfie", docType: "selfie_with_id", label: "Selfie holding the same ID", hint: "Face and ID both clear", req: true },
     { k: "reg", docType: f.reg.toLowerCase(), label: `${f.reg} registration certificate`, hint: "Business name and owner must match step 2", req: true },
-    { k: "bir", docType: "bir_2303", label: "BIR Certificate of Registration (Form 2303)", hint: "Optional. Upload it if you have it", req: false },
-    { k: "brgy", docType: "barangay_clearance", label: "Barangay Business Clearance", hint: "Optional. Upload it if you have it", req: false },
+    { k: "bir", docType: "bir_2303", label: "BIR Certificate of Registration (Form 2303)", hint: "Not required. Submit if available.", req: false },
+    { k: "brgy", docType: "barangay_clearance", label: "Barangay Business Clearance", hint: "Not required. Submit if available.", req: false },
     {
       k: "permit", docType: "business_permit", label: "Mayor's or Business Permit", isPermit: true, req: !later,
       hint: later
