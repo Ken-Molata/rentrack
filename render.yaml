@@ -1,0 +1,26 @@
+# Render Blueprint: one free web service. The database is a free Neon Postgres (paste its connection string
+# as DATABASE_URL when Render asks). Daily jobs run from GitHub Actions (.github/workflows/jobs.yml).
+services:
+  - type: web
+    name: renttrack
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start:prod
+    healthCheckPath: /login
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: TZ
+        value: Asia/Manila
+      - key: JOBS_ENABLED
+        value: "false"
+      - key: MAX_UPLOAD_MB
+        value: "5"
+      - key: OCR_ENABLED
+        value: "false"
+      - key: NODE_VERSION
+        value: "22"

@@ -25,7 +25,9 @@
     "job:permit-expiry": "tsx --env-file=.env jobs/scheduler.ts once permit-expiry",
     "job:permit-reminders": "tsx --env-file=.env jobs/scheduler.ts once permit-reminders",
     "job:violations": "tsx --env-file=.env jobs/scheduler.ts once violations",
-    "job:holds": "tsx --env-file=.env jobs/scheduler.ts once holds"
+    "job:holds": "tsx --env-file=.env jobs/scheduler.ts once holds",
+    "start:prod": "tsx scripts/db-init.ts && next start -p ${PORT:-3000}",
+    "job:ci": "tsx jobs/scheduler.ts once"
   },
   "author": "",
   "license": "ISC",

@@ -10,11 +10,16 @@ types.setTypeParser(1082, (v: string) => v);
 // NUMERIC stays a string (money); bigint counts become numbers.
 types.setTypeParser(20, (v: string) => Number(v));
 
+/** DATABASE_URL without `channel_binding`, which Neon adds to its strings but node-postgres does not use. */
+export function dbUrl(raw = process.env.DATABASE_URL) {
+  return raw ? raw.replace(/([?&])channel_binding=[^&]*&?/, "$1").replace(/[?&]$/, "") : raw;
+}
+
 const g = globalThis as unknown as { __rtPool?: Pool };
 export const pool =
   g.__rtPool ??
   new Pool({
-    connectionString: process.env.DATABASE_URL,
+    connectionString: dbUrl(),
     options: "-c timezone=Asia/Manila",
     max: 10,
   });

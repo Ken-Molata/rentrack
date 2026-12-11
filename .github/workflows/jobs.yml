@@ -1,0 +1,31 @@
+# Scheduled jobs for the deployed app (01 section 8), run against the Neon database.
+# Needs the repository secret DATABASE_URL (Settings > Secrets and variables > Actions).
+# GitHub schedules are in UTC: 18:00 UTC is 2:00 AM in Manila.
+name: Scheduled jobs
+on:
+  schedule:
+    - cron: "0 18 * * *"   # nightly: every daily job, 2:00 AM Manila
+    - cron: "7 * * * *"    # hourly: release unit holds whose deadline passed
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "Job to run (blank = all daily jobs)"
+        required: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      TZ: Asia/Manila
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --ignore-scripts
+      - name: Run jobs
+        run: |
+          if [ -n "${{ github.event.inputs.job }}" ]; then LIST="${{ github.event.inputs.job }}"
+          elif [ "${{ github.event.schedule }}" = "7 * * * *" ]; then LIST="holds sessions"
+          else LIST="sessions lease-ending overdue payment-reminders permit-expiry permit-reminders violations holds"; fi
+          for j in $LIST; do echo "== $j"; npm run -s job:ci -- "$j"; done

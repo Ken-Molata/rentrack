@@ -121,6 +121,7 @@ spec go in `08-KNOWN-GAPS-AND-DECISIONS.md` instead.
 | 2026-12-11 | Phone layout | Below 700 px the vendor portal uses Vendor-Mobile's layout: dark header with Open menu (a drawer with the full menu), RentTrack and the bell; a bottom bar with Home, Ledger, Permits, Log out; the dashboard switches to the phone cards. Other portal pages keep their content in one column; wide tables scroll sideways inside their card. Staff pages are not redesigned for phones. | `03` 7 intro; only the dashboard has a phone design. | G (mobile) |
 | 2026-12-11 | Staff notification panel | The Reminder rules panel on screen S is read-only; "Edit in Settings →" shows for the System Administrator only, the one role that can open Settings. | Screen S, RBAC. | S |
 | 2026-12-11 | No ban override | Team decision: the System Administrator override for assigning a banned vendor (`03` 10.6 step 4) is not built. A banned vendor can never be assigned a unit. | Team asked to keep the scope small. | AK |
+| 2026-12-11 | Deployment | Render free web service (`render.yaml`) + Neon free Postgres. First start loads the seed only into an empty database, then applies migrations. Jobs run from GitHub Actions instead of the in-app scheduler (the free service sleeps): daily jobs at 2:00 AM Manila, the hold release hourly instead of every 5 minutes to stay inside the free Actions minutes. Neon must use the direct (unpooled) connection because the app sets the Manila time zone at connect. | `01` section 2: free and hosted; user chose Render + Neon. | — |
 
 ## Schema changes after the seed
 

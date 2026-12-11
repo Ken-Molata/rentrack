@@ -49,3 +49,11 @@ Results per milestone: `docs/TEST-RESULTS.md`.
 | M7 Violations and standing | Done |
 | M8 Vendor portal and notifications | Done |
 | M9 to M11 | Not started. Every route already exists with its role check and a placeholder body. |
+
+## Deploy (free): Render + Neon
+
+1. Neon: create a project (region Singapore, "Just Postgres"). Copy the connection string with **Connection pooling turned off** (the host must not contain `-pooler`).
+2. Render: New → Blueprint → this repository. Paste the Neon string as `DATABASE_URL`. On its first start the app loads the demo seed into the empty database (`scripts/db-init.ts`); later starts only apply new migrations and never reset data.
+3. GitHub: Settings → Secrets and variables → Actions → New secret `DATABASE_URL` (same string). `.github/workflows/jobs.yml` runs the daily jobs at 2:00 AM Manila and releases expired holds hourly. Run one by hand from the Actions tab (Run workflow).
+
+The free Render service sleeps after 15 minutes without visitors; the first visit after that takes about a minute.
