@@ -9,5 +9,8 @@ export default defineConfig({
     baseURL: process.env.APP_URL ?? "http://localhost:3000",
     timezoneId: "Asia/Manila",
     trace: "off",
+    // The selfie step uses the camera only: give the browser a fake camera.
+    permissions: ["camera"],
+    launchOptions: { args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"] },
   },
 });

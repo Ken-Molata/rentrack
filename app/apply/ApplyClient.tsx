@@ -3,6 +3,7 @@
 // the server runs on submit (lib/apply-rules). Registry matches come from /api/apply/check.
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { SelfieCamera } from "./SelfieCamera";
 import { Icon } from "@/components/Icon";
 import {
   applyErrors, applyPasswordRules, BUSINESS_TYPES, docList, fileProblem, ID_TYPES, NO_HIT, OK_MSG, PERMIT_TYPES, REGISTRATIONS, STEP_KEYS,
@@ -37,6 +38,7 @@ export function ApplyClient(props: {
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState<string | null>(null);
   const [failMsg, setFailMsg] = useState("");
+  const [cam, setCam] = useState(false);
   const fileRefs = useRef<Partial<Record<DocKey, HTMLInputElement | null>>>({});
 
   // Registry check: debounced, against the server (03 10.11 steps 1 to 5).
@@ -252,7 +254,7 @@ export function ApplyClient(props: {
                       <div key={p.k} data-doc={p.k} style={{ display: "flex", flexDirection: "column", gap: 6, marginLeft: 44, paddingTop: 8, borderTop: "1px solid #E2E8F0", opacity: locked ? 0.55 : 1 }}>
                         <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
                           <span className={`step-dot ${pOk ? "done" : ""}`} style={{ width: 24, height: 24, borderRadius: 999, display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: 12, fontWeight: 600, background: pOk ? "#16A34A" : "#E2E8F0", color: pOk ? "#fff" : "#475569" }}>{pOk ? <Icon name="tick" size="sm" /> : n + 1}</span>
-                          <div style={{ flex: 1, minWidth: 180 }}><b style={{ color: "#1E293B", display: "block", fontSize: 13 }}>Step {n + 1} of {g.length}: {p.label}</b><span className="small muted">{locked ? `Upload the ${g[n - 1].label.toLowerCase()} first` : p.hint}</span></div>
+                          <div style={{ flex: 1, minWidth: 180 }}><b style={{ color: "#1E293B", display: "block", fontSize: 13 }}>Step {n + 1} of {g.length}: {p.label}</b><span className="small muted">{locked ? "Upload the front of the ID first" : p.hint}</span></div>
                           {(pFail || pBusy) && <span className={`badge ${pFail ? "b-red" : "b-gray"}`}><span className="dot" />{pFail ? "Upload failed" : "Uploading…"}</span>}
                           <input ref={(el) => { fileRefs.current[p.k] = el; }} type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg" hidden aria-label={`File for ${p.label}`}
                             onChange={(e) => { const file = e.target.files?.[0]; e.target.value = ""; if (file) void pick(p.k, file); }} />
@@ -275,9 +277,13 @@ export function ApplyClient(props: {
                   <span className={`ico ${isOk ? "ico-green" : failed ? "ico-red" : "ico-slate"}`} style={{ width: 30, height: 30 }}><Icon name={isOk ? "tick" : "file"} size="sm" /></span>
                   <div style={{ flex: 1, minWidth: 220 }}><b style={{ color: "#1E293B", display: "block", fontSize: 14 }}>{d.label}{d.req && <span className="req">*</span>}</b><span className="small muted">{d.hint}</span></div>
                   {(isOk || failed || busy) && <span className={`badge ${isOk ? "b-green" : failed ? "b-red" : "b-gray"}`}><span className="dot" />{isOk ? "Uploaded" : failed ? "Upload failed" : "Uploading…"}</span>}
-                  <input ref={(el) => { fileRefs.current[d.k] = el; }} type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg" hidden aria-label={`File for ${d.label}`}
-                    onChange={(e) => { const file = e.target.files?.[0]; e.target.value = ""; if (file) void pick(d.k, file); }} />
-                  <button className="btn btn-secondary btn-sm" type="button" disabled={busy} onClick={() => fileRefs.current[d.k]?.click()}><Icon name="upload" size="sm" />{isOk ? "Replace" : failed ? "Try again" : "Upload"}</button>
+                  {d.k === "selfie"
+                    ? <button className="btn btn-secondary btn-sm" type="button" disabled={busy} onClick={() => setCam(true)}><Icon name="camera" size="sm" />{isOk ? "Retake selfie" : failed ? "Try again" : "Take selfie"}</button>
+                    : <>
+                        <input ref={(el) => { fileRefs.current[d.k] = el; }} type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg" hidden aria-label={`File for ${d.label}`}
+                          onChange={(e) => { const file = e.target.files?.[0]; e.target.value = ""; if (file) void pick(d.k, file); }} />
+                        <button className="btn btn-secondary btn-sm" type="button" disabled={busy} onClick={() => fileRefs.current[d.k]?.click()}><Icon name="upload" size="sm" />{isOk ? "Replace" : failed ? "Try again" : "Upload"}</button>
+                      </>}
                 </div>
                 {failed && <span className="err"><Icon name="xcircle" size="sm" />{u!.err}</span>}
                 {isOk && <span className="okmsg"><Icon name="tick" size="sm" />{u!.name} · PDF, PNG or JPEG under {maxMb} MB · checks passed</span>}
@@ -298,6 +304,7 @@ export function ApplyClient(props: {
               </div>
             );
           })}
+          {cam && <SelfieCamera onClose={() => setCam(false)} onPhoto={(file) => void pick("selfie", file)} />}
           <p className="small muted">Applications must be submitted by the business owner. Applications filed by a representative are not accepted.</p>
           {footer(go(4))}
         </section>

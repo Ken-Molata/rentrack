@@ -117,11 +117,18 @@ test("5.6 full application: submit, reference issued, logged in, In review", asy
   await step1(page);
   await step2(page);
   await page.getByRole("button", { name: "Continue" }).click();
-  for (const [label, f] of [["Front of ID", png("national_id.png")], ["Back of ID", png("id_back.png")], ["Selfie", png("selfie.png")],
+  for (const [label, f] of [["Front of ID", png("national_id.png")], ["Back of ID", png("id_back.png")],
     ["DTI registration certificate", pdf("dti.pdf")], ["BIR Certificate of Registration (Form 2303)", pdf("bir.pdf")],
     ["Barangay Business Clearance", png("brgy.png")], ["Mayor's or Business Permit", pdf("permit.pdf")], ["Sanitary Permit", pdf("sanitary.pdf")]] as const) {
     await page.getByLabel(`File for ${label}`).setInputFiles(f);
   }
+  // The selfie can only be taken with the camera: there is no file picker for it.
+  await expect(page.getByLabel("File for Selfie")).toHaveCount(0);
+  await page.getByRole("button", { name: "Take selfie" }).click();
+  const cam = page.getByRole("dialog", { name: "Take a selfie" });
+  await cam.getByRole("button", { name: "Take photo" }).click();
+  await cam.getByRole("button", { name: "Use photo" }).click();
+  await expect(page.locator("[data-doc='selfie']")).toContainText("checks passed");
   await expect(page.getByText("5 of 5 required uploaded")).toBeVisible();
   await page.locator("#ap-pno").fill("NC-BP-DEMO-2101");
   await page.locator("#ap-pexp").fill("2027-12-31");
