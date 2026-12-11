@@ -36,14 +36,14 @@ function Preview({ d, idUrl }: { d: ClientDoc; idUrl: string | null }) {
     return (
       <>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: 10 }}>
-          {[{ u: idUrl, t: "ID photo", s: "From the uploaded ID" }, { u: d.url, t: "Selfie with ID", s: "Taken by the applicant" }].map((x) => (
+          {[{ u: idUrl, t: "ID photo", s: "From the uploaded ID" }, { u: d.url, t: "Selfie", s: "Taken by the applicant" }].map((x) => (
             <div key={x.t} style={{ display: "flex", flexDirection: "column", gap: 6 }}>
               {x.u ? img(x.u, x.t) : <div style={{ width: "100%", aspectRatio: "3 / 4", borderRadius: 12, background: "#E2E8F0", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, color: "#64748B" }}>{x.t}</div>}
               <span className="small muted" style={{ textAlign: "center" }}>{x.s}</span>
             </div>
           ))}
         </div>
-        <span className="small muted">Side by side for the face check. Compare face shape, eyes, nose and ears, and make sure the card in the selfie is the uploaded ID.</span>
+        <span className="small muted">Side by side for the face check. Compare face shape, eyes, nose and ears.</span>
       </>
     );
   }

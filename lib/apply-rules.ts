@@ -69,15 +69,16 @@ export function adultCutoff(today: string) {
   return `${Number(y) - 18}-${m}-${d}`;
 }
 
-export type DocKey = "id" | "selfie" | "reg" | "bir" | "brgy" | "permit" | "sanitary" | "auth";
-export type DocSpec = { k: DocKey; docType: string; label: string; hint: string; req: boolean; isPermit?: boolean };
+export type DocKey = "id" | "idback" | "selfie" | "reg" | "bir" | "brgy" | "permit" | "sanitary" | "auth";
+export type DocSpec = { k: DocKey; docType: string; label: string; hint: string; req: boolean; isPermit?: boolean; partOf?: DocKey };
 
 /** The documents an application needs (03 5.6 step 8), in the order screen AH lists them. */
 export function docList(f: Pick<ApplyForm, "ptype" | "reg" | "btype" | "idtype" | "biz" | "name">): DocSpec[] {
   const later = f.ptype === "later";
   const l: DocSpec[] = [
-    { k: "id", docType: "government_id", label: "Government-issued ID, front and back", hint: `${f.idtype} · all four corners visible`, req: true },
-    { k: "selfie", docType: "selfie_with_id", label: "Selfie holding the same ID", hint: "Face and ID both clear", req: true },
+    { k: "id", docType: "government_id", label: "Front of ID", hint: `${f.idtype} · all four corners visible`, req: true },
+    { k: "idback", docType: "government_id_back", label: "Back of ID", hint: "Same card · all four corners visible", req: true, partOf: "id" },
+    { k: "selfie", docType: "selfie_with_id", label: "Selfie", hint: "Your face only, clear and well lit. No hat or sunglasses.", req: true },
     { k: "reg", docType: f.reg.toLowerCase(), label: `${f.reg} registration certificate`, hint: "Business name and owner must match step 2", req: true },
     { k: "bir", docType: "bir_2303", label: "BIR Certificate of Registration (Form 2303)", hint: "Not required. Submit if available.", req: false },
     { k: "brgy", docType: "barangay_clearance", label: "Barangay Business Clearance", hint: "Not required. Submit if available.", req: false },

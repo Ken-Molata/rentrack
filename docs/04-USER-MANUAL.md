@@ -271,8 +271,8 @@ Every night RentTrack checks all permit dates. It reminds vendors 30, 7, and 1 d
 
 | Requirement | Who submits it | What staff check |
 | --- | --- | --- |
-| Valid government-issued ID, front and back (for example PhilSys National ID, passport, driver's license, UMID, or PRC ID) | Business owner | Clear photo, name and birthdate match the application, not expired |
-| Selfie holding the same ID | Business owner | The face matches the ID photo |
+| Valid government-issued ID, uploaded in two steps: front, then back (for example PhilSys National ID, passport, driver's license, UMID, or PRC ID) | Business owner | Clear photo, name and birthdate match the application, not expired |
+| Selfie (face only) | Business owner | The face matches the ID photo |
 | DTI Certificate of Business Name Registration (sole proprietor), SEC registration (partnership or corporation), or CDA registration (cooperative) | All applicants | Business name and owner match the application |
 | BIR Certificate of Registration (Form 2303) | Optional | TIN and business name match |
 | Barangay Business Clearance | Optional | Issued for the current year |

@@ -80,8 +80,10 @@ export function ApplyClient(props: {
   const go = (to: number) => () => { if (!bad.length && !regBusy) { setStep(to); window.scrollTo(0, 0); } };
 
   const docs = docList(f);
-  const req = docs.filter((d) => d.req);
-  const upN = req.filter((d) => up[d.k]?.state === "ok").length;
+  // The ID is one item uploaded in two parts (front, then back); the counter counts items.
+  const items = docs.filter((d) => !d.partOf).map((d) => [d, ...docs.filter((x) => x.partOf === d.k)]);
+  const req = items.filter((g) => g[0].req);
+  const upN = req.filter((g) => g.every((d) => up[d.k]?.state === "ok")).length;
 
   const pick = useCallback(async (k: DocKey, file: File) => {
     const tries = (up[k]?.tries ?? 0) + 1;
@@ -229,9 +231,41 @@ export function ApplyClient(props: {
             <div><h2>3. Upload your documents</h2><p className="small muted" style={{ marginTop: 4 }}>PDF, PNG or JPEG, up to {maxMb} MB each. Each file is checked the moment you upload it.</p></div>
             <span className={`badge ${upN === req.length ? "b-green" : "b-yellow"}`}>{upN} of {req.length} required uploaded</span>
           </div>
-          {docs.map((d, i) => {
+          {items.map((g, i) => {
+            const d = g[0];
             const u = up[d.k];
-            const optHead = !d.req && (i === 0 || docs[i - 1].req);
+            const optHead = !d.req && (i === 0 || items[i - 1][0].req);
+            if (g.length > 1) {
+              const doneAll = g.every((x) => up[x.k]?.state === "ok");
+              return (
+                <div key={d.k} data-doc="idcard" style={{ display: "flex", flexDirection: "column", gap: 10, padding: "10px 14px", border: `1px solid ${doneAll ? "#BBF7D0" : "#E2E8F0"}`, borderRadius: 12, background: doneAll ? "#F0FDF4" : "#fff" }}>
+                  <div style={{ display: "flex", gap: 14, alignItems: "center" }}>
+                    <span className={`ico ${doneAll ? "ico-green" : "ico-slate"}`} style={{ width: 30, height: 30 }}><Icon name={doneAll ? "tick" : "file"} size="sm" /></span>
+                    <div style={{ flex: 1 }}><b style={{ color: "#1E293B", display: "block", fontSize: 14 }}>Government-issued ID<span className="req">*</span></b><span className="small muted">{f.idtype} · upload the front, then the back</span></div>
+                    {doneAll && <span className="badge b-green"><span className="dot" />Uploaded</span>}
+                  </div>
+                  {g.map((p, n) => {
+                    const pu = up[p.k];
+                    const pOk = pu?.state === "ok", pFail = pu?.state === "err", pBusy = pu?.state === "uploading";
+                    const locked = n > 0 && up[g[n - 1].k]?.state !== "ok";
+                    return (
+                      <div key={p.k} data-doc={p.k} style={{ display: "flex", flexDirection: "column", gap: 6, marginLeft: 44, paddingTop: 8, borderTop: "1px solid #E2E8F0", opacity: locked ? 0.55 : 1 }}>
+                        <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
+                          <span className={`step-dot ${pOk ? "done" : ""}`} style={{ width: 24, height: 24, borderRadius: 999, display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: 12, fontWeight: 600, background: pOk ? "#16A34A" : "#E2E8F0", color: pOk ? "#fff" : "#475569" }}>{pOk ? <Icon name="tick" size="sm" /> : n + 1}</span>
+                          <div style={{ flex: 1, minWidth: 180 }}><b style={{ color: "#1E293B", display: "block", fontSize: 13 }}>Step {n + 1} of {g.length}: {p.label}</b><span className="small muted">{locked ? `Upload the ${g[n - 1].label.toLowerCase()} first` : p.hint}</span></div>
+                          {(pFail || pBusy) && <span className={`badge ${pFail ? "b-red" : "b-gray"}`}><span className="dot" />{pFail ? "Upload failed" : "Uploading…"}</span>}
+                          <input ref={(el) => { fileRefs.current[p.k] = el; }} type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg" hidden aria-label={`File for ${p.label}`}
+                            onChange={(e) => { const file = e.target.files?.[0]; e.target.value = ""; if (file) void pick(p.k, file); }} />
+                          <button className="btn btn-secondary btn-sm" type="button" disabled={pBusy || locked} onClick={() => fileRefs.current[p.k]?.click()}><Icon name="upload" size="sm" />{pOk ? "Replace" : pFail ? "Try again" : "Upload"}</button>
+                        </div>
+                        {pFail && <span className="err"><Icon name="xcircle" size="sm" />{pu!.err}</span>}
+                        {pOk && <span className="okmsg"><Icon name="tick" size="sm" />{pu!.name} · PDF, PNG or JPEG under {maxMb} MB · checks passed</span>}
+                      </div>
+                    );
+                  })}
+                </div>
+              );
+            }
             const isOk = u?.state === "ok", failed = u?.state === "err", busy = u?.state === "uploading";
             return (
               <div key={d.k} style={{ display: "contents" }}>

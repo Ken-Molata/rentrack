@@ -18,7 +18,7 @@ type Actor = { userId: number | null; ip: string };
 export type AppRow = AppTyped & {
   id: string; user_id: number | null; registration: string; id_type: string | null; preferred_unit: string | null; status: string;
   check_result: string; check_detail: string | null; submitted_at: string; resubmitted_at: string | null; decided_by: number | null;
-  decided_at: string | null; decision_reason: string | null; vendor_id: string | null; representative: boolean;
+  decided_at: string | null; decision_reason: string | null; vendor_id: string | null; representative: boolean; id_two_sides: boolean;
   email: string | null; mobile: string | null; applicant_name: string | null;
 };
 
@@ -118,8 +118,8 @@ export async function submitApplication(input: SubmitInput, actor: Actor, existi
     await c.query(
       `INSERT INTO applications (id, user_id, business_name, owner_name, owner_birthdate, business_type, registration, registration_no, tin,
          id_type, id_number, preferred_unit, status, check_result, check_detail, consent_at, submitted_at, home_address, permit_type, permit_no,
-         permit_expires, representative)
-       VALUES ($1, $2, $3, $4, $5::date, $6, $7, $8, $9, $10, $11, $12, 'pending_verification', $13, $14, NOW(), NOW(), $15, $16, $17, $18::date, $19)`,
+         permit_expires, representative, id_two_sides)
+       VALUES ($1, $2, $3, $4, $5::date, $6, $7, $8, $9, $10, $11, $12, 'pending_verification', $13, $14, NOW(), NOW(), $15, $16, $17, $18::date, $19, TRUE)`,
       [id, userId, f.biz.trim(), f.name.trim(), f.bday, f.btype, f.reg, f.regno.trim(), f.tin.trim(), f.idtype, f.idno.trim(), f.unit,
         dup ? "possible_duplicate" : "no_match", detail, f.addr.trim(), f.ptype, f.ptype === "later" ? null : f.pno.trim(),
         f.ptype === "later" ? null : f.pexp, false]);

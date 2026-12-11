@@ -93,7 +93,8 @@ test("M4-8 a too-large file and a .heic file fail on their own; others keep thei
   await step2(page);
   await page.getByRole("button", { name: "Continue" }).click();
   await expect(page.getByRole("heading", { name: "3. Upload your documents" })).toBeVisible();
-  await page.getByLabel("File for Government-issued ID, front and back").setInputFiles(png("national_id.png"));
+  await expect(page.getByRole("button", { name: "Upload" }).nth(1)).toBeDisabled(); // back waits for the front
+  await page.getByLabel("File for Front of ID").setInputFiles(png("national_id.png"));
   await expect(page.locator("[data-doc='id']")).toContainText("national_id.png · PDF, PNG or JPEG under 5 MB · checks passed");
   const big = Buffer.alloc(Math.round(7.2 * 1024 * 1024), 0x20);
   PDF.copy(big);
@@ -102,7 +103,7 @@ test("M4-8 a too-large file and a .heic file fail on their own; others keep thei
   await page.getByLabel("File for Barangay Business Clearance").setInputFiles({ name: "clearance_photo.heic", mimeType: "image/heic", buffer: Buffer.from("not an image") });
   await expect(page.getByText("clearance_photo.heic is not allowed. Upload a PDF, PNG or JPEG.")).toBeVisible();
   await expect(page.locator("[data-doc='bir'] button")).toHaveText(/Try again/);
-  await expect(page.locator("[data-doc='id']")).toContainText("Uploaded");
+  await expect(page.locator("[data-doc='id']")).toContainText("checks passed");
   // The server checks the real content too: a .pdf that isn't a PDF is refused.
   const r = await page.evaluate(async () => {
     const fd = new FormData(); fd.set("file", new File(["hello"], "fake.pdf", { type: "application/pdf" }));
@@ -116,7 +117,7 @@ test("5.6 full application: submit, reference issued, logged in, In review", asy
   await step1(page);
   await step2(page);
   await page.getByRole("button", { name: "Continue" }).click();
-  for (const [label, f] of [["Government-issued ID, front and back", png("national_id.png")], ["Selfie holding the same ID", png("selfie.png")],
+  for (const [label, f] of [["Front of ID", png("national_id.png")], ["Back of ID", png("id_back.png")], ["Selfie", png("selfie.png")],
     ["DTI registration certificate", pdf("dti.pdf")], ["BIR Certificate of Registration (Form 2303)", pdf("bir.pdf")],
     ["Barangay Business Clearance", png("brgy.png")], ["Mayor's or Business Permit", pdf("permit.pdf")], ["Sanitary Permit", pdf("sanitary.pdf")]] as const) {
     await page.getByLabel(`File for ${label}`).setInputFiles(f);
@@ -133,7 +134,7 @@ test("5.6 full application: submit, reference issued, logged in, In review", asy
   await expect(page.getByText("Reference APP-2026-0148.")).toBeVisible();
   const a = (await db<{ status: string; check_result: string; n: number }>(
     "SELECT status, check_result, (SELECT COUNT(*)::int FROM documents WHERE application_id = 'APP-2026-0148') AS n FROM applications WHERE id = 'APP-2026-0148'"))[0];
-  expect(a).toEqual({ status: "pending_verification", check_result: "no_match", n: 7 });
+  expect(a).toEqual({ status: "pending_verification", check_result: "no_match", n: 8 });
   expect((await db("SELECT 1 FROM notifications n JOIN users u ON u.id = n.user_id WHERE u.role = 'compliance_officer' AND n.title = 'New application'")).length).toBeGreaterThan(0);
   await page.locator("main").getByRole("link", { name: "Track my application" }).click();
   await expect(page.getByRole("heading", { name: "Your application" })).toBeVisible();
@@ -180,14 +181,15 @@ test("M4-11 send back with a preset reason; applicant re-uploads and resubmits; 
   await loginAs(page, "compliance@renttrack.demo", "/compliance");
   await page.goto("/compliance/applications/APP-2026-0148");
   await expect(page.getByRole("heading", { name: "Tinago Lutong Bahay" })).toBeVisible();
-  for (const label of ["Government ID", "Selfie with ID", "DTI certificate", "BIR Form 2303", "Barangay clearance", "Business permit"]) {
-    await page.getByRole("button", { name: new RegExp(`^${label}`) }).click();
-    await expect(page.getByRole("heading", { name: label, level: 2 })).toBeVisible();
+  const btn = (l: string) => new RegExp(`^${l.replace(/[()]/g, "\\$&")}${l === "Government ID" ? "(?! \\()" : ""}`);
+  for (const label of ["Government ID", "Government ID (back)", "Selfie", "DTI certificate", "BIR Form 2303", "Barangay clearance", "Business permit"]) {
+    await page.getByRole("button", { name: btn(label) }).click();
+    await expect(page.getByRole("heading", { name: label, level: 2, exact: true })).toBeVisible();
     await expect(page.getByRole("button", { name: "Accept document" })).toBeDisabled();
     for (const cb of await page.locator(".chk input[type=checkbox]").all()) await cb.check();
     await page.getByRole("button", { name: "Accept document" }).click();
     await expect(page.getByRole("status").filter({ hasText: "Document accepted" }).last()).toBeVisible();
-    await expect(page.getByRole("button", { name: new RegExp(`^${label}`) })).toContainText("Accepted");
+    await expect(page.getByRole("button", { name: btn(label) })).toContainText("Accepted");
   }
   await page.getByRole("button", { name: /^Sanitary permit/ }).click();
   await page.getByRole("button", { name: "Needs fix…" }).click();
@@ -207,7 +209,7 @@ test("M4-11 send back with a preset reason; applicant re-uploads and resubmits; 
   await expect(page.getByRole("status").filter({ hasText: "Sent back to the applicant" })).toContainText("Carmen was notified");
   await expect(page.getByText("More Info Needed · sent back")).toBeVisible();
   // Every view of an identity document is logged (5.10 step 3).
-  await page.getByRole("button", { name: /^Government ID/ }).click();
+  await page.getByRole("button", { name: /^Government ID(?! \()/ }).click();
   const url = await page.locator("img[alt='Government ID']").getAttribute("src");
   expect((await page.request.get(url!)).status()).toBe(200);
   expect((await db("SELECT 1 FROM audit_log WHERE action = 'DOCUMENT_VIEWED' AND entity = 'APP-2026-0148 government_id'")).length).toBeGreaterThan(0);
