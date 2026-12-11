@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AppShell } from "@/components/AppShell";
+import { EditDetails } from "@/components/EditDetails";
 import { Icon } from "@/components/Icon";
 import { Live } from "@/components/Live";
 import { requirePage } from "@/lib/guard";
@@ -27,7 +28,10 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
     <AppShell user={user} active="/admin/vendors">
       <div className="ph"><div><Link href="/admin/vendors" className="small">← Tenants &amp; Vendors</Link><h1>{v.business_name}</h1>
         <p>{v.id} · {v.owner_name}{p.lease ? ` · Unit ${p.lease.unit_code}` : ""}</p></div>
-        {canAct && !p.banned && <div style={{ display: "flex", gap: 10 }}>
+        {canAct && !p.banned && <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+          {["system_admin", "property_manager"].includes(user.role) && <EditDetails endpoint={`/api/vendors/${encodeURIComponent(v.id)}/details`} who="the owner" hasLogin={v.email != null}
+            initial={{ business_name: v.business_name, owner_name: v.owner_name, owner_birthdate: v.owner_birthdate, id_type: v.id_type, id_number: v.id_number,
+              registration_no: v.registration_no, tin: v.tin, email: v.email ?? "", mobile: v.mobile ?? "" }} />}
           <Link className="btn btn-secondary" href={`/admin/violations?v=${v.id}`}>Record violation</Link>
           {["system_admin", "property_manager"].includes(user.role) && v.standing !== "suspended" && <Link className="btn btn-danger" href={`/admin/violations?v=${v.id}`}>Suspend vendor</Link>}</div>}
       </div>

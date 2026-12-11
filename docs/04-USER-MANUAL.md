@@ -486,7 +486,7 @@ You will see messages such as Rent charge posted, Payment overdue, Permit receiv
 
 **Purpose:** Lets vendors keep their contact details current and change their password.
 
-You can update the contact person and phone number. Your business name, vendor ID, unit, and lease dates can only be changed by the property office.
+You can update the contact person and phone number. Your business name, vendor ID, unit, and lease dates can only be changed by the property office. To correct your business name, owner name, birthdate, ID, registration number, TIN, email or mobile, visit the office with your valid ID and documents; staff use Edit details, record the reason, and you get a notice when it is done.
 
 ## 8. Role dashboards and read-only views
 

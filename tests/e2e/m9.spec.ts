@@ -126,3 +126,30 @@ test("New staff user: setup link is shown on screen after Create user", async ({
   await add.getByRole("button", { name: "Create user" }).click();
   await expect(p.locator("#pw-link-v")).toHaveValue(/\/reset-password\?token=/);
 });
+
+test("Office Edit details: PM corrects a vendor, Compliance corrects an open application, both audited", async ({ browser }) => {
+  const p = await staff(browser, "pm");
+  await p.goto("/admin/vendors/V-104");
+  await p.getByRole("button", { name: "Edit details" }).click();
+  await p.locator("#ed-tin").fill("123-456-789-000");
+  await p.locator("#ed-reason").fill("TIN typed wrong at sign-up; checked at the office");
+  await p.getByRole("button", { name: "Save changes" }).click();
+  await expect(p.getByText("Already registered to V-103.")).toBeVisible();
+  await p.locator("#ed-tin").fill("100-200-304-000");
+  await p.locator("#ed-mobile").fill("09170004499");
+  await p.getByRole("button", { name: "Save changes" }).click();
+  await expect(p.getByText("Details updated", { exact: true })).toBeVisible();
+  expect((await db("SELECT mobile FROM users WHERE email = 'juan@johnscoffee.demo'"))[0]).toEqual({ mobile: "09170004499" });
+  expect((await db("SELECT COUNT(*)::int AS n FROM audit_log WHERE action = 'VENDOR_DETAILS_UPDATED'"))[0]).toEqual({ n: 1 });
+  // Compliance cannot call the vendor edit; it edits applications instead.
+  const c = await staff(browser, "compliance");
+  expect((await post(c, "/api/vendors/V-104/details", {})).status).toBe(403);
+  await c.goto("/compliance/applications/APP-2026-0144");
+  await c.getByRole("button", { name: "Edit details" }).click();
+  await c.locator("#ed-tin").fill("100-200-144-001");
+  await c.locator("#ed-reason").fill("Applicant showed BIR Form 2303 at the office");
+  await c.getByRole("button", { name: "Save changes" }).click();
+  await expect(c.getByText("Details updated", { exact: true })).toBeVisible();
+  expect((await db("SELECT tin FROM applications WHERE id = 'APP-2026-0144'"))[0]).toEqual({ tin: "100-200-144-001" });
+  expect((await db("SELECT COUNT(*)::int AS n FROM audit_log WHERE action = 'APPLICATION_DETAILS_UPDATED'"))[0]).toEqual({ n: 1 });
+});

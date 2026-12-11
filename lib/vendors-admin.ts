@@ -45,7 +45,7 @@ export async function vendorProfile(id: string) {
   const v = await q1<{ id: string; business_name: string; owner_name: string; owner_birthdate: string; business_type: string; registration: string;
     registration_no: string; tin: string; id_type: string; id_number: string; identity_status: string; standing: string; verified_at: string | null;
     created_at: string; suspend_reason: string | null; email: string | null; mobile: string | null; user_status: string | null }>(
-    `SELECT v.*, u.email, u.mobile, u.status AS user_status FROM vendors v LEFT JOIN users u ON u.id = v.user_id WHERE v.id = $1`, [id]);
+    `SELECT v.*, v.owner_birthdate::text AS owner_birthdate, u.email, u.mobile, u.status AS user_status FROM vendors v LEFT JOIN users u ON u.id = v.user_id WHERE v.id = $1`, [id]);
   if (!v) return null;
   const lease = await q1<{ unit_code: string; start_date: string; end_date: string; monthly_rent: string; status: string }>(
     `SELECT unit_code, start_date, end_date, monthly_rent, status FROM leases WHERE vendor_id = $1 AND status IN ${LIVE_LEASE} ORDER BY start_date LIMIT 1`, [id]);

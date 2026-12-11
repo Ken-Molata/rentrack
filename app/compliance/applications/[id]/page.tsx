@@ -9,6 +9,7 @@ import { BUSINESS_TYPES } from "@/lib/apply-rules";
 import { q } from "@/lib/db";
 import { signedFileUrl } from "@/lib/files";
 import { requirePage } from "@/lib/guard";
+import { EditDetails } from "@/components/EditDetails";
 import { shortName } from "@/lib/rbac";
 import { banMatch, compareWithRecord, duplicateMatch, registrySize } from "@/lib/registry";
 import { clock, mediumDate } from "@/lib/time";
@@ -63,7 +64,12 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         <h1 style={{ marginTop: 4 }}>{a.business_name}</h1>
         <p>{a.owner_name} · {typeLabel} · {a.registration}{a.preferred_unit ? ` · wants Unit ${a.preferred_unit}` : ""} · submitted {mediumDate(sub)}, {clock(sub)}
           {["pending_verification", "more_info_needed", "blocked"].includes(a.status) && <> · <Live kind="waiting" value={a.resubmitted_at ?? a.submitted_at} className="lower" /></>}</p>
-      </div><span className={`badge ${statusBadge}`}><span className="dot" />{statusText}</span></div>
+      </div><div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
+        {["compliance_officer", "system_admin"].includes(user.role) && ["pending_verification", "more_info_needed"].includes(a.status) &&
+          <EditDetails endpoint={`/api/applications/${encodeURIComponent(a.id)}/details`} who="the applicant" hasLogin={a.user_id != null}
+            initial={{ business_name: a.business_name, owner_name: a.owner_name, owner_birthdate: a.owner_birthdate ?? "", id_type: a.id_type ?? "PhilSys National ID",
+              id_number: a.id_number ?? "", registration_no: a.registration_no ?? "", tin: a.tin ?? "", email: a.email ?? "", mobile: a.mobile ?? "" }} />}
+        <span className={`badge ${statusBadge}`}><span className="dot" />{statusText}</span></div></div>
       <ReviewClient
         app={{ id: a.id, status: a.status, vendorId: a.vendor_id, checkResult: a.check_result, ownerFirst: a.owner_name.split(/\s+/)[0], reason: a.decision_reason }}
         docs={client} idUrl={idDoc?.url ?? null} viewer={shortName(user.fullName)} ocr={ocr}
