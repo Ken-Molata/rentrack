@@ -2,12 +2,15 @@
 // Each job also runs once by hand: `npm run job -- <name>`.
 import cron from "node-cron";
 import { runLeaseEnding } from "./leases";
+import { runOverdue, runPaymentReminders } from "./overdue";
 import { runSessionCleanup } from "./sessions";
 
 const JOBS: Record<string, { schedule: string; run: () => Promise<unknown> }> = {
   sessions: { schedule: "* * * * *", run: runSessionCleanup },
   "lease-ending": { schedule: "10 0 * * *", run: runLeaseEnding }, // daily, 12:10 AM
-  // M3 to M7 add: overdue, permit-expiry, permit-reminders, payment-reminders, holds.
+  overdue: { schedule: "20 0 * * *", run: () => runOverdue() }, // daily, 12:20 AM
+  "payment-reminders": { schedule: "0 8 * * *", run: () => runPaymentReminders() }, // daily, 8:00 AM
+  // M5 to M7 add: permit-expiry, permit-reminders, escalation, holds.
 };
 
 async function runOnce(name: string) {

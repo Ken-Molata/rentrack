@@ -172,3 +172,57 @@ export function renewSchema(currentEnd: string) {
       if (!MONEY_2DP.test(r) || !(Number(r) > 0)) ctx.addIssue({ code: "custom", path: ["rent"], message: "Rent must be greater than 0." });
     });
 }
+
+// ---------- M3: ledger and billing (03 4.2 to 4.5; screens D, O, P, Q) ----------
+
+const PERIOD = /^\d{4}-(0[1-9]|1[0-2])$/;
+export const CHARGE_TYPES = ["base_rent", "utilities", "late_penalty", "other"] as const;
+
+const amountRule = (v: string, ctx: z.RefinementCtx, path: string) => {
+  const a = cleanMoney(v);
+  if (!a) ctx.addIssue({ code: "custom", path: [path], message: "Amount is required." });
+  else if (!MONEY_2DP.test(a)) ctx.addIssue({ code: "custom", path: [path], message: "Enter a number with up to 2 decimals." });
+  else if (!(Number(a) > 0)) ctx.addIssue({ code: "custom", path: [path], message: "Amount must be greater than ₱0.00." });
+  else if (Number(a) > 1_000_000) ctx.addIssue({ code: "custom", path: [path], message: "Amounts over ₱1,000,000 need manager approval." });
+};
+
+export const chargeSchema = z
+  .object({
+    vendorId: z.string().min(1, "Choose the vendor this charge is for."),
+    type: z.enum(CHARGE_TYPES, { message: "Choose a charge type." }),
+    period: z.string().regex(PERIOD, "Choose a billing period."),
+    amount: z.string(),
+    dueDate: z.string().regex(YMD, "Due date is required."),
+    description: z.string().max(200, "Use 200 characters or fewer.").optional(),
+  })
+  .superRefine((v, ctx) => amountRule(v.amount, ctx, "amount"));
+
+/** Record Payment (screen D). `today` is "YYYY-MM-DD" in Manila. */
+export function paymentSchema(today: string) {
+  return z
+    .object({
+      vendorId: z.string().min(1, "Choose the vendor this payment is from."),
+      amount: z.string(),
+      date: z.string().min(1, "Payment date is required.").regex(YMD, "Payment date is required.")
+        .refine((d) => d <= today, "Payment date can't be in the future."),
+      ref: z.string().trim().min(1, "Official receipt or reference number is required.")
+        .regex(/^[A-Za-z0-9-]{4,30}$/, "Use 4–30 letters, numbers or dashes."),
+      notes: z.string().max(200, "Use 200 characters or fewer.").optional(),
+    })
+    .superRefine((v, ctx) => amountRule(v.amount, ctx, "amount"));
+}
+
+/** Reversal or waiver adjustment (03 4.5, 10.3 step 4). target is "payment:12" or "charge:9". */
+export const adjustmentSchema = z
+  .object({
+    vendorId: z.string().min(1),
+    target: z.string().regex(/^(payment|charge):\d+$/, "Choose the entry to adjust."),
+    amount: z.string(),
+    reason: z.string().trim().min(1, "A reason is required.").max(200, "Use 200 characters or fewer."),
+  })
+  .superRefine((v, ctx) => amountRule(v.amount, ctx, "amount"));
+
+export const generateSchema = z.object({
+  period: z.string().regex(PERIOD, "Choose a billing period."),
+  vendorIds: z.array(z.string()).min(1, "Select at least one vendor."),
+});

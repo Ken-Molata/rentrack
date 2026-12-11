@@ -17,7 +17,11 @@
     "test:e2e": "playwright test --trace off",
     "jobs": "tsx --env-file=.env jobs/scheduler.ts",
     "job": "tsx --env-file=.env jobs/scheduler.ts once",
-    "serve": "bash scripts/serve.sh"
+    "serve": "bash scripts/serve.sh",
+    "job:sessions": "tsx --env-file=.env jobs/scheduler.ts once sessions",
+    "job:lease-ending": "tsx --env-file=.env jobs/scheduler.ts once lease-ending",
+    "job:overdue": "tsx --env-file=.env jobs/scheduler.ts once overdue",
+    "job:payment-reminders": "tsx --env-file=.env jobs/scheduler.ts once payment-reminders"
   },
   "author": "",
   "license": "ISC",

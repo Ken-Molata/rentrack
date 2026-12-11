@@ -222,3 +222,7 @@ a.u:hover{text-decoration:none;filter:brightness(.98)}
 .bt .ico-w{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
 .pub-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px;align-items:start}
 @media (max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.pub-grid{grid-template-columns:1fr}}
+
+/* M3: Add Charge drawer (HF-Rent-Dues.dc.html) */
+.drawer{position:fixed;top:0;right:0;bottom:0;width:420px;max-width:100%;background:#fff;box-shadow:-24px 0 60px rgba(15,23,42,.25);display:flex;flex-direction:column;z-index:6;overflow:auto}
+@media print{.side,.top,.ph button,.ph .btn,.no-print{display:none !important}.shell{display:block}.content{padding:0}}

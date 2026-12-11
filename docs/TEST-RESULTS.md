@@ -48,3 +48,20 @@ Extra checks: add unit (size, 2-decimal and duplicate-code rules, "Unit 109 crea
 occupied and allowed when Available, manual toggle blocked by an open lease, Leasing Officer gets 403 on the edit page,
 lease tabs and search, renew with timeline entry, vendor 403 on pages and API, lease-ending job (60-day move with
 "Lease ending" notice, expired lease closed and unit freed).
+
+## M3. Ledger and billing
+
+Run: `npm run db:reset`, then `npx playwright test --trace off` (45 e2e tests across M0–M3 pass together; the M3 suite resets the database itself before it starts). 22 unit tests pass; typecheck clean.
+
+| ID | Result | Note |
+|---|---|---|
+| M3-1 | Pass | Generate Invoices for January 2027: review lists 5 eligible vendors (₱68,000.00 on the fresh seed; V-101 left out, its lease ends Dec 31), toast "5 invoices posted / ₱68,000.00 added to vendor ledgers. Vendors were notified.", one "Rent charge posted" notice each. Second run: "0 invoices · ₱0.00 total", Continue disabled; a direct API call posts 0 |
+| M3-2 | Pass | Utilities for V-104 Dec 2026 posts once; the second is refused on the form with "Utilities for December 2026 is already posted for this vendor."; base rent via API returns 409 with the same pattern |
+| M3-3 | Pass | Payment dated 2099-01-01: "Please fix 1 field" and "Payment date can't be in the future."; API returns 400; nothing stored |
+| M3-4 | Pass | OR-2026-1120 again: "Duplicate payment blocked. Reference OR-2026-1120 was already recorded."; `duplicate_payment` +1; Finance notified "Duplicate payment blocked"; `DUPLICATE_PAYMENT_BLOCKED` logged; still one payment with that reference |
+| M3-5 | Pass | No Edit or Delete anywhere; PUT and DELETE on /api/payments return 405. Reversal without a reason shows "A reason is required."; with a reason it posts ADJ-0008 linked to OR-2026-1211, the payment row unchanged, audit before/after balance |
+| M3-6 | Pass | Overdue job: V-103 gets a ₱450.00 penalty for 2026-12 and one late-payment violation; second run `{"penalties":0,"violations":0,"reminders":0}` with no new charges, violations or notifications. V-103 shows Delinquent (computed) with Send Notice; notice logged `NOTICE_SENT` |
+| M3-7 | Pass | `v_overdue` for V-104: Nov penalty ₱450.00 and Dec base rent ₱15,000.00; `days_late` equals today minus the due date |
+
+Extra checks: vendor My Ledger shows only their own statement with "Σ Charges ₱45,900.00 − Σ Payments ₱30,450.00 = ₱15,450.00" and gets 403 on staff ledgers; payment recorded with toast "₱15,000.00 credited to Kusina Express (V-205). New balance …" and `PAYMENT_RECORDED`; Property Manager sees the read-only banner, no write buttons, 403 on the payment API and the Payments page; CSV export for ledger (Finance, PM) and payments (Finance only), 403 for vendors.
+
