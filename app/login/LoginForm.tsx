@@ -165,9 +165,6 @@ export function LoginForm(props: { next: string; expired: boolean; loggedOut: bo
           {loading && <span className="spin" />}{locked ? "Locked — try again later" : loading ? "Verifying…" : "Log in"}
         </button>
 
-        <div style={{ display: "flex", alignItems: "center", gap: 8, justifyContent: "center" }} className="small muted">
-          <Icon name="shield" size="sm" />HTTPS · 5 attempts per 15 min · sessions expire after 15 min idle
-        </div>
       </form>
     </>
   );
