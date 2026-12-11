@@ -1,8 +1,9 @@
 /* RentTrack UI kit — tokens from proposal Ch. 3 (Tailwind: blue-600 brand, slate neutrals, Inter) */
 *{box-sizing:border-box}
-body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#475569;font-size:14px;-webkit-font-smoothing:antialiased}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#475569;font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,h4{line-height:1.25}
 h1,h2,h3,h4,p{margin:0}
-h1{font-size:24px;font-weight:700;color:#1E293B;letter-spacing:-.01em}
+h1{font-size:24px;font-weight:700;color:#0F172A;letter-spacing:-.02em}
 h2{font-size:18px;font-weight:600;color:#1E293B}
 h3{font-size:15px;font-weight:600;color:#1E293B}
 a{color:#2563EB;text-decoration:none}a:hover{color:#1D4ED8;text-decoration:underline}
@@ -95,7 +96,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;min-height:88px}
 .top-r{display:flex;align-items:center;gap:12px}
 .content{padding:24px;display:flex;flex-direction:column;gap:24px;width:100%;max-width:1240px}
 .ph{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.ph p{margin-top:4px;color:#64748B}
+.ph p{margin-top:6px;color:#64748B}
 .iconbtn{width:40px;height:40px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #E2E8F0;background:#fff;color:#475569;position:relative;cursor:pointer}
 .pip{position:absolute;top:7px;right:8px;width:8px;height:8px;border-radius:50%;background:#DC2626;box-shadow:0 0 0 2px #fff}
 .avatar{width:36px;height:36px;border-radius:50%;background:#DBEAFE;color:#1D4ED8;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none}
@@ -141,7 +142,7 @@ table.t{width:100%;border-collapse:collapse;min-width:760px}
 .tabs a:hover{color:#1E293B;text-decoration:none}
 .tabs a.on{color:#1D4ED8;border-bottom-color:#2563EB}
 .n{background:#F1F5F9;color:#475569;border-radius:999px;font-size:11px;padding:1px 8px;font-weight:600}
-.kv{display:grid;grid-template-columns:140px 1fr;gap:12px 16px;margin:0;font-size:14px}
+.kv{display:grid;grid-template-columns:140px 1fr;gap:14px 16px;margin:0;font-size:14px}
 .kv dt{color:#64748B}.kv dd{margin:0;color:#1E293B;font-weight:500}
 .bars{display:flex;align-items:flex-end;gap:12px;height:180px;padding-top:8px}
 .bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%;font-size:11px;color:#64748B}
@@ -212,15 +213,25 @@ a.u:hover{text-decoration:none;filter:brightness(.98)}
 .plan .me{background:#2563EB;color:#fff;border-color:#2563EB}
 
 /* M2: public unit listing (HF-Units.dc.html) */
-.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(120px,auto);gap:14px}
-.bt{position:relative;overflow:hidden;border-radius:18px;padding:20px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;color:#fff;text-decoration:none}
-.bt .lb{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
-.bt .mid{font-size:32px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
-.bt .sub{font-size:13px;line-height:1.4}
-.bt .orb{position:absolute;border-radius:50%;pointer-events:none}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.bt{position:relative;overflow:hidden;border-radius:16px;padding:22px 24px;display:flex;flex-direction:column;gap:18px;min-height:150px;color:#fff;text-decoration:none;box-shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px -12px rgba(15,23,42,.25)}
+.bt .lb{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;opacity:.85;line-height:1.4}
+.bt .mid{font-size:36px;font-weight:700;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.bt .sub{font-size:13px;line-height:1.5;opacity:.85}
+.bt .orb{display:none}
 .bt .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:relative}
-.bt .ico-w{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
-.pub-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px;align-items:start}
+.bt .ico-w{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none}
+.pub-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start}
+.pub-hero h1{font-size:36px;line-height:1.15;letter-spacing:-.025em}
+.pub-hero p{margin-top:12px;max-width:620px;font-size:16px;line-height:1.65;color:#64748B}
+.pub-bar{display:flex;gap:12px 16px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:12px 16px;background:#fff;border:1px solid #E2E8F0;border-radius:14px}
+.pub-bar .grp{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.pub-head{background:#fff;border-bottom:1px solid #E2E8F0;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 16px;position:sticky;top:0;z-index:20}
+.pub-head nav{margin-left:auto;display:flex;gap:6px 20px;align-items:center;flex-wrap:wrap;font-size:14px;font-weight:500}
+.pub-head nav a{white-space:nowrap;color:#334155}.pub-head nav a:hover{color:#2563EB;text-decoration:none}
+.pub-head .pub-login{height:36px;padding:0 14px}
+@media (max-width:700px){.pub-head{padding:10px 16px}.pub-head nav{order:3;margin-left:0;width:100%;justify-content:space-between;gap:6px 12px;font-size:13px}.bt{padding:18px;min-height:0;gap:14px}.bt .lb{font-size:10px}.pub-bar{padding:12px}}
+@media (max-width:700px){.pub-hero h1{font-size:28px}.pub-hero p{font-size:15px}.bt .mid{font-size:30px}}
 @media (max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.pub-grid{grid-template-columns:1fr}}
 
 /* M3: Add Charge drawer (HF-Rent-Dues.dc.html) */

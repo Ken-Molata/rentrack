@@ -129,6 +129,7 @@ spec go in `08-KNOWN-GAPS-AND-DECISIONS.md` instead.
 | 2026-12-11 | Settings | Billing (rent due day, hold days) and Security (login attempts, lockout, idle timeout, password length) tabs store numbers with password confirmation and before/after audit. General, Notifications and Backups are information only. | Plainest option | T |
 | 2026-12-11 | Vendor profile | No Add Vendor, Edit or Deactivate buttons on screen J; Record violation and Suspend go to the Violations page. No audit-log export. | Lean scope | I, J, F |
 | 2026-12-11 | Dashboards and reports | Role dashboards are KPI tiles plus short lists linking into modules. Reports has five tabs, CSV export limited to 10 per user per hour (counted from the audit log, REPORT_EXPORTED). | Lean scope | B, R |
+| 2026-12-11 | Visual polish | At the team's request, spacing and type were loosened: body line-height 1.55 app-wide, larger page title and intro on the public units page, legend moved into the filter bar, decorative circles removed from tiles, roomier unit detail card, public header with Log in as a button (logo + Log in on one row on phones). Labels and text are unchanged. | Team request: "crowded and messy" | AP, all screens |
 
 ## Schema changes after the seed
 
