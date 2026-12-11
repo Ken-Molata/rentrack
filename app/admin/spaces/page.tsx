@@ -22,7 +22,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ f
     code: u.code, floor: u.floor, size: Number(u.size_m2), rent: Number(u.base_rent),
     state: u.status === "available" && !u.lease_id && !u.res_status ? "available" : u.res_status ? "reserved" : "occupied",
     vendorId: u.vendor_id ?? u.res_vendor, vendorName: u.business_name ?? resNames.find((r) => r.id === u.res_vendor)?.business_name ?? null,
-    permitExpired: u.permit_expired,
+    permitExpired: u.permit_expired, confirmedFor: u.res_status === "confirmed" && !u.lease_id,
   }));
   const floors = floorsOf(units);
   const floor = floors.includes(Number(sp.floor)) ? Number(sp.floor) : floors[0] ?? 1;

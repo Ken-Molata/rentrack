@@ -11,7 +11,7 @@ import { setting } from "@/lib/settings";
 async function navCounts(user: SessionUser): Promise<Record<string, number>> {
   const r = await q1<Record<string, number>>(
     `SELECT
-       (SELECT COUNT(*)::int FROM permits WHERE status = 'pending_review') AS permits,
+       (SELECT COUNT(*)::int FROM permits WHERE status IN ('pending_review','city_verification')) AS permits,
        (SELECT COUNT(*)::int FROM applications WHERE status = 'pending_verification') AS applications,
        (SELECT COUNT(*)::int FROM payment_proofs WHERE status = 'pending') AS proofs,
        (SELECT COUNT(*)::int FROM vendors WHERE standing IN ('suspension_recommended','termination_recommended')) AS violations,

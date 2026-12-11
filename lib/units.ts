@@ -28,7 +28,7 @@ const UNIT_SELECT = `
     LEFT JOIN LATERAL (SELECT * FROM leases WHERE unit_code = u.code AND status IN ${LIVE_LEASE}
                        ORDER BY start_date LIMIT 1) l ON TRUE
     LEFT JOIN vendors v ON v.id = l.vendor_id
-    LEFT JOIN LATERAL (SELECT * FROM reservations WHERE unit_code = u.code AND status IN ${LIVE_RESERVATION}
+    LEFT JOIN LATERAL (SELECT * FROM reservations WHERE unit_code = u.code AND status IN ${LIVE_RESERVATION} AND closed_at IS NULL
                        ORDER BY created_at DESC LIMIT 1) r ON TRUE`;
 
 export async function allUnits(includeArchived = false): Promise<UnitRow[]> {

@@ -23,7 +23,8 @@
     "job:overdue": "tsx --env-file=.env jobs/scheduler.ts once overdue",
     "job:payment-reminders": "tsx --env-file=.env jobs/scheduler.ts once payment-reminders",
     "job:permit-expiry": "tsx --env-file=.env jobs/scheduler.ts once permit-expiry",
-    "job:permit-reminders": "tsx --env-file=.env jobs/scheduler.ts once permit-reminders"
+    "job:permit-reminders": "tsx --env-file=.env jobs/scheduler.ts once permit-reminders",
+    "job:holds": "tsx --env-file=.env jobs/scheduler.ts once holds"
   },
   "author": "",
   "license": "ISC",

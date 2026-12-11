@@ -70,7 +70,11 @@ export async function assignVendor(actor: Actor, input: { unit: string; vendorId
             `Unit ${input.unit} already has an active lease until ${mediumDate(ov.end_date)}. A new lease can start on ${mediumDate(addDays(ov.end_date, 1))} or later.`);
       return null;
     }
-    if (unit.status !== "available") {
+    // A unit Reserved by a confirmed reservation can be leased to that vendor only (03 4.8 step 6).
+    const held = unit.status === "reserved" ? (await c.query<{ id: number }>(
+      "SELECT id FROM reservations WHERE unit_code = $1 AND vendor_id = $2 AND status = 'confirmed' AND closed_at IS NULL FOR UPDATE",
+      [input.unit, input.vendorId])).rows[0] : undefined;
+    if (unit.status !== "available" && !held) {
       blocked = await conflict(c, actor, input.unit, `Unit is ${unit.status}`, "Unit already occupied",
         `Unit ${input.unit} is no longer available. Refresh and pick another unit.`);
       return null;
@@ -94,9 +98,10 @@ export async function assignVendor(actor: Actor, input: { unit: string; vendorId
        VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING id`,
       [input.vendorId, input.unit, input.start, input.end, input.rent, input.deposit, input.conditional ? "conditional" : "active", permitDue])).rows[0];
     await c.query("UPDATE units SET status = 'occupied' WHERE code = $1", [input.unit]);
+    if (held) await c.query("UPDATE reservations SET closed_at = NOW() WHERE id = $1", [held.id]);
     await audit({
       actorId: actor.userId, action: "UNIT_ASSIGNED", entity: `Unit ${input.unit} -> ${input.vendorId}`, ip: actor.ip,
-      before: { unit: unit.status }, after: { unit: "occupied", lease: lease.id, start: input.start, end: input.end, rent: input.rent, deposit: input.deposit, conditional: input.conditional, permit_due: permitDue },
+      before: { unit: unit.status }, after: { unit: "occupied", lease: lease.id, reservation: held?.id ?? null, start: input.start, end: input.end, rent: input.rent, deposit: input.deposit, conditional: input.conditional, permit_due: permitDue },
     }, c);
     return { leaseId: lease.id, vendorName: vendor.business_name };
   });

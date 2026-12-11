@@ -4,6 +4,7 @@ import cron from "node-cron";
 import { runLeaseEnding } from "./leases";
 import { runOverdue, runPaymentReminders } from "./overdue";
 import { runPermitExpiry, runPermitReminders } from "./permits";
+import { releaseHolds } from "../lib/reservations";
 import { runSessionCleanup } from "./sessions";
 
 // `run` takes an optional Manila date (YYYY-MM-DD) so a job can be run by hand "as of" a day: `npm run job -- <name> 2026-12-24`.
@@ -14,7 +15,8 @@ const JOBS: Record<string, { schedule: string; run: (date?: string) => Promise<u
   "payment-reminders": { schedule: "0 8 * * *", run: (d) => runPaymentReminders(d) }, // daily, 8:00 AM
   "permit-expiry": { schedule: "0 2 * * *", run: (d) => runPermitExpiry(d) }, // nightly, 2:00 AM (03 5.5)
   "permit-reminders": { schedule: "10 2 * * *", run: (d) => runPermitReminders(d) }, // nightly, after the expiry check
-  // M6 and M7 add: escalation, holds.
+  holds: { schedule: "*/5 * * * *", run: () => releaseHolds() }, // every 5 minutes (03 4.8 step 7)
+  // M7 adds: escalation.
 };
 
 async function runOnce(name: string, date?: string) {

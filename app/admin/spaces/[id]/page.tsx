@@ -9,6 +9,9 @@ import { peso } from "@/lib/money";
 import { canOpen } from "@/lib/rbac";
 import { mediumDate } from "@/lib/time";
 import { allUnits, oneUnit, TYPE_LABEL, UTIL_LABEL } from "@/lib/units";
+import { reservableVendors } from "@/lib/reservations";
+import { setting } from "@/lib/settings";
+import { ReserveButton } from "./ReserveButton";
 import { UnitActions } from "./UnitActions";
 
 export const metadata = { title: "RentTrack — Unit Detail" };
@@ -29,6 +32,9 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   const canEdit = canOpen(user.role, `/admin/spaces/${code}/edit`);
   const occupied = u.status !== "available" || !!u.lease_id;
   const state = u.res_status ? "reserved" : occupied ? "occupied" : "available";
+  const canReserve = state === "available" && ["leasing_officer", "property_manager", "system_admin"].includes(user.role);
+  const reserveTo = canReserve ? await reservableVendors() : [];
+  const holdDays = canReserve ? await setting("reservation_hold_days") : 0;
   const utilities = u.utilities.map((x) => UTIL_LABEL[x] ?? x).join(", ");
 
   return (
@@ -37,8 +43,10 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         {state === "available" && <span className="badge b-green"><span className="dot" />Available</span>}
         {state === "occupied" && <span className="badge b-red"><span className="dot" />Occupied</span>}
         {state === "reserved" && <span className="badge b-blue"><span className="dot" />Reserved</span>}</div>
+        <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+        {canReserve && <ReserveButton code={u.code} size={Number(u.size_m2)} floor={u.floor} rent={Number(u.base_rent)} holdDays={Number(holdDays)} vendors={reserveTo} />}
         <UnitActions code={u.code} canEdit={canEdit} archivable={state === "available"}
-          toggle={state === "reserved" ? null : state === "available" ? "occupied" : "available"} /></div>
+          toggle={state === "reserved" ? null : state === "available" ? "occupied" : "available"} /></div></div>
       <div className="grid2">
         <section className="card"><div className="card-h"><h2>Location on Floor {u.floor}</h2><span className="small muted">{u.location ?? ""}</span></div>
           <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: 12 }}>

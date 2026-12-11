@@ -149,3 +149,17 @@ export function addDays(ymd: string, n: number): string {
   d.setUTCDate(d.getUTCDate() + n);
   return d.toISOString().slice(0, 10);
 }
+
+/** Time left to a deadline as "2d 3h 15m" (screens AR, AS); "" once it has passed. */
+export function holdLeft(until: TimeInput, now: TimeInput = Date.now()): string {
+  const ms = toDate(until).getTime() - toDate(now).getTime();
+  if (ms <= 0) return "";
+  const m = Math.floor(ms / 60000), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mm = m % 60;
+  return `${d ? `${d}d ` : ""}${d || h ? `${h}h ` : ""}${mm}m`;
+}
+
+/** "Dec 12, 6:00 PM", or "Today 6:00 PM" / "Yesterday 6:00 PM" (screens AR, AS). */
+export function stampLabel(v: TimeInput, now: TimeInput = Date.now()): string {
+  const n = calendarDays(v, now);
+  return n === 0 ? `Today ${clock(v)}` : n === 1 ? `Yesterday ${clock(v)}` : n === -1 ? `Tomorrow ${clock(v)}` : `${shortDate(v, now)}, ${clock(v)}`;
+}

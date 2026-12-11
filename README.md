@@ -21,7 +21,7 @@ npm run jobs                  # background jobs (separate terminal)
 ```
 
 `npm run db:reset:today` loads the seed shifted so its snapshot day (2026-12-10) becomes today.
-Run one job by hand: `npm run job -- <name>` (sessions, lease-ending, overdue, payment-reminders, permit-expiry, permit-reminders). Add a date to run a job as of that Manila day, for example `npm run job -- permit-reminders 2026-12-24`.
+Run one job by hand: `npm run job -- <name>` (sessions, lease-ending, overdue, payment-reminders, permit-expiry, permit-reminders, holds). Add a date to run a job as of that Manila day, for example `npm run job -- permit-reminders 2026-12-24`.
 
 Demo accounts and password: `docs/01-SETUP-GUIDE.md` section 4.4 (`Demo@2026!`).
 Reset emails are printed in the server console while `SMTP_URL` is empty.
@@ -45,4 +45,5 @@ Results per milestone: `docs/TEST-RESULTS.md`.
 | M3 Ledger and billing | Done |
 | M4 Applications and verification | Done |
 | M5 Permits | Done |
-| M6 to M11 | Not started. Every route already exists with its role check and a placeholder body. |
+| M6 Reservations and proof of payment | Done |
+| M7 to M11 | Not started. Every route already exists with its role check and a placeholder body. |

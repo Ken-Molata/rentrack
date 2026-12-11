@@ -13,6 +13,8 @@ import { assignSchema, fieldErrors } from "@/lib/validation";
 export type CardUnit = {
   code: string; floor: number; size: number; rent: number; state: "available" | "occupied" | "reserved";
   vendorId: string | null; vendorName: string | null; permitExpired: boolean;
+  /** Reserved with a confirmed reservation: the lease can now be signed with that vendor only (03 4.8 step 6). */
+  confirmedFor: boolean;
 };
 export type VendorOption = { id: string; name: string };
 
@@ -22,7 +24,7 @@ export function SpacesClient(p: { units: CardUnit[]; vendors: VendorOption[]; fl
   const [search, setSearch] = useState("");
   const [floor, setFloor] = useState(p.initialFloor);
   const [status, setStatus] = useState("All statuses");
-  const [assign, setAssign] = useState<CardUnit | null>(p.units.find((u) => u.code === p.initialAssign && u.state === "available") ?? null);
+  const [assign, setAssign] = useState<CardUnit | null>(p.units.find((u) => u.code === p.initialAssign && (u.state === "available" || u.confirmedFor)) ?? null);
 
   const onFloor = p.units.filter((u) => u.floor === floor);
   const shown = useMemo(() => {
@@ -64,10 +66,11 @@ export function SpacesClient(p: { units: CardUnit[]; vendors: VendorOption[]; fl
               {u.state === "available" && (assign?.code === u.code
                 ? <span className="small" style={{ color: "#1D4ED8", fontWeight: 600 }}>Selected</span>
                 : <button className="btn btn-secondary btn-sm" type="button" onClick={() => setAssign(u)}>Assign Vendor</button>)}
+              {u.confirmedFor && assign?.code !== u.code && <button className="btn btn-secondary btn-sm" type="button" onClick={() => setAssign(u)}>Assign Vendor</button>}
             </div>))}
         </div></section>
 
-      {assign && <AssignModal unit={assign} vendors={p.vendors} onClose={() => setAssign(null)} />}
+      {assign && <AssignModal unit={assign} vendors={assign.confirmedFor ? [{ id: assign.vendorId!, name: assign.vendorName ?? assign.vendorId! }] : p.vendors} onClose={() => setAssign(null)} />}
     </>
   );
 }
@@ -78,7 +81,7 @@ function AssignModal({ unit, vendors, onClose }: { unit: CardUnit; vendors: Vend
   const now = useNow();
   const [today] = useState(() => todayISO(now));
   const [f, setF] = useState({
-    vendorId: "", start: today, end: addDays(addYear(today), -1),
+    vendorId: unit.confirmedFor ? unit.vendorId ?? "" : "", start: today, end: addDays(addYear(today), -1),
     rent: peso(unit.rent).slice(1), deposit: peso(unit.rent * 2).slice(1), conditional: false,
   });
   const [errs, setErrs] = useState<Record<string, string>>({});

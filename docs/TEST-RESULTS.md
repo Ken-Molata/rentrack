@@ -89,7 +89,7 @@ Extra checks: full submit flow (reference issued, logged in, In review); reject 
 
 ## M5. Permits
 
-Run: `npx playwright test --trace off` (67 e2e tests across M0–M5 pass together; each suite from M3 on resets the database before it starts). 22 unit tests pass; typecheck clean.
+Run: `npx playwright test --trace off` (67 e2e tests across M0–M5 at the time pass together; each suite from M3 on resets the database before it starts). 22 unit tests pass; typecheck clean.
 
 | ID | Result | Note |
 |---|---|---|
@@ -103,3 +103,19 @@ Run: `npx playwright test --trace off` (67 e2e tests across M0–M5 pass togethe
 | M5-8 | Pass | 80 vendors V-1001 to V-1080; 20 per permit type |
 
 Extra checks: approve V-104 with all 8 checklist items (number typed in lower case still matches), status Approved, vendor sees "Permit approved"; a second decision returns 409; a differing typed number is highlighted and item 6 stays disabled; Mark for city verification keeps the permit in Pending Review with the checklist saved; signed permit file link opens the PDF and a tampered one returns 403; vendors get 403 on the review page, decisions and files; Property Manager reads only (no Approve, 403 on the API); Leasing Officer gets 403; staff can't upload as a vendor. Screens checked visually against Permit-Upload and Compliance-Review.
+
+## M6. Reservations and proof of payment
+
+Run: `npx playwright test --trace off` from a fresh database (76 e2e tests across M0–M6 pass together). 22 unit tests pass; typecheck clean.
+
+| ID | Result | Evidence |
+|---|---|---|
+| M6-1 | Pass | mila sees the Unit 107 card "Proof under review · hold paused"; OR-RS-1209 is Rejected with "Amount doesn't match the receipt" and "The receipt shows ₱1,000.00, but the reservation fee is ₱10,000.00." |
+| M6-2 | Pass | "Choose what this payment is for.", "Amount is required.", "The payment date can't be in the future.", "Use 4 to 30 letters, numbers or dashes.", "Attach a photo or scan of your receipt."; Submit disabled with "5 items left to fix" |
+| M6-3 | Pass | OR-RS-1210 again: "You already submitted this reference. Use the number on your new receipt."; the API returns 422 with the same message (case-insensitive) |
+| M6-4 | Pass | OR-2026-0915 shows "Already recorded on Sep 15" and "Can't accept"; Accept disabled and the API returns 409; the reject dialog preselects "Reference already used"; toast "Kusina Express was told: Reference already used." |
+| M6-5 | Pass | Accept posts payment OR-RS-1210 for ₱10,000.00; toast "Sari-Sari Express: ₱10,000.00 posted to the ledger as OR-RS-1210."; reservation Confirmed; Unit 107 stays Reserved; leasing notified "Reservation confirmed". Then Assign Vendor on 107 offers only V-111 and the lease closes the reservation |
+| M6-6 | Pass | Leasing reserves Unit 106 for V-112 from Unit Detail; with the deadline past, the holds job sets it Lapsed, 106 back to Available, rey and leasing notified "Reservation released", `RESERVATION_LAPSED` logged. Reservation 1 (proof in review, deadline also moved past) is untouched |
+| M6-7 | Pass | rey submits a proof through the form (hold paused); with the deadline past, finance rejects ("Choose a reason." first) and the hold becomes Holding with 24 hours left; `RESERVATION_HOLD_RESUMED` logged; rey's card shows the countdown again |
+
+Extra checks: vendors get 403 on proof decisions, reservations and the finance page; Compliance gets 403 on proof decisions; the finance detail opens an uploaded receipt through a 5-minute signed link. Screens checked visually against Payments-Proofs (AR) and Proofs-Reservations (AS).
