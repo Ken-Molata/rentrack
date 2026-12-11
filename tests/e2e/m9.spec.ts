@@ -2,7 +2,7 @@
 import { execSync } from "node:child_process";
 import { expect, test, type Browser, type Page } from "@playwright/test";
 import { VIOLATION_KEYS } from "../../lib/settings-rules";
-import { db, loginAs, PW } from "./helpers";
+import { db, login, loginAs, PW } from "./helpers";
 
 test.describe.configure({ mode: "serial" });
 test.beforeAll(() => { execSync("npm run -s db:reset", { stdio: "ignore" }); });
@@ -89,4 +89,40 @@ test("Reports: tabs render and CSV export is logged", async ({ browser }) => {
   expect(res.status()).toBe(200);
   expect(await res.text()).toContain("Unit,Floor,Type,Status");
   expect((await db("SELECT 1 FROM audit_log WHERE action = 'REPORT_EXPORTED' AND result = 'success'")).length).toBe(1);
+});
+
+test("Office password link: admin issues it on screen, the vendor sets a new password, old link stops working", async ({ browser }) => {
+  const p = await staff(browser, "admin");
+  await p.goto("/admin/users?q=rosa%40kusinanirosa.demo");
+  const row = p.locator("tr", { hasText: "rosa@kusinanirosa.demo" });
+  await row.getByRole("button", { name: "Password link" }).click();
+  const first = await p.locator("#pw-link-v").inputValue();
+  await p.getByRole("button", { name: "Done" }).click();
+  await row.getByRole("button", { name: "Password link" }).click();
+  const link = await p.locator("#pw-link-v").inputValue();
+  expect(link).toContain("/reset-password?token=");
+  expect(link).not.toBe(first);
+  expect((await db("SELECT 1 FROM audit_log WHERE action = 'PASSWORD_LINK_ISSUED'")).length).toBe(2);
+
+  const v = await (await browser.newContext()).newPage();
+  await v.goto(new URL(first).pathname + new URL(first).search);
+  await expect(v.getByRole("heading", { name: "This link is no longer valid" })).toBeVisible();
+  await v.goto(new URL(link).pathname + new URL(link).search);
+  await v.getByLabel("New password").fill("Office#Link2026");
+  await v.getByLabel("Confirm password").fill("Office#Link2026");
+  await v.getByRole("button", { name: "Update password" }).click();
+  await expect(v).toHaveURL(/\/login\?reset=1/);
+  await login(v, "rosa@kusinanirosa.demo", "Office#Link2026");
+  await expect(v).toHaveURL(/\/portal/);
+});
+
+test("New staff user: setup link is shown on screen after Create user", async ({ browser }) => {
+  const p = await staff(browser, "admin");
+  await p.goto("/admin/users");
+  const add = p.getByRole("region", { name: "Add user" });
+  await add.locator("#u-name").fill("Link Tester");
+  await add.locator("#u-email").fill("link.tester@renttrack.demo");
+  await add.locator("#u-role").selectOption("front_desk");
+  await add.getByRole("button", { name: "Create user" }).click();
+  await expect(p.locator("#pw-link-v")).toHaveValue(/\/reset-password\?token=/);
 });

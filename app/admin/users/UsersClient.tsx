@@ -13,18 +13,35 @@ async function post(url: string, body: unknown) {
   return { ok: !!r?.ok, d: r ? await r.json().catch(() => ({})) : { error: "No connection. Try again." } };
 }
 
+/** Shows a one-time password link for the admin to give the person at the office. */
+function LinkModal({ title, sub, link, onClose }: { title: string; sub: string; link: string; onClose: () => void }) {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => { try { await navigator.clipboard.writeText(link); setCopied(true); } catch { setCopied(false); } };
+  return (
+    <Modal id="pw-link" title={title} icon="lock" tone="blue" onClose={onClose} sub={sub}
+      footer={<><button className="btn btn-secondary" type="button" onClick={onClose}>Done</button>
+        <button className="btn btn-primary" type="button" onClick={copy}>{copied ? "Copied" : "Copy link"}</button></>}>
+      <div className="field"><label htmlFor="pw-link-v">One-time link</label>
+        <input id="pw-link-v" className="input" readOnly value={link} onFocus={(e) => e.target.select()} /></div>
+      <p className="small muted">Give it only to this person, in person or by message. It works once. Making a new link cancels this one.</p>
+    </Modal>
+  );
+}
+
 export function AddUser({ roles }: { roles: [string, string][] }) {
   const router = useRouter();
   const toast = useToast();
   const [f, setF] = useState({ name: "", email: "", role: "" });
   const [err, setErr] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
+  const [made, setMade] = useState<{ name: string; email: string; link: string; hours: number } | null>(null);
   const save = async () => {
     setBusy(true);
     const { ok, d } = await post("/api/users", f);
     setBusy(false);
     if (!ok) { setErr(d.fields ?? { email: d.error }); return; }
     toast({ kind: "success", title: "User created", body: `User created. Setup link sent to ${d.email}.` });
+    setMade({ name: f.name.trim(), email: d.email, link: d.link, hours: d.hours });
     setF({ name: "", email: "", role: "" }); setErr({}); router.refresh();
   };
   const field = (k: "name" | "email", label: string, type = "text") => (
@@ -41,6 +58,8 @@ export function AddUser({ roles }: { roles: [string, string][] }) {
         {err.role && <span className="err"><Icon name="alert" />{err.role}</span>}</div>
       <p className="small muted">Vendor accounts are created when an application is verified.</p>
       <button className="btn btn-primary" type="button" disabled={busy} onClick={save}>{busy && <span className="spin" />}Create user</button>
+      {made && <LinkModal title={`Setup link for ${made.name}`} link={made.link} onClose={() => setMade(null)}
+        sub={`Give this link to ${made.email} so they can set their password. It expires in ${made.hours} hours.`} />}
     </section>
   );
 }
@@ -50,6 +69,12 @@ export function UserActions({ u }: { u: UserRow }) {
   const toast = useToast();
   const [open, setOpen] = useState(false);
   const [typed, setTyped] = useState("");
+  const [link, setLink] = useState<{ link: string; hours: number } | null>(null);
+  const issue = async () => {
+    const { ok, d } = await post(`/api/users/${u.id}/reset-link`, {});
+    if (!ok) { toast({ kind: "error", title: d.title ?? "Not saved", body: d.error }); return; }
+    setLink({ link: d.link, hours: d.hours });
+  };
   const run = async (op: string) => {
     const { ok, d } = await post(`/api/users/${u.id}/status`, { op, typed });
     if (!ok) { toast({ kind: "error", title: d.title ?? "Not saved", body: d.error }); return; }
@@ -57,12 +82,16 @@ export function UserActions({ u }: { u: UserRow }) {
     toast({ kind: "success", title: op === "deactivate" ? "User deactivated" : op === "reactivate" ? "User reactivated" : "Account unlocked", body: u.full_name });
     router.refresh();
   };
-  if (u.self || u.status === "banned" || u.role === "vendor") return <span className="small muted">—</span>;
+  if (u.self || u.status === "banned") return <span className="small muted">—</span>;
+  const canLink = u.status === "active" || u.status === "locked";
   return (
-    <>
-      {u.status === "active" && <button className="btn btn-ghost btn-sm" type="button" onClick={() => { setTyped(""); setOpen(true); }}>Deactivate</button>}
-      {u.status === "deactivated" && <button className="btn btn-secondary btn-sm" type="button" onClick={() => run("reactivate")}>Reactivate</button>}
-      {u.status === "locked" && <button className="btn btn-secondary btn-sm" type="button" onClick={() => run("unlock")}>Unlock</button>}
+    <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+      {canLink && <button className="btn btn-secondary btn-sm" type="button" onClick={issue}>Password link</button>}
+      {link && <LinkModal title={`Password link for ${u.full_name}`} link={link.link} onClose={() => setLink(null)}
+        sub={`They open it to set a new password. It expires in ${link.hours} hours and works once.`} />}
+      {u.role !== "vendor" && u.status === "active" && <button className="btn btn-ghost btn-sm" type="button" onClick={() => { setTyped(""); setOpen(true); }}>Deactivate</button>}
+      {u.role !== "vendor" && u.status === "deactivated" && <button className="btn btn-secondary btn-sm" type="button" onClick={() => run("reactivate")}>Reactivate</button>}
+      {u.role !== "vendor" && u.status === "locked" && <button className="btn btn-secondary btn-sm" type="button" onClick={() => run("unlock")}>Unlock</button>}
       {open && (
         <Modal id={`ud-${u.id}`} title={`Deactivate ${u.full_name}?`} icon="lock" tone="red" onClose={() => setOpen(false)}
           sub="They'll be logged out everywhere and can't sign in. Their history stays in the audit log. You can reactivate later."
@@ -72,6 +101,6 @@ export function UserActions({ u }: { u: UserRow }) {
             <input id={`ud-c-${u.id}`} className="input" value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" /></div>
         </Modal>
       )}
-    </>
+    </div>
   );
 }

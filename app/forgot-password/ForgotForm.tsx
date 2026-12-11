@@ -56,6 +56,7 @@ export function ForgotForm() {
           {exhausted && (
             <div className="alert a-warn"><Icon name="warn" /><div><b>{limit!.used} of {limit!.limit} requests used</b>You can ask for another link in {limit!.nextInMinutes} minutes.</div></div>
           )}
+          <p className="small muted" style={{ textAlign: "center" }}>No email after a few minutes? Visit the property office with your valid ID and ask for a password link.</p>
           <Link className="small" href="/login" style={{ textAlign: "center" }}>← Back to login</Link>
         </div>
       </AuthCardPage>
@@ -75,7 +76,8 @@ export function ForgotForm() {
           {err && <span className="err"><Icon name="alert" size="sm" />{err}</span>}
         </div>
         <button className="btn btn-primary btn-block" type="submit" disabled={busy}>{busy && <span className="spin" />}Send reset link</button>
-        <Link className="small" href="/login" style={{ textAlign: "center" }}>← Back to login</Link>
+        <p className="small muted" style={{ textAlign: "center" }}>No email after a few minutes? Visit the property office with your valid ID and ask for a password link.</p>
+          <Link className="small" href="/login" style={{ textAlign: "center" }}>← Back to login</Link>
       </form>
     </AuthCardPage>
   );

@@ -55,8 +55,28 @@ export async function createUser(actor: Actor, input: { name: string; email: str
     await c.query("COMMIT");
     await sendEmail(email, "Set up your RentTrack account",
       `An account was created for you. Use this link to set your password. It expires in ${SETUP_HOURS} hours and works once.\n${appUrl()}/reset-password?token=${token}`);
-    return { id: u.id, email };
+    return { id: u.id, email, link: `${appUrl()}/reset-password?token=${token}`, hours: SETUP_HOURS };
   } catch (e) { await c.query("ROLLBACK"); throw e; } finally { c.release(); }
+}
+
+/** Team decision (no email service): the admin issues a one-time password link and gives it to the person
+ *  at the office. Earlier unused links for that account stop working. Valid for SETUP_HOURS, works once. */
+export async function issueResetLink(actor: Actor, id: number) {
+  const u = await q1<{ id: number; full_name: string; status: string }>("SELECT id, full_name, status FROM users WHERE id = $1", [id]);
+  if (!u) throw fail("User not found", "Refresh the page.", 404);
+  if (u.id === actor.userId) throw fail("Not allowed", "Change your own password from your account page.", 409);
+  if (u.status === "banned" || u.status === "deactivated") throw fail("Account not active", "Reactivate the account first.", 409);
+  const token = randomBytes(32).toString("base64url");
+  const c = await pool.connect();
+  try {
+    await c.query("BEGIN");
+    await c.query("UPDATE password_reset_tokens SET used_at = NOW() WHERE user_id = $1 AND used_at IS NULL", [id]);
+    await c.query(`INSERT INTO password_reset_tokens (user_id, token_hash, created_at, expires_at) VALUES ($1, $2, NOW(), NOW() + make_interval(hours => $3))`,
+      [id, sha256(token), SETUP_HOURS]);
+    await audit({ actorId: actor.userId, action: "PASSWORD_LINK_ISSUED", entity: `user:${id}`, ip: actor.ip, after: { hours: SETUP_HOURS } }, c);
+    await c.query("COMMIT");
+  } catch (e) { await c.query("ROLLBACK"); throw e; } finally { c.release(); }
+  return { name: u.full_name, link: `${appUrl()}/reset-password?token=${token}`, hours: SETUP_HOURS };
 }
 
 /** 6.2: deactivate (typed DEACTIVATE), reactivate and unlock. */
