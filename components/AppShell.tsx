@@ -40,7 +40,7 @@ export async function AppShell({ user, active, children }: { user: SessionUser; 
   const notifHref = isVendor ? "/portal/notifications" : "/admin/notifications";
   const profileHref = isVendor ? "/portal/profile" : "/account";
   const activeHref = nav.items
-    .filter((i) => active === i.href || active.startsWith(i.href + "/"))
+    .filter((i, k) => active === i.href || (k > 0 && active.startsWith(i.href + "/")))
     .sort((a, b) => b.href.length - a.href.length)[0]?.href;
 
   return (
