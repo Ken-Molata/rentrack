@@ -43,4 +43,5 @@ Results per milestone: `docs/TEST-RESULTS.md`.
 | M1 Auth and RBAC | Done |
 | M2 Units and leases | Done |
 | M3 Ledger and billing | Done |
-| M4 to M11 | Not started. Every route already exists with its role check and a placeholder body. |
+| M4 Applications and verification | Done |
+| M5 to M11 | Not started. Every route already exists with its role check and a placeholder body. |

@@ -226,3 +226,24 @@ a.u:hover{text-decoration:none;filter:brightness(.98)}
 /* M3: Add Charge drawer (HF-Rent-Dues.dc.html) */
 .drawer{position:fixed;top:0;right:0;bottom:0;width:420px;max-width:100%;background:#fff;box-shadow:-24px 0 60px rgba(15,23,42,.25);display:flex;flex-direction:column;z-index:6;overflow:auto}
 @media print{.side,.top,.ph button,.ph .btn,.no-print{display:none !important}.shell{display:block}.content{padding:0}}
+
+/* Screens AH, AJ, AQ (applications) */
+.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid #E2E8F0;border-radius:8px;background:#fff;font-size:13px;color:#334155;cursor:pointer}
+.chk input{width:16px;height:16px;margin-top:1px;accent-color:#16A34A;flex:none}
+.chk b{display:block;color:#1E293B;font-size:13px}
+.chk.on{border-color:#86EFAC;background:#F0FDF4}
+.chk.on-red{border-color:#FCA5A5;background:#FEF2F2}
+.sec-t{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#64748B}
+.doc-pick{display:flex;align-items:center;padding:10px 12px;border:0;border-radius:10px;font:500 13px Inter,sans-serif;cursor:pointer;color:#334155;background:transparent;width:100%}
+.doc-pick.on{color:#1D4ED8;background:#EFF6FF}
+.linkbtn{border:0;background:none;color:#2563EB;font:inherit;cursor:pointer;padding:0;text-decoration:underline}
+.lower{text-transform:lowercase}
+
+/* M4: Vendor Applications bento (HF-Applications.dc.html) */
+.bt:hover{text-decoration:none;filter:brightness(1.04)}
+.bt .big{font-size:46px;font-weight:700;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.bt .chip{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600}
+.span2{grid-column:span 2}.rows2{grid-row:span 2}
+.spark{display:flex;align-items:flex-end;gap:6px;height:64px;position:relative}
+.spark i{display:block;flex:1;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.32)}
+.spark i.hi{background:#fff}

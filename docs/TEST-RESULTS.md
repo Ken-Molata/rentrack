@@ -65,3 +65,24 @@ Run: `npm run db:reset`, then `npx playwright test --trace off` (45 e2e tests ac
 
 Extra checks: vendor My Ledger shows only their own statement with "Σ Charges ₱45,900.00 − Σ Payments ₱30,450.00 = ₱15,450.00" and gets 403 on staff ledgers; payment recorded with toast "₱15,000.00 credited to Kusina Express (V-205). New balance …" and `PAYMENT_RECORDED`; Property Manager sees the read-only banner, no write buttons, 403 on the payment API and the Payments page; CSV export for ledger (Finance, PM) and payments (Finance only), 403 for vendors.
 
+
+## M4. Applications and verification
+
+Run: `npx playwright test --trace off` (56 e2e tests across M0–M4 pass together; each suite from M3 on resets the database before it starts). 22 unit tests pass; typecheck clean.
+
+| ID | Result | Note |
+|---|---|---|
+| M4-1 | Pass | /apply shows "1. Create your account", "2. Owner, business and unit", "3. Upload your documents", "4. Review and submit" (plus the "Submitted" stepper item) and the "No codes to enter" box; no OTP, SMS or code field |
+| M4-2 | Pass | Mobile "0917 55" shows "Use an 11-digit number starting with 09, e.g. 0917 555 0143."; Continue disabled with "5 items left to fix"; Show me reveals the other missing fields |
+| M4-3 | Pass | TIN 100-200-304-000 shows the "already registered to a vendor account" message |
+| M4-4 | Pass | "John's Coffee" shows the "business name is already registered" message |
+| M4-5 | Pass | TIN 552-552-552-000 shows the generic message on TIN, ID number and registration number; cannot continue; "banned" not on the page or in the check response |
+| M4-6 | Pass | Carmen D. Rivera / Tinago Lutong Bahay / 301-554-118-000: "Valid TIN · not registered yet", "Name available", Continue enabled |
+| M4-7 | Pass | Preferred unit list holds only 106, 201, 202 |
+| M4-8 | Pass | 7.2 MB file and .heic file each show their own error and Retry; the other documents keep "Uploaded" |
+| M4-9 | Pass | Direct POST /api/apply with the banned TIN returns 422 with the generic message; no user or application saved; `APPLICATION_BLOCKED` logged |
+| M4-10 | Pass | Queue registry column shows "New · no match", "Banned · matches V-066 (TIN, ID)", "Possible duplicate · same name and birthdate as V-097", "Registered · now V-110", "Not registered · rejected" |
+| M4-11 | Pass | APP-2026-0144 sent back; ana@bicolpili.demo sees the reason and Re-upload; after re-upload and resubmit the application is back in Needs action |
+| M4-12 | Pass | Full submit and verify of Carmen's application creates V-1081 (Registered); her TIN then gives the M4-3 message |
+
+Extra checks: full submit flow (reference issued, logged in, In review); reject with a reason and note, then the applicant starts a new application from the same login; applicant gets 403 on the queue, the review page and the review API; a file link with a bad signature returns 403; screens checked visually against HF-Applications and HF-Application-Review. Not covered by a test: the staff walk-in submit and link expiry after 5 minutes.

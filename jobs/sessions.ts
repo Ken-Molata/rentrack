@@ -15,6 +15,9 @@ export async function runSessionCleanup() {
   );
   const n = r.rowCount ?? 0;
   // Logged only when something changed, so the every-minute run does not flood the audit log.
-  if (n > 0) await audit({ actorId: null, action: "JOB_SESSION_CLEANUP", entity: "sessions", after: { ended: n } });
+  // Files uploaded on the public form but never submitted are removed after a day (they belong to no one).
+  const f = await pool.query("DELETE FROM stored_files WHERE NOT claimed AND created_at < NOW() - interval '1 day'");
+  const files = f.rowCount ?? 0;
+  if (n > 0 || files > 0) await audit({ actorId: null, action: "JOB_SESSION_CLEANUP", entity: "sessions", after: { ended: n, unclaimed_files: files } });
   return n;
 }

@@ -66,7 +66,7 @@ export const ROUTES: Rule[] = [
   { prefix: "/leasing", roles: [A, "leasing_officer"], page: "Leasing Dashboard" },
   { prefix: "/account", roles: [...STAFF, ...PHASE2], page: "My Profile" },
   { prefix: "/portal", roles: ["vendor"], page: "Vendor Portal" },
-  { prefix: "/apply/status", roles: ["applicant"], page: "Application Status" },
+  { prefix: "/apply/status", roles: ["applicant", "vendor"], page: "Application Status" },
   { prefix: "/executive", roles: [A, "owner"], page: "Executive Summary" },
   { prefix: "/audit", roles: [A, "auditor"], page: "Audit Trail" },
   { prefix: "/facilities", roles: [A, "facilities"], page: "Assigned Spaces" },

@@ -23,3 +23,12 @@ export function leaseErrorJson(e: unknown) {
   }
   throw e;
 }
+
+/** JSON for an action error: the message, and per-field messages when the error carries them. */
+export function actionErrorJson(e: unknown) {
+  if (e instanceof LeaseError) {
+    const fields = (e as LeaseError & { fields?: Record<string, string> }).fields ?? (e.field ? { [e.field]: e.message } : undefined);
+    return NextResponse.json({ error: e.message, title: e.title, ...(fields ? { fields } : {}) }, { status: e.status });
+  }
+  throw e;
+}

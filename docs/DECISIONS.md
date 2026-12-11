@@ -74,6 +74,18 @@ spec go in `08-KNOWN-GAPS-AND-DECISIONS.md` instead.
 | 2026-12-11 | Generate Invoices | Review lists every vendor with a lease touching the period; a vendor whose leases end before the due date, start after it or already has base rent for the period is shown greyed with the reason. The Utilities column shows utilities already posted for the period; the run itself posts base rent only. Charges are inserted with `ON CONFLICT DO NOTHING`, so a second run posts nothing. | 03 4.2; screen P. Utility amounts are not defined anywhere. | P |
 | 2026-12-11 | Statement PDF | "Download PDF" opens the browser print dialog on a print layout of the statement (no PDF library or service). | Free and local only. | D, My Ledger |
 | 2026-12-11 | Charge description | Optional `description` on manual charges (Add Charge "Description"), stored in a new column. | Screen O drawer has the field; the seed has no column. | O |
+| 2026-12-11 | Uploaded files | Stored in the database (`stored_files`, BYTEA) under a random key, type checked by magic bytes (PDF, PNG, JPEG). Staff open them through a signed link that expires in 5 minutes (`/api/files/[id]`, admin and compliance only, `DOCUMENT_VIEWED` logged). Unclaimed uploads are deleted after 1 day by the sessions job. | Free hosts have no persistent disk; one store for local and deployed. | Apply, Application Review |
+| 2026-12-11 | Auto-match with OCR off | `ocr_enabled` is false, so every typed field is stored as "Unread" and the reviewer compares by eye; Unread does not block Accept. With OCR on it would. "Used by another vendor" is still checked against the permit table. | `08` D6 (OCR optional) over `03` 5.14.6. | Application Review |
+| 2026-12-11 | Banned match on submit | The server re-runs the registry check on submit. A banned match is refused with 422 and the generic message on TIN, ID number and registration number; nothing is saved, `application_flagged` +1, compliance gets "Application blocked: <name>", `APPLICATION_BLOCKED` logged. | CLAUDE.md banned rule, `03` 5.13. | Apply |
+| 2026-12-11 | Success text | The submitted step says "…no duplicate record was found." The screen sample mentions banned records; that word is removed because applicants must never see it. | CLAUDE.md. | Apply step 5 |
+| 2026-12-11 | Missing documents | A required document never uploaded shows in the review list as "Not uploaded" (placeholder, no file); it can only be sent back for a fix. | Seeded applications have few documents. | Application Review |
+| 2026-12-11 | Admin ban override | The "until a System Administrator overrides it" path is built with bans in M7. | M7 owns bans. | Applications |
+| 2026-12-11 | Application notifications | Compliance: "New application", "Application blocked: <name>". Applicant: "Application submitted", "Documents need fixing", "Application verified". Leasing: "New verified vendor". Emails go to the console mailer. | No wording given in `03`. | — |
+| 2026-12-11 | Status page for vendors | /apply/status allows roles applicant and vendor, so a newly verified vendor can still read the outcome. | `03` 5.15. | Application Status |
+| 2026-12-11 | Reapplying after rejection | A rejected applicant logs in with the same account and uses "Start a new application" on /apply/status; it opens at step 2 with their details filled in. | `03` 5.15 step 8 ("they may apply again"). | Application Status |
+| 2026-12-11 | Demo permit number | "Fill demo data" and the tests use NC-BP-DEMO-2101, because the screen sample NC-BP-DEMO-8812 already belongs to V-103 and is correctly flagged "Used by another vendor". | Never change the seed. | Apply |
+| 2026-12-11 | Vendor IDs | New vendors get V-(highest number + 1), application IDs APP-YYYY-NNNN, both under an advisory lock. | Plainest rule matching the seed. | — |
+| 2026-12-11 | Stepper | The wizard shows 5 stepper items (4 steps plus "Submitted") as in HF-Apply; `07` M4-1 counts the 4 steps. | Screen wins on layout. | Apply |
 
 ## Schema changes after the seed
 
@@ -84,6 +96,7 @@ spec go in `08-KNOWN-GAPS-AND-DECISIONS.md` instead.
 | 2026-12-11 | 003_email_reminders.sql | Add `users.email_reminders BOOLEAN DEFAULT TRUE` | Screen AA checkbox "Email me payment and permit reminders" has no column in the seed |
 | 2026-12-11 | 004_units_utilities_property_name.sql | Add `units.utilities TEXT[]` (existing units get water and power) and setting `property_name = 'RentTrack Demo Plaza'` | Screen L has Utilities checkboxes and AP shows utilities and "[Property name]"; the seed has neither |
 | 2026-12-11 | 005_ledger_notes_and_adjustment_links.sql | Add `payments.notes`, `payments.adjusts_payment_id`, `payments.adjusts_charge_id`, `charges.description`; link the seeded ADJ-0007 to OR-2026-1118 | Record Payment has a Notes field, Add Charge a Description, and an adjustment must name the entry it corrects |
+| 2026-12-11 | 006_applications_files.sql | New table `stored_files`; `applications` gets home_address, permit_type, permit_no, permit_expires, representative, resubmitted_at; `documents.file_key` nullable and new `documents.file_name` | Apply step 2 and 3 collect these fields; files are kept in the database; missing documents need a row without a file |
 
 ## Open questions for the team
 
@@ -97,3 +110,4 @@ spec go in `08-KNOWN-GAPS-AND-DECISIONS.md` instead.
 | 2026-12-11 | Is the late penalty 3% of the unpaid base rent only, or of everything unpaid for the period (utilities, other charges)? Built: base rent only. | No |
 | 2026-12-11 | Should a vendor whose lease has ended keep getting late penalties on an old unpaid balance? Built: no, penalties only while a lease is open. | No |
 | 2026-12-11 | Generate Invoices shows a Utilities column, but utility amounts are not defined anywhere. Built: the column shows utilities already posted; Finance adds utilities with Add Charge. | No |
+| 2026-12-11 | `03` 5.14 asks for a follow-up task when a permit is verified with the city. There is no task list in any screen. Built: the "Verified with the city" check is stored on the document only. | No |

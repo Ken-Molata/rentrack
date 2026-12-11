@@ -47,3 +47,23 @@ export function floorsOf(units: UnitRow[]): number[] {
 }
 
 export { todayISO };
+
+/** Public view of every unit (03 5.16): unit fields only, never the tenant. */
+export async function publicUnits() {
+  const { publicState } = await import("./public-units");
+  const rows = await allUnits(); // archived units are hidden
+  return rows.map((u) => {
+    const p = {
+      code: u.code, floor: u.floor, size: Number(u.size_m2), rent: Number(u.base_rent), type: TYPE_LABEL[u.unit_type] ?? u.unit_type,
+      loc: u.location ?? "", utilities: u.utilities, ends: u.lease_end, endsEarly: !!u.end_reason,
+      hold: u.res_status ? u.hold_until : null, holdFixed: u.res_status === "proof_in_review" || u.res_status === "confirmed",
+      manualOccupied: !u.lease_id && (u.status === "occupied" || u.status === "reserved"),
+    };
+    return { ...p, state: publicState(p, Date.now()).st };
+  });
+}
+
+/** Units an applicant can choose (screen AH, 07 M4-7): Available now, not on hold, not rented. */
+export async function openUnitCodes(): Promise<string[]> {
+  return (await publicUnits()).filter((u) => u.state === "open").map((u) => u.code);
+}
