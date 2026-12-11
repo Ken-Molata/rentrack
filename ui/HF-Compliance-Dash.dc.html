@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RentTrack — Compliance Officer dashboard</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="rt.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2563EB}a:hover{color:#1D4ED8}
+</style>
+</helmet>
+<div class="app" style="min-height:1060px">
+<aside class="side" aria-label="Main navigation">
+<div class="brand"><div class="logo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-4h4v4"/></svg></div>Rent<span>Track</span></div>
+<nav class="nav"><div class="nav-label">Compliance Officer</div>
+<a class="on" href="HF-Compliance-Dash.dc.html" aria-current="page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Dashboard</a>
+<a href="Compliance-Review.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/></svg>Review Queue<span class="cnt">5</span></a>
+<a href="HF-Vendors.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-4h4v4"/></svg>Vendors (view)</a>
+<a href="HF-Reports.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>Reports</a>
+</nav>
+<div class="side-foot"><div class="nav"><a href="HF-Profile.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>My Profile</a><a href="Login.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>Log out</a></div></div>
+</aside>
+<div class="main">
+<header class="top"><span class="muted">{{ t.today }}</span>
+<div class="top-r"><a class="iconbtn" href="HF-Notifications.dc.html" aria-label="Notifications"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><span class="pip"></span></a><button class="who" type="button"><span class="avatar">JC</span><span><b>J. Cruz</b><small>Compliance Officer</small></span></button></div></header>
+<div class="content">
+<div class="ph"><div><h1>Compliance Dashboard</h1><p>Oldest submissions first. Target: review within 3 business days.</p></div><a class="btn btn-primary" href="Compliance-Review.dc.html">Open review queue</a></div>
+<div class="kpis">
+<div class="card kpi"><span class="label">Pending review</span><div class="kpi-val" style="color:#A16207">5</div><span class="small muted">Oldest: {{ t.oldest }}</span></div>
+<div class="card kpi"><span class="label">Expiring ≤ 30 days</span><div class="kpi-val" style="color:#C2410C">2</div><span class="small muted">Reminders sent</span></div>
+<div class="card kpi"><span class="label">Flagged – expired</span><div class="kpi-val" style="color:#DC2626">1</div><span class="small muted">Flower Stall</span></div>
+<div class="card kpi"><span class="label">Missing permit</span><div class="kpi-val" style="color:#DC2626">1</div><span class="small muted">Bakery Co.</span></div>
+</div>
+<div class="grid2">
+<section class="card"><div class="card-h"><h2>Review queue</h2><span class="badge b-yellow">5 waiting</span></div>
+<div class="card-b" style="padding-top:4px;padding-bottom:4px">
+<div class="feed-i"><span class="ico ico-yellow" style="width:36px;height:36px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/></svg></span><div class="tx"><b>Bakery Co. · V-851</b><p>{{ t.w1 }}</p></div><a class="btn btn-secondary btn-sm" href="Compliance-Review.dc.html">Review</a></div>
+<div class="feed-i"><span class="ico ico-yellow" style="width:36px;height:36px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/></svg></span><div class="tx"><b>Print Hub · V-852</b><p>{{ t.w2 }}</p></div><a class="btn btn-secondary btn-sm" href="Compliance-Review.dc.html">Review</a></div>
+<div class="feed-i"><span class="ico ico-yellow" style="width:36px;height:36px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/></svg></span><div class="tx"><b>Kusina Express · V-853</b><p>{{ t.w3 }}</p></div><a class="btn btn-secondary btn-sm" href="Compliance-Review.dc.html">Review</a></div>
+</div></section>
+<section class="card"><div class="card-h"><h2>Permit expiries · December</h2><div class="legend"><span><i style="background:#FEF9C3"></i>Expiring</span><span><i style="background:#FEE2E2"></i>Expired</span></div></div>
+<div class="card-b"><div class="cal">
+<span class="h">Mo</span><span class="h">Tu</span><span class="h">We</span><span class="h">Th</span><span class="h">Fr</span><span class="h">Sa</span><span class="h">Su</span>
+<span style="background:transparent"></span><span class="x">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span>
+<span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span>
+<span>14</span><span class="w">15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span>
+<span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span>
+<span>28</span><span>29</span><span>30</span><span class="w">31</span><span style="background:transparent"></span><span style="background:transparent"></span><span style="background:transparent"></span>
+</div><p class="small muted" style="margin-top:12px">Dec 15 · Print Hub · Dec 31 · Kape Natin · Dec 1 · Flower Stall (expired)</p></div></section>
+</div>
+<div class="alert a-info"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/></svg><div><b>Role limits</b>Compliance Officers approve or reject permits (a reason is required to reject). Leases and finances are hidden.</div></div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1060}}'>
+class Component extends DCLogic {
+    componentDidMount() { this._tick = setInterval(() => this.forceUpdate(), 30000); }
+  componentWillUnmount() { clearInterval(this._tick); if (this.t) clearTimeout(this.t); if (this.t2) clearTimeout(this.t2); }
+  _now() { return new Date(); }
+  _ymd(d) { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Manila', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d || this._now()); }
+  _dn(ymd) { const p = ymd.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000; }
+  _days(from, to) { return this._dn(to || this._ymd()) - this._dn(from); }
+  _pl(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+  _fmt(d, o) { return new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: 'Asia/Manila' }, o)).format(d); }
+  _late(due) { const n = this._days(due); return n > 0 ? this._pl(n, 'day') : (n === 0 ? 'due today' : 'not yet due'); }
+  _lateN(due) { return Math.max(0, this._days(due)); }
+  _lateCls(due) { const n = this._days(due); return n > 15 ? 'b-red' : (n > 0 ? 'b-orange' : 'b-gray'); }
+  _ago(iso) {
+    const d = new Date(iso), m = Math.floor((this._now() - d) / 60000);
+    if (m < 1) return 'just now';
+    if (m < 60) return m + ' min ago';
+    const days = this._days(this._ymd(d));
+    if (days === 0) return Math.floor(m / 60) + ' h ago';
+    if (days === 1) return 'Yesterday';
+    if (days < 7) return days + ' days ago';
+    return this._fmt(d, { month: 'short', day: 'numeric' });
+  }
+  _stamp(iso) {
+    const d = new Date(iso), n = this._days(this._ymd(d)), t = this._fmt(d, { hour: 'numeric', minute: '2-digit' });
+    return (n === 0 ? 'Today ' : n === 1 ? 'Yesterday ' : this._fmt(d, { month: 'short', day: 'numeric' }) + ', ') + t;
+  }
+  _left(ymd) { const n = -this._days(ymd); return n > 1 ? 'in ' + n + ' days' : n === 1 ? 'tomorrow' : n === 0 ? 'today' : this._pl(-n, 'day') + ' ago'; }
+  _ends(ymd) { const n = -this._days(ymd); return n > 0 ? 'Ends in ' + this._pl(n, 'day') : n === 0 ? 'Ends today' : 'Ended ' + this._pl(-n, 'day') + ' ago'; }
+  _endsCls(ymd) { const n = -this._days(ymd); return n <= 0 ? 'b-gray' : n <= 30 ? 'b-orange' : 'b-yellow'; }
+  _exp(ymd) { const n = -this._days(ymd); return n > 0 ? 'Expiring in ' + this._pl(n, 'day') : n === 0 ? 'Expires today' : 'Expired ' + this._pl(-n, 'day') + ' ago'; }
+  _waiting(ymd) { const n = this._days(ymd); return n <= 0 ? 'Submitted today' : 'Waiting ' + this._pl(n, 'day'); }
+  _today() { return this._fmt(this._now(), { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }); }
+  _todayShort() { return this._fmt(this._now(), { month: 'short', day: 'numeric', year: 'numeric' }); }
+  _dayShort() { return this._fmt(this._now(), { weekday: 'short', month: 'short', day: 'numeric' }); }
+  _live() {
+    return {
+      today: this._today(), todayShort: this._todayShort(), dayShort: this._dayShort(),
+      oldest: this._pl(Math.max(0, this._days('2026-11-29')), 'day'),
+      w1: this._waiting('2026-11-29') + (this._days('2026-11-29') >= 3 ? ' · overdue for review' : ''),
+      w2: this._waiting('2026-11-30') + (this._days('2026-11-30') >= 3 ? ' · overdue for review' : ''),
+      w3: this._waiting('2026-12-01') + (this._days('2026-12-01') >= 3 ? ' · overdue for review' : '')
+    };
+  }
+  renderVals() { return { t: this._live() }; }
+}
+</script>
+</body>
+</html>

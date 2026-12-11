@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RentTrack — Vendor Portal mobile</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="rt.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2563EB}a:hover{color:#1D4ED8}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:600;color:#64748B;text-decoration:none;min-height:56px}
+.tab.on{color:#2563EB}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:#F8FAFC;display:flex;flex-direction:column;font-family:Inter,system-ui,sans-serif;overflow:hidden">
+<header style="background:#0F172A;color:#fff;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px">
+<button type="button" aria-label="Open menu" style="width:44px;height:44px;border:0;background:rgba(148,163,184,.15);color:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="brand" style="font-size:18px;padding:0">Rent<span>Track</span></div>
+<button type="button" aria-label="Notifications, 2 unread" style="width:44px;height:44px;border:0;background:rgba(148,163,184,.15);color:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;position:relative"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><span class="pip" style="box-shadow:0 0 0 2px #0F172A"></span></button>
+</header>
+<main style="flex:1;overflow:hidden;padding:16px;display:flex;flex-direction:column;gap:14px">
+<div><h1 style="font-size:22px">Hi, John's Coffee</h1><p class="small muted">Unit 104 · {{ t.dayShort }}</p></div>
+<div class="alert a-error" role="alert" style="padding:12px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><div><b>Account delinquent</b>₱15,450.00 is {{ t.l1 }} past due. <a href="#" style="color:#991B1B;font-weight:600;text-decoration:underline">How to pay</a></div></div>
+<div class="card kpi" style="padding:16px"><span class="label">Net outstanding balance</span><div class="kpi-val" style="color:#DC2626">₱15,450.00</div><div style="display:flex;justify-content:space-between;align-items:center"><span class="badge b-red"><span class="dot"></span>Delinquent</span><a href="#" class="small">View ledger →</a></div></div>
+<div class="card kpi" style="padding:16px"><span class="label">Permit status</span><div style="display:flex;align-items:center;gap:8px;font-size:18px;font-weight:700;color:#854D0E"><i style="width:10px;height:10px;border-radius:50%;background:#EAB308"></i>Pending Review</div><span class="small muted">Business_Permit_2026.pdf · Dec 1</span></div>
+<div class="card" style="padding:14px 16px;display:flex;flex-direction:column;gap:10px"><b style="color:#1E293B">Recent</b>
+<div style="display:flex;justify-content:space-between" class="small"><span>Oct 05 · Late fee</span><span style="color:#B91C1C;font-weight:600">+₱450.00</span></div>
+<div style="display:flex;justify-content:space-between" class="small"><span>Oct 01 · Base rent</span><span style="font-weight:600;color:#1E293B">+₱15,000.00</span></div>
+<div style="display:flex;justify-content:space-between" class="small"><span>Sep 15 · Payment</span><span style="color:#15803D;font-weight:600">−₱15,000.00</span></div></div>
+<a class="btn btn-primary btn-block" href="Permit-Upload.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>Upload permit</a>
+</main>
+<nav style="background:#fff;border-top:1px solid #E2E8F0;display:flex;padding:4px 8px 12px" aria-label="Bottom navigation">
+<a class="tab on" href="Vendor-Portal.dc.html" aria-current="page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+<a class="tab" href="Vendor-Ledger.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 17V7h3a3 3 0 0 1 0 6h-3M8 9.5h8M8 11.5h8"/></svg>Ledger</a>
+<a class="tab" href="Permit-Upload.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/></svg>Permits</a>
+<a class="tab" href="Login.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>Log out</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+    componentDidMount() { this._tick = setInterval(() => this.forceUpdate(), 30000); }
+  componentWillUnmount() { clearInterval(this._tick); if (this.t) clearTimeout(this.t); if (this.t2) clearTimeout(this.t2); }
+  _now() { return new Date(); }
+  _ymd(d) { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Manila', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d || this._now()); }
+  _dn(ymd) { const p = ymd.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000; }
+  _days(from, to) { return this._dn(to || this._ymd()) - this._dn(from); }
+  _pl(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+  _fmt(d, o) { return new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: 'Asia/Manila' }, o)).format(d); }
+  _late(due) { const n = this._days(due); return n > 0 ? this._pl(n, 'day') : (n === 0 ? 'due today' : 'not yet due'); }
+  _lateN(due) { return Math.max(0, this._days(due)); }
+  _lateCls(due) { const n = this._days(due); return n > 15 ? 'b-red' : (n > 0 ? 'b-orange' : 'b-gray'); }
+  _ago(iso) {
+    const d = new Date(iso), m = Math.floor((this._now() - d) / 60000);
+    if (m < 1) return 'just now';
+    if (m < 60) return m + ' min ago';
+    const days = this._days(this._ymd(d));
+    if (days === 0) return Math.floor(m / 60) + ' h ago';
+    if (days === 1) return 'Yesterday';
+    if (days < 7) return days + ' days ago';
+    return this._fmt(d, { month: 'short', day: 'numeric' });
+  }
+  _stamp(iso) {
+    const d = new Date(iso), n = this._days(this._ymd(d)), t = this._fmt(d, { hour: 'numeric', minute: '2-digit' });
+    return (n === 0 ? 'Today ' : n === 1 ? 'Yesterday ' : this._fmt(d, { month: 'short', day: 'numeric' }) + ', ') + t;
+  }
+  _left(ymd) { const n = -this._days(ymd); return n > 1 ? 'in ' + n + ' days' : n === 1 ? 'tomorrow' : n === 0 ? 'today' : this._pl(-n, 'day') + ' ago'; }
+  _ends(ymd) { const n = -this._days(ymd); return n > 0 ? 'Ends in ' + this._pl(n, 'day') : n === 0 ? 'Ends today' : 'Ended ' + this._pl(-n, 'day') + ' ago'; }
+  _endsCls(ymd) { const n = -this._days(ymd); return n <= 0 ? 'b-gray' : n <= 30 ? 'b-orange' : 'b-yellow'; }
+  _exp(ymd) { const n = -this._days(ymd); return n > 0 ? 'Expiring in ' + this._pl(n, 'day') : n === 0 ? 'Expires today' : 'Expired ' + this._pl(-n, 'day') + ' ago'; }
+  _waiting(ymd) { const n = this._days(ymd); return n <= 0 ? 'Submitted today' : 'Waiting ' + this._pl(n, 'day'); }
+  _today() { return this._fmt(this._now(), { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }); }
+  _todayShort() { return this._fmt(this._now(), { month: 'short', day: 'numeric', year: 'numeric' }); }
+  _dayShort() { return this._fmt(this._now(), { weekday: 'short', month: 'short', day: 'numeric' }); }
+  _live() {
+    return {
+      today: this._today(), todayShort: this._todayShort(), dayShort: this._dayShort(),
+      l1: this._late('2026-11-01')
+    };
+  }
+  renderVals() { return { t: this._live() }; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,651 @@
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "Admin-Dashboard.dc.html": {
+   "expand": "fill",
+   "h": 1180,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "Admin Dashboard",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "Auth-States.dc.html": {
+   "h": 2000,
+   "page": "auth",
+   "title": "Auth states — errors, lockout, logout, session",
+   "w": 1440,
+   "x": 1520,
+   "y": 0
+  },
+  "Compliance-Review.dc.html": {
+   "expand": "fill",
+   "h": 1000,
+   "page": "admin",
+   "title": "Compliance Review + Reject modal",
+   "w": 1440,
+   "x": 1520,
+   "y": 1300
+  },
+  "Feedback-States.dc.html": {
+   "h": 1640,
+   "page": "states",
+   "title": "Toasts, alerts, empty, loading, 403/404/429/500",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "Ledger-Billing.dc.html": {
+   "expand": "fill",
+   "h": 1000,
+   "is_interactive": true,
+   "page": "admin",
+   "title": "Ledger & Billing + Record Payment (interactive)",
+   "w": 1440,
+   "x": 0,
+   "y": 1300
+  },
+  "Login.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "is_interactive": true,
+   "page": "auth",
+   "title": "Login (interactive: validation + rate limit)",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "Main.dc.html": {
+   "h": 4520,
+   "page": "system",
+   "title": "Design System — tokens, components, icons",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "Permit-Upload.dc.html": {
+   "expand": "fill",
+   "h": 960,
+   "is_interactive": true,
+   "page": "vendor",
+   "title": "Permit Compliance upload (interactive validation)",
+   "w": 1440,
+   "x": 0,
+   "y": 1100
+  },
+  "Space-Allocation.dc.html": {
+   "expand": "fill",
+   "h": 1000,
+   "page": "admin",
+   "title": "Space Allocation + Assign Vendor modal",
+   "w": 1440,
+   "x": 1520,
+   "y": 0
+  },
+  "Users-Audit.dc.html": {
+   "expand": "fill",
+   "h": 1560,
+   "page": "admin",
+   "title": "User Management & Audit Logs",
+   "w": 1440,
+   "x": 0,
+   "y": 2420
+  },
+  "Vendor-Ledger.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "vendor",
+   "title": "Vendor — My Ledger",
+   "w": 1440,
+   "x": 1520,
+   "y": 0
+  },
+  "Vendor-Mobile.dc.html": {
+   "h": 844,
+   "page": "vendor",
+   "title": "Vendor Portal — mobile 390",
+   "w": 390,
+   "x": 1520,
+   "y": 1100
+  },
+  "Vendor-Portal.dc.html": {
+   "expand": "fill",
+   "h": 980,
+   "page": "vendor",
+   "title": "Vendor Portal — Dashboard",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "Wireframes.dc.html": {
+   "h": 2140,
+   "page": "wireframes",
+   "title": "Lo-Fi Wireframes — all core screens",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "Wireframes-More.dc.html": {
+   "h": 3400,
+   "page": "wireframes",
+   "title": "Lo-Fi Wireframes — role dashboards, vendor extras, Phase 2",
+   "w": 1440,
+   "x": 1520,
+   "y": 0
+  },
+  "Wireframes-Admin.dc.html": {
+   "h": 3900,
+   "page": "wireframes",
+   "title": "Lo-Fi Wireframes — admin modules I–U",
+   "w": 1440,
+   "x": 3040,
+   "y": 0
+  },
+  "HF-Vendors.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1000,
+   "title": "I · Tenants & Vendors",
+   "page": "modules",
+   "expand": "fill"
+  },
+  "HF-Vendor-Profile.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1100,
+   "title": "J · Vendor Profile",
+   "page": "modules",
+   "expand": "fill"
+  },
+  "HF-Unit-Detail.dc.html": {
+   "x": 0,
+   "y": 1240,
+   "w": 1440,
+   "h": 1000,
+   "title": "K · Unit Detail",
+   "page": "modules",
+   "expand": "fill"
+  },
+  "HF-Unit-Form.dc.html": {
+   "x": 1520,
+   "y": 1240,
+   "w": 1440,
+   "h": 1000,
+   "title": "L · Add / Edit Unit (validation)",
+   "page": "modules",
+   "expand": "fill"
+  },
+  "HF-Leases.dc.html": {
+   "x": 0,
+   "y": 2480,
+   "w": 1440,
+   "h": 1000,
+   "title": "M · Leases & Assignments",
+   "page": "modules",
+   "expand": "fill"
+  },
+  "HF-Lease-Detail.dc.html": {
+   "x": 1520,
+   "y": 2480,
+   "w": 1440,
+   "h": 1000,
+   "title": "N · Lease Detail + End Assignment modal",
+   "page": "modules",
+   "expand": "fill"
+  },
+  "HF-Rent-Dues.dc.html": {
+   "x": 0,
+   "y": 3720,
+   "w": 1440,
+   "h": 1000,
+   "title": "O · Rent & Dues + Add Charge",
+   "page": "modules",
+   "expand": "fill"
+  },
+  "HF-Invoices.dc.html": {
+   "x": 1520,
+   "y": 3720,
+   "w": 1440,
+   "h": 1000,
+   "title": "P · Generate Invoices",
+   "page": "modules",
+   "expand": "fill"
+  },
+  "HF-Payments.dc.html": {
+   "x": 0,
+   "y": 4960,
+   "w": 1440,
+   "h": 1000,
+   "title": "Q · Payments",
+   "page": "modules",
+   "expand": "fill"
+  },
+  "HF-Reports.dc.html": {
+   "x": 1520,
+   "y": 4960,
+   "w": 1440,
+   "h": 1100,
+   "title": "R · Reports",
+   "page": "modules",
+   "expand": "fill"
+  },
+  "HF-Notifications.dc.html": {
+   "x": 0,
+   "y": 6200,
+   "w": 1440,
+   "h": 1000,
+   "title": "S · Notifications",
+   "page": "modules",
+   "expand": "fill"
+  },
+  "HF-Settings.dc.html": {
+   "x": 1520,
+   "y": 6200,
+   "w": 1440,
+   "h": 1100,
+   "title": "T · System Settings",
+   "page": "modules",
+   "expand": "fill"
+  },
+  "HF-Profile.dc.html": {
+   "x": 0,
+   "y": 7440,
+   "w": 1440,
+   "h": 1000,
+   "title": "U · My Profile & Password",
+   "page": "modules",
+   "expand": "fill"
+  },
+  "HF-PM-Dash.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1060,
+   "title": "V · Property Manager Dashboard",
+   "page": "roles",
+   "expand": "fill"
+  },
+  "HF-Leasing-Dash.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1060,
+   "title": "W · Leasing Officer Dashboard",
+   "page": "roles",
+   "expand": "fill"
+  },
+  "HF-Finance-Dash.dc.html": {
+   "x": 0,
+   "y": 1240,
+   "w": 1440,
+   "h": 1060,
+   "title": "X · Finance Officer Dashboard",
+   "page": "roles",
+   "expand": "fill"
+  },
+  "HF-Compliance-Dash.dc.html": {
+   "x": 1520,
+   "y": 1240,
+   "w": 1440,
+   "h": 1060,
+   "title": "Y · Compliance Officer Dashboard",
+   "page": "roles",
+   "expand": "fill"
+  },
+  "HF-Exec.dc.html": {
+   "x": 0,
+   "y": 2800,
+   "w": 1440,
+   "h": 1000,
+   "title": "AD · Owner / Executive Summary (read-only)",
+   "page": "roles",
+   "expand": "fill"
+  },
+  "HF-Auditor.dc.html": {
+   "x": 1520,
+   "y": 2800,
+   "w": 1440,
+   "h": 1000,
+   "title": "AE · Internal Auditor (read-only)",
+   "page": "roles",
+   "expand": "fill"
+  },
+  "HF-Facilities.dc.html": {
+   "x": 0,
+   "y": 4040,
+   "w": 1440,
+   "h": 1000,
+   "title": "AF · Facilities / Maintenance (read-only)",
+   "page": "roles",
+   "expand": "fill"
+  },
+  "HF-FrontDesk.dc.html": {
+   "x": 1520,
+   "y": 4040,
+   "w": 1440,
+   "h": 1000,
+   "title": "AG · Security / Front Desk (read-only)",
+   "page": "roles",
+   "expand": "fill"
+  },
+  "HF-Vendor-Notifications.dc.html": {
+   "x": 0,
+   "y": 2180,
+   "w": 1440,
+   "h": 980,
+   "title": "Z · Vendor Notifications",
+   "page": "vendor",
+   "expand": "fill"
+  },
+  "HF-Vendor-Account.dc.html": {
+   "x": 1520,
+   "y": 2180,
+   "w": 1440,
+   "h": 980,
+   "title": "AA · Vendor Profile & Password",
+   "page": "vendor",
+   "expand": "fill"
+  },
+  "HF-Password-Recovery.dc.html": {
+   "x": 0,
+   "y": 1020,
+   "w": 1440,
+   "h": 1120,
+   "title": "AB / AC · Forgot & Reset Password (all states)",
+   "page": "auth"
+  },
+  "HF-Apply.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1500,
+   "title": "AH · Apply as a vendor (interactive: live field checks, registry check, documents, permit type, consent)",
+   "page": "verify",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "HF-Applications.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1160,
+   "title": "AI · Vendor applications queue (registry check: new, duplicate, banned, registered)",
+   "page": "verify",
+   "expand": "fill"
+  },
+  "HF-Application-Review.dc.html": {
+   "x": 0,
+   "y": 1620,
+   "w": 1440,
+   "h": 1300,
+   "title": "AJ · Application review + permit validation checklist (interactive)",
+   "page": "verify",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "HF-Violations.dc.html": {
+   "x": 1520,
+   "y": 1620,
+   "w": 1440,
+   "h": 1400,
+   "title": "AK · Violations & standing: record, suspend, terminate, disputes (interactive)",
+   "page": "verify",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "HF-Vendor-Standing.dc.html": {
+   "x": 0,
+   "y": 3140,
+   "w": 1440,
+   "h": 1560,
+   "title": "AL · Vendor: My Standing, final warning, acknowledge then dispute, decision (interactive)",
+   "page": "verify",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "HF-System-Health.dc.html": {
+   "x": 1520,
+   "y": 3140,
+   "w": 1440,
+   "h": 1320,
+   "title": "AM · System Health: error and conflict counters",
+   "page": "verify",
+   "expand": "fill"
+  },
+  "HF-Settings-Violations.dc.html": {
+   "x": 0,
+   "y": 4780,
+   "w": 1440,
+   "h": 1200,
+   "title": "AN · Settings: violations and verification",
+   "page": "verify",
+   "expand": "fill"
+  },
+  "HF-Verify-States.dc.html": {
+   "x": 1520,
+   "y": 4580,
+   "w": 1440,
+   "h": 2700,
+   "title": "AO · Ban, permit and counter states",
+   "page": "verify"
+  },
+  "HF-Units.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 1100,
+   "title": "AP · Public: available units and floor plan (interactive)",
+   "page": "verify",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "HF-Application-Status.dc.html": {
+   "x": 3040,
+   "y": 1620,
+   "w": 1440,
+   "h": 1200,
+   "title": "AQ · Applicant: status, reasons, re-upload and resubmit (interactive)",
+   "page": "verify",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "HF-Vendor-Payments.dc.html": {
+   "x": 3040,
+   "y": 2940,
+   "w": 1440,
+   "h": 1240,
+   "title": "AR · Vendor: reservation hold countdown and proof of payment upload (interactive)",
+   "page": "verify",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "HF-Payment-Proofs.dc.html": {
+   "x": 3040,
+   "y": 4300,
+   "w": 1440,
+   "h": 1500,
+   "title": "AS · Finance: payment proofs review and unit holds (interactive)",
+   "page": "verify",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "HF-Mirror-States.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 4700,
+   "title": "AT · Staff view vs vendor view: what each side sees for every event",
+   "page": "verify",
+   "expand": "fill",
+   "is_interactive": false
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-12-01T08:00:00Z",
+  "v": 1
+ },
+ "designSystems": [],
+ "launch": {
+  "page": "system",
+  "view": "canvas"
+ },
+ "notes": {
+  "modulesTitle": {
+   "kind": "title1",
+   "maxW": 2960,
+   "page": "modules",
+   "text": "Admin modules — vendors, units, leases, billing, payments, reports, settings",
+   "x": 0,
+   "y": -300
+  },
+  "rolesTitle": {
+   "kind": "title1",
+   "maxW": 2960,
+   "page": "roles",
+   "text": "Role dashboards — Property Manager · Leasing · Finance · Compliance",
+   "x": 0,
+   "y": -300
+  },
+  "phase2Title": {
+   "kind": "title1",
+   "maxW": 2960,
+   "page": "roles",
+   "text": "Phase 2 · read-only views — Owner · Auditor · Facilities · Front Desk",
+   "x": 0,
+   "y": 2500
+  },
+  "adminTitle": {
+   "kind": "title1",
+   "maxW": 2960,
+   "page": "admin",
+   "text": "Admin Portal — Property Manager · Leasing · Finance · Compliance · System Admin",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  },
+  "authTitle": {
+   "kind": "title1",
+   "maxW": 2960,
+   "page": "auth",
+   "text": "Authentication, RBAC & Rate Limiting",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  },
+  "vendorTitle": {
+   "kind": "title1",
+   "maxW": 2960,
+   "page": "vendor",
+   "text": "Vendor / Tenant Portal",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  },
+  "verifyTitle": {
+   "kind": "title1",
+   "maxW": 6000,
+   "page": "verify",
+   "text": "Vendor verification, violations, bans and system health",
+   "x": 0,
+   "y": -300
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Wireframes.dc.html",
+  "Wireframes-More.dc.html",
+  "Wireframes-Admin.dc.html",
+  "Login.dc.html",
+  "Auth-States.dc.html",
+  "Admin-Dashboard.dc.html",
+  "Space-Allocation.dc.html",
+  "Ledger-Billing.dc.html",
+  "Compliance-Review.dc.html",
+  "Users-Audit.dc.html",
+  "Vendor-Portal.dc.html",
+  "Vendor-Ledger.dc.html",
+  "Permit-Upload.dc.html",
+  "Vendor-Mobile.dc.html",
+  "Feedback-States.dc.html",
+  "HF-Vendors.dc.html",
+  "HF-Vendor-Profile.dc.html",
+  "HF-Unit-Detail.dc.html",
+  "HF-Unit-Form.dc.html",
+  "HF-Leases.dc.html",
+  "HF-Lease-Detail.dc.html",
+  "HF-Rent-Dues.dc.html",
+  "HF-Invoices.dc.html",
+  "HF-Payments.dc.html",
+  "HF-Reports.dc.html",
+  "HF-Notifications.dc.html",
+  "HF-Settings.dc.html",
+  "HF-Profile.dc.html",
+  "HF-PM-Dash.dc.html",
+  "HF-Leasing-Dash.dc.html",
+  "HF-Finance-Dash.dc.html",
+  "HF-Compliance-Dash.dc.html",
+  "HF-Exec.dc.html",
+  "HF-Auditor.dc.html",
+  "HF-Facilities.dc.html",
+  "HF-FrontDesk.dc.html",
+  "HF-Vendor-Notifications.dc.html",
+  "HF-Vendor-Account.dc.html",
+  "HF-Password-Recovery.dc.html",
+  "HF-Apply.dc.html",
+  "HF-Applications.dc.html",
+  "HF-Application-Review.dc.html",
+  "HF-Violations.dc.html",
+  "HF-Vendor-Standing.dc.html",
+  "HF-System-Health.dc.html",
+  "HF-Settings-Violations.dc.html",
+  "HF-Verify-States.dc.html",
+  "HF-Units.dc.html",
+  "HF-Application-Status.dc.html",
+  "HF-Vendor-Payments.dc.html",
+  "HF-Payment-Proofs.dc.html",
+  "HF-Mirror-States.dc.html"
+ ],
+ "pages": [
+  {
+   "id": "system",
+   "name": "1 · Design System"
+  },
+  {
+   "id": "wireframes",
+   "name": "2 · Wireframes (Lo-Fi)"
+  },
+  {
+   "id": "auth",
+   "name": "3 · Login, Logout & Security"
+  },
+  {
+   "id": "admin",
+   "name": "4 · Admin Portal (Hi-Fi)"
+  },
+  {
+   "id": "vendor",
+   "name": "5 · Vendor Portal (Hi-Fi)"
+  },
+  {
+   "id": "states",
+   "name": "6 · Messages, Errors & States"
+  },
+  {
+   "id": "modules",
+   "name": "7 · Admin Modules (Hi-Fi)"
+  },
+  {
+   "id": "roles",
+   "name": "8 · Role Dashboards & Phase 2 (Hi-Fi)"
+  },
+  {
+   "id": "verify",
+   "name": "9 · Verification, Violations & Health (Hi-Fi)"
+  }
+ ],
+ "title": "RentTrack — Wireframes & Hi-Fi UI/UX"
+}

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RentTrack — Permit Compliance</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="rt.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2563EB}a:hover{color:#1D4ED8}
+.hist{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #F1F5F9;border-radius:10px}
+.chip{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid #E2E8F0;border-radius:10px;background:#fff;width:100%;text-align:left}
+</style>
+</helmet>
+<div class="app" style="min-height:960px">
+<aside class="side" aria-label="Main navigation">
+<div class="brand"><div class="logo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-4h4v4"/></svg></div>Rent<span>Track</span></div>
+<nav class="nav"><div class="nav-label">Vendor menu</div>
+<a href="Vendor-Portal.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Dashboard</a>
+<a href="Vendor-Ledger.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 17V7h3a3 3 0 0 1 0 6h-3M8 9.5h8M8 11.5h8"/></svg>My Ledger</a>
+<a class="on" href="Permit-Upload.dc.html" aria-current="page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/></svg>Permit Compliance</a>
+<a href="#"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>Notifications<span class="cnt">2</span></a>
+<a href="#"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>My Profile</a>
+</nav>
+<div class="side-foot"><div class="nav"><a href="Login.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>Log out</a></div></div>
+</aside>
+
+<div class="main">
+<header class="top"><span class="muted">Tuesday, December 1, 2026</span>
+<div class="top-r"><button class="iconbtn" type="button" aria-label="Notifications"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><span class="pip"></span></button><button class="who" type="button"><span class="avatar">JC</span><span><b>John's Coffee</b><small>Vendor · Unit 104</small></span></button></div></header>
+
+<div class="content">
+<div><h1>Permit Compliance</h1><p class="muted" style="margin-top:4px">Upload your current business permit. The Compliance Officer reviews it within 3 business days.</p></div>
+
+<sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+<div class="alert a-success" role="status"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><div><b>Permit submitted for review</b>{{ doneText }} You'll get a notification once it's approved or rejected.</div></div>
+</sc-if>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:24px;align-items:start">
+<form class="card" style="grid-column:span 2;min-width:0" onSubmit="{{ submit }}" novalidate="novalidate">
+<div class="card-h"><h2>Upload New Permit</h2><span class="small muted">{{ quotaText }}</span></div>
+<div class="card-b" style="display:flex;flex-direction:column;gap:18px;max-width:640px;margin:0 auto;width:100%">
+<sc-if value="{{ hasErrors }}" hint-placeholder-val="{{ false }}"><div class="alert a-error" role="alert"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg><div><b>{{ errorCountText }}</b>Your permit wasn't submitted.</div></div></sc-if>
+
+<div class="alert a-info" role="note"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><div><b>We only accept a permit issued to your verified business and owner</b>The business name and owner on the permit must match your verified account: <b>John's Coffee</b>, owned by <b>Juan Dela Cruz</b>. A permit in another person's or business's name will be rejected, even if it is valid. If your details changed, ask the office to update your account first.</div></div>
+<div class="field"><label for="ptype">Permit type<span class="req">*</span></label><select id="ptype" class="input {{ c.type }}" value="{{ f.type }}" onChange="{{ set.type }}"><option value="">Choose a type</option><option value="new">New business permit</option><option value="renewal">Renewal</option><option value="amended">Amended permit (change of name, line or address)</option><option value="special">Special or temporary permit (event, bazaar)</option></select><sc-if value="{{ e.type }}" hint-placeholder-val="{{ false }}"><span class="err"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>{{ e.type }}</span></sc-if><span class="help">{{ typeHelp }}</span></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px"><div class="field"><label for="pbiz">Business name on the permit<span class="req">*</span></label><input id="pbiz" class="input {{ c.biz }}" placeholder="As printed on the permit" value="{{ f.biz }}" onChange="{{ set.biz }}"><sc-if value="{{ e.biz }}" hint-placeholder-val="{{ false }}"><span class="err"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>{{ e.biz }}</span></sc-if></div><div class="field"><label for="powner">Owner name on the permit<span class="req">*</span></label><input id="powner" class="input {{ c.owner }}" placeholder="As printed on the permit" value="{{ f.owner }}" onChange="{{ set.owner }}"><sc-if value="{{ e.owner }}" hint-placeholder-val="{{ false }}"><span class="err"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>{{ e.owner }}</span></sc-if></div></div>
+<div class="field"><span class="flabel">Permit document<span class="req">*</span></span>
+<sc-if value="{{ noFile }}" hint-placeholder-val="{{ true }}">
+<label class="drop {{ dropCls }}"><input type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg" onChange="{{ onFile }}" aria-label="Choose permit file">
+<span class="ico ico-blue" style="width:48px;height:48px;border-radius:50%"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></span>
+<b style="color:#1E293B">Click to upload or drag and drop</b><span class="small muted">PDF, PNG or JPEG · max 5 MB · one file</span></label>
+</sc-if>
+<sc-if value="{{ hasFile }}" hint-placeholder-val="{{ false }}">
+<div class="chip {{ chipCls }}" style="{{ chipStyle }}"><span class="ico ico-blue"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/></svg></span><div style="flex:1;min-width:0"><b style="color:#1E293B;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ fileName }}</b><span class="small muted">{{ fileMeta }}</span></div><button type="button" class="btn btn-ghost btn-sm" onClick="{{ removeFile }}" aria-label="Remove file">Remove</button></div>
+</sc-if>
+<sc-if value="{{ e.file }}" hint-placeholder-val="{{ false }}"><span class="err"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>{{ e.file }}</span></sc-if>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="small muted">No file handy? Try:</span><button class="btn btn-secondary btn-sm" type="button" onClick="{{ demoGood }}">Valid PDF</button><button class="btn btn-secondary btn-sm" type="button" onClick="{{ demoType }}">Wrong type (.docx)</button><button class="btn btn-secondary btn-sm" type="button" onClick="{{ demoBig }}">Too large (8.4 MB)</button></div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+<div class="field"><label for="pno">Permit number<span class="req">*</span></label><input id="pno" class="input {{ c.no }}" placeholder="e.g. BP-2026-00451" value="{{ f.no }}" onChange="{{ set.no }}">
+<sc-if value="{{ e.no }}" hint-placeholder-val="{{ false }}"><span class="err"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>{{ e.no }}</span></sc-if></div>
+<div class="field"><label for="pexp">Permit expiration date<span class="req">*</span></label><input id="pexp" class="input {{ c.exp }}" type="date" min="{{ minExp }}" value="{{ f.exp }}" onChange="{{ set.exp }}">
+<sc-if value="{{ e.exp }}" hint-placeholder-val="{{ false }}"><span class="err"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>{{ e.exp }}</span></sc-if>
+<sc-if value="{{ expHelp }}" hint-placeholder-val="{{ true }}"><span class="help">Must be a future date.</span></sc-if></div>
+</div>
+
+<label class="check"><input type="checkbox" checked="{{ f.agree }}" onChange="{{ toggleAgree }}">I confirm this permit is authentic and was issued to John's Coffee and Juan Dela Cruz.<span class="req">*</span></label>
+<sc-if value="{{ e.agree }}" hint-placeholder-val="{{ false }}"><span class="err" style="margin-top:-10px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>{{ e.agree }}</span></sc-if>
+
+<sc-if value="{{ uploading }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between" class="small"><span>Uploading securely…</span><span>{{ progress }}%</span></div><div style="height:8px;background:#E2E8F0;border-radius:6px;overflow:hidden"><div style="{{ barStyle }}"></div></div></div></sc-if>
+
+<button class="btn btn-primary btn-block" type="submit" disabled="{{ uploading }}"><sc-if value="{{ uploading }}" hint-placeholder-val="{{ false }}"><span class="spin"></span></sc-if>{{ btnText }}</button>
+<p class="small muted" style="display:flex;gap:6px;align-items:center;justify-content:center"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Stored privately · scanned and renamed on upload · only you and Compliance can view it</p>
+</div>
+</form>
+
+<section class="card">
+<div class="card-h"><h2>Current Status</h2></div>
+<div class="card-b" style="display:flex;flex-direction:column;gap:16px">
+<div class="alert {{ statusCls }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>{{ statusTitle }}</b>{{ statusText }}</div></div>
+<span class="label">Document history</span>
+<sc-for list="{{ history }}" as="h" hint-placeholder-count="3">
+<div class="hist"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#64748B"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/></svg><div style="flex:1;min-width:0"><b style="color:#1E293B;display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ h.name }}</b><span class="small muted">{{ h.date }}</span></div><span class="badge {{ h.cls }}">{{ h.status }}</span></div>
+</sc-for>
+</div></section>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = {
+      file: null, f: { type: '', biz: '', owner: '', no: '', exp: '', agree: false }, submitted: false, uploading: false, progress: 0, done: false, doneText: '', used: 1,
+      history: [
+        { name: 'Business_Permit_2026_v1.pdf', date: 'Nov 24, 2026', status: 'Rejected', cls: 'b-red' },
+        { name: 'Business_Permit_2025.pdf', date: 'Jan 10, 2025', status: 'Expired', cls: 'b-red' }
+      ]
+    };
+  }
+  componentWillUnmount() { clearInterval(this.t); }
+  fileErr(file) {
+    if (!file) return 'Choose your permit file to upload.';
+    const ext = (file.name.split('.').pop() || '').toLowerCase();
+    const okExt = ['pdf', 'png', 'jpg', 'jpeg'].indexOf(ext) >= 0;
+    const okMime = !file.type || ['application/pdf', 'image/png', 'image/jpeg'].indexOf(file.type) >= 0;
+    if (!okExt || !okMime) return '"' + file.name + '" isn\'t supported. Upload a PDF, PNG or JPEG.';
+    if (file.size === 0) return 'This file is empty. Choose another file.';
+    if (file.size > 5 * 1024 * 1024) return 'File is ' + (file.size / 1048576).toFixed(1) + ' MB. The limit is 5 MB — compress or scan at a lower resolution.';
+    if (file.name.length > 120) return 'File name is too long (max 120 characters).';
+    return '';
+  }
+  _ymd(add) { const d = new Date(Date.now() + 8 * 3600000 + add * 86400000); return d.toISOString().slice(0, 10); }
+  validate() {
+    const s = this.state, e = {};
+    const fe = this.fileErr(s.file); if (fe) e.file = fe;
+    const n = (v) => String(v || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (!s.f.type) e.type = 'Choose the permit type.';
+    if (!s.f.biz.trim()) e.biz = 'Business name on the permit is required.';
+    else if (n(s.f.biz) !== n("John's Coffee")) e.biz = "This doesn't match your verified business (John's Coffee). We only accept a permit issued to your business.";
+    if (!s.f.owner.trim()) e.owner = 'Owner name on the permit is required.';
+    else if (n(s.f.owner) !== n('Juan Dela Cruz')) e.owner = "This doesn't match the verified owner (Juan Dela Cruz). We only accept a permit issued to the account owner.";
+    if (!s.f.no.trim()) e.no = 'Permit number is required.';
+    else if (!/^[A-Za-z0-9-]{5,30}$/.test(s.f.no.trim())) e.no = 'Use 5–30 letters, numbers or dashes.';
+    if (!s.f.exp) e.exp = 'Expiration date is required.';
+    else if (s.f.exp <= this._ymd(0)) e.exp = 'This permit is already expired. Upload a current permit.';
+    else if (s.f.exp > this._ymd(1826)) e.exp = 'Date is more than 5 years away — check the year.';
+    if (!s.f.agree) e.agree = 'Please confirm the document is authentic.';
+    return e;
+  }
+  renderVals() {
+    const s = this.state;
+    const e = s.submitted ? this.validate() : (s.file ? (this.fileErr(s.file) ? { file: this.fileErr(s.file) } : {}) : {});
+    const n = s.submitted ? Object.keys(e).length : 0;
+    const setF = (k) => (ev) => this.setState({ f: Object.assign({}, this.state.f, { [k]: ev.target.value }) });
+    const pick = (file) => this.setState({ file, done: false });
+    const fErr = e.file;
+    const last = s.history[0];
+    const pending = last && last.status === 'Pending';
+    return {
+      f: s.f, e, c: { type: e.type ? 'is-err' : '', biz: e.biz ? 'is-err' : '', owner: e.owner ? 'is-err' : '', no: e.no ? 'is-err' : '', exp: e.exp ? 'is-err' : '' },
+      minExp: this._ymd(1),
+      typeHelp: ({ new: 'First permit for this business.', renewal: 'This year\'s renewal of your current permit.', amended: 'Upload the amended permit. The office checks that your account was updated first.', special: 'Temporary permits are accepted only for the event dates printed on them.' })[s.f.type] || 'Pick the type printed on your permit.',
+      hasErrors: n > 0, errorCountText: 'Please fix ' + n + (n === 1 ? ' item' : ' items'),
+      noFile: !s.file, hasFile: !!s.file, dropCls: fErr ? 'is-err' : '',
+      fileName: s.file ? s.file.name : '', fileMeta: s.file ? ((s.file.size / 1048576).toFixed(2) + ' MB · ' + (fErr ? 'not accepted' : 'ready to upload')) : '',
+      chipCls: '', chipStyle: fErr ? 'border-color:#FCA5A5;background:#FEF2F2' : 'border-color:#86EFAC;background:#F0FDF4',
+      expHelp: !e.exp,
+      uploading: s.uploading, progress: s.progress, barStyle: 'height:100%;background:#2563EB;width:' + s.progress + '%',
+      btnText: s.uploading ? 'Uploading…' : 'Submit Document for Review',
+      quotaText: (10 - s.used) + ' of 10 uploads left this hour',
+      done: s.done, doneText: s.doneText,
+      history: s.history,
+      statusCls: pending ? 'a-warn' : 'a-error',
+      statusTitle: pending ? 'Pending Review' : 'Action needed — no valid permit',
+      statusText: pending ? 'Your submitted permit is awaiting administration approval. You will be notified once reviewed.' : 'Your last permit was rejected and the previous one expired. Upload a current permit to stay compliant.',
+      onFile: (ev) => { const fl = ev.target.files && ev.target.files[0]; if (fl) pick({ name: fl.name, size: fl.size, type: fl.type }); },
+      removeFile: () => this.setState({ file: null }),
+      demoGood: () => pick({ name: 'Business_Permit_2026.pdf', size: 1887436, type: 'application/pdf' }),
+      demoType: () => pick({ name: 'permit_scan.docx', size: 402113, type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }),
+      demoBig: () => pick({ name: 'Permit_photo_raw.jpg', size: 8808038, type: 'image/jpeg' }),
+      toggleAgree: () => this.setState({ f: Object.assign({}, this.state.f, { agree: !this.state.f.agree }) }),
+      set: { type: setF('type'), biz: setF('biz'), owner: setF('owner'), no: setF('no'), exp: setF('exp') },
+      submit: (ev) => {
+        if (ev && ev.preventDefault) ev.preventDefault();
+        if (this.state.uploading) return;
+        this.setState({ submitted: true, done: false });
+        if (Object.keys(this.validate()).length) return;
+        this.setState({ uploading: true, progress: 0 });
+        clearInterval(this.t);
+        this.t = setInterval(() => {
+          const p = Math.min(100, this.state.progress + 20);
+          if (p >= 100) {
+            clearInterval(this.t);
+            const name = this.state.file.name;
+            this.setState({ uploading: false, progress: 100, done: true, submitted: false, used: this.state.used + 1,
+              doneText: name + ' (exp ' + this.state.f.exp + ') was uploaded.',
+              history: [{ name, date: new Date(Date.now() + 8 * 3600000).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }), status: 'Pending', cls: 'b-yellow' }].concat(this.state.history),
+              file: null, f: { type: '', biz: '', owner: '', no: '', exp: '', agree: false } });
+          } else this.setState({ progress: p });
+        }, 250);
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

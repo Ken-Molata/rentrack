@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RentTrack Design System</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="rt.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2563EB}a:hover{color:#1D4ED8}
+.sec{display:flex;flex-direction:column;gap:20px}
+.sec-h{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid #E2E8F0;padding-bottom:12px}
+.sec-h span{font-size:13px;font-weight:600;color:#2563EB}
+.sw{display:flex;flex-direction:column;gap:8px;width:150px}
+.sw i{display:block;height:72px;border-radius:10px;border:1px solid rgba(15,23,42,.08)}
+.sw b{font-size:13px;color:#1E293B}.sw code{font-size:12px;color:#64748B}
+.state{font-size:11px;font-weight:600;color:#94A3B8;letter-spacing:.06em;text-transform:uppercase}
+.ig{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
+.ic{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px;border:1px solid #E2E8F0;border-radius:10px;background:#fff;color:#334155;font-size:11px;text-align:center}
+.dst{width:100%;border-collapse:separate;border-spacing:0;overflow:clip}
+.dst thead th{text-align:left;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#64748B;padding:12px 16px;background:#F8FAFC;border-bottom:1px solid #E2E8F0;white-space:nowrap}
+.dst tbody td,.dst tbody th{padding:14px 16px;border-bottom:1px solid #F1F5F9;font-size:14px;color:#475569;vertical-align:middle;text-align:left;font-weight:400}
+.dst tfoot td{padding:14px 16px;background:#F8FAFC;font-size:14px;font-weight:600;color:#1E293B}
+.dst tbody tr:last-child td,.dst tbody tr:last-child th{border-bottom:1px solid #E2E8F0}
+.rules{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:13px;color:#475569;line-height:1.5}
+</style>
+</helmet>
+<div style="width:1440px;min-height:4520px;background:#F8FAFC;padding:64px 80px;display:flex;flex-direction:column;gap:56px;font-family:Inter,system-ui,sans-serif">
+
+<header style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div class="brand" style="color:#0F172A;padding:0"><div class="logo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"></rect><path d="M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-4h4v4"></path></svg></div>Rent<span style="color:#2563EB">Track</span></div>
+<h1 style="font-size:40px">Design System &amp; UI Kit</h1>
+<p style="font-size:16px;color:#64748B;max-width:720px">Commercial Space Allocation, Ledger &amp; Compliance Management. Tokens follow Chapter 3 of the proposal: Tailwind Blue-600 brand, Slate surfaces, Inter type, and green / yellow / red semantic statuses.</p>
+</div>
+<div style="display:flex;gap:8px"><span class="badge b-blue">v1.0</span><span class="badge b-gray">Next.js + Tailwind</span></div>
+</header>
+
+<section class="sec">
+<div class="sec-h"><span>01</span><h2>Color</h2></div>
+<div style="display:flex;gap:40px;flex-wrap:wrap">
+<div style="display:flex;flex-direction:column;gap:12px"><div class="label">Brand</div>
+<div style="display:flex;gap:12px">
+<div class="sw"><i style="background:#2563EB"></i><b>Blue-600</b><code>#2563EB · primary</code></div>
+<div class="sw"><i style="background:#1D4ED8"></i><b>Blue-700</b><code>#1D4ED8 · hover</code></div>
+<div class="sw"><i style="background:#EFF6FF"></i><b>Blue-50</b><code>#EFF6FF · active tint</code></div>
+</div></div>
+<div style="display:flex;flex-direction:column;gap:12px"><div class="label">Neutrals</div>
+<div style="display:flex;gap:12px">
+<div class="sw"><i style="background:#0F172A"></i><b>Slate-900</b><code>#0F172A · sidebar</code></div>
+<div class="sw"><i style="background:#1E293B"></i><b>Slate-800</b><code>#1E293B · headings</code></div>
+<div class="sw"><i style="background:#475569"></i><b>Slate-600</b><code>#475569 · body</code></div>
+<div class="sw"><i style="background:#E2E8F0"></i><b>Slate-200</b><code>#E2E8F0 · borders</code></div>
+<div class="sw"><i style="background:#F8FAFC"></i><b>Slate-50</b><code>#F8FAFC · app bg</code></div>
+</div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px"><div class="label">Semantic status</div>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<div class="sw"><i style="background:#16A34A"></i><b>Green-600</b><code>Approved · Available</code></div>
+<div class="sw"><i style="background:#F0FDF4"></i><b>Green-50</b><code>#F0FDF4 · surface</code></div>
+<div class="sw"><i style="background:#EAB308"></i><b>Yellow-500</b><code>Pending Review</code></div>
+<div class="sw"><i style="background:#FEFCE8"></i><b>Yellow-50</b><code>#FEFCE8 · surface</code></div>
+<div class="sw"><i style="background:#EA580C"></i><b>Orange-600</b><code>Expiring ≤ 30 days</code></div>
+<div class="sw"><i style="background:#DC2626"></i><b>Red-600</b><code>Expired · Delinquent</code></div>
+<div class="sw"><i style="background:#FEF2F2"></i><b>Red-50</b><code>#FEF2F2 · surface</code></div>
+</div>
+<p class="small muted">Accessibility: status text never uses -500/-600 yellow on white (fails 4.5:1). Text on tints uses the -800 shade (#854D0E, #166534, #991B1B). Status is always paired with an icon or label, never color alone.</p>
+</div>
+</section>
+
+<section class="sec">
+<div class="sec-h"><span>02</span><h2>Typography — Inter</h2></div>
+<div class="card" style="display:grid;grid-template-columns:220px 1fr;">
+<div style="padding:18px 24px;border-bottom:1px solid #F1F5F9" class="label">Page title · H1</div><div style="padding:18px 24px;border-bottom:1px solid #F1F5F9"><h1>Ledger &amp; Billing Overview</h1><span class="small muted">24px / 700 / Slate-800</span></div>
+<div style="padding:18px 24px;border-bottom:1px solid #F1F5F9" class="label">Section · H2/H3</div><div style="padding:18px 24px;border-bottom:1px solid #F1F5F9"><h2>Pending Permits</h2><span class="small muted">18px / 600 / Slate-800</span></div>
+<div style="padding:18px 24px;border-bottom:1px solid #F1F5F9" class="label">KPI figure</div><div style="padding:18px 24px;border-bottom:1px solid #F1F5F9"><div class="kpi-val">₱15,450.00</div><span class="small muted">30px / 700 / tabular numbers</span></div>
+<div style="padding:18px 24px;border-bottom:1px solid #F1F5F9" class="label">Body &amp; table</div><div style="padding:18px 24px;border-bottom:1px solid #F1F5F9"><p>Your submitted permit is awaiting administration approval. You will be notified once reviewed.</p><span class="small muted">14px / 400 / Slate-600</span></div>
+<div style="padding:18px 24px" class="label">Microcopy · label</div><div style="padding:18px 24px"><div class="label">Outstanding balance</div><span class="small muted">12px / 500 / uppercase, 0.06em tracking</span></div>
+</div>
+</section>
+
+<section class="sec">
+<div class="sec-h"><span>03</span><h2>Buttons — all interaction states</h2></div>
+<div class="card card-b" style="display:grid;grid-template-columns:140px repeat(5,minmax(0,1fr));gap:18px 16px;align-items:center">
+<span></span><span class="state">Default</span><span class="state">Hover</span><span class="state">Focus (keyboard)</span><span class="state">Loading</span><span class="state">Disabled</span>
+<b style="color:#1E293B">Primary</b>
+<button class="btn btn-primary" type="button">Assign Vendor</button>
+<button class="btn btn-primary" type="button" style="background:#1D4ED8">Assign Vendor</button>
+<button class="btn btn-primary is-focus" type="button">Assign Vendor</button>
+<button class="btn btn-primary" type="button" style="opacity:.85"><span class="spin"></span>Saving…</button>
+<button class="btn btn-primary" type="button" disabled="">Assign Vendor</button>
+<b style="color:#1E293B">Secondary</b>
+<button class="btn btn-secondary" type="button">Cancel</button>
+<button class="btn btn-secondary" type="button" style="background:#F8FAFC">Cancel</button>
+<button class="btn btn-secondary is-focus" type="button">Cancel</button>
+<button class="btn btn-secondary" type="button"><span class="spin" style="border-color:#CBD5E1;border-top-color:#2563EB"></span>Loading</button>
+<button class="btn btn-secondary" type="button" disabled="">Cancel</button>
+<b style="color:#1E293B">Danger</b>
+<button class="btn btn-danger" type="button">Reject Permit</button>
+<button class="btn btn-danger" type="button" style="background:#B91C1C">Reject Permit</button>
+<button class="btn btn-danger is-focus" type="button">Reject Permit</button>
+<button class="btn btn-danger" type="button" style="opacity:.85"><span class="spin"></span>Rejecting…</button>
+<button class="btn btn-danger" type="button" disabled="">Reject Permit</button>
+<b style="color:#1E293B">Success</b>
+<button class="btn btn-success" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>Approve</button>
+<button class="btn btn-success" type="button" style="background:#15803D"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>Approve</button>
+<button class="btn btn-success is-focus" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>Approve</button>
+<button class="btn btn-success" type="button" style="opacity:.85"><span class="spin"></span>Approving…</button>
+<button class="btn btn-success" type="button" disabled="">Approve</button>
+<b style="color:#1E293B">Ghost / link</b>
+<button class="btn btn-ghost" type="button">View Ledger →</button>
+<button class="btn btn-ghost" type="button" style="background:#EFF6FF">View Ledger →</button>
+<button class="btn btn-ghost is-focus" type="button">View Ledger →</button>
+<span class="small muted">n/a</span>
+<button class="btn btn-ghost" type="button" style="color:#94A3B8">View Ledger →</button>
+</div>
+</section>
+
+<section class="sec">
+<div class="sec-h"><span>04</span><h2>Form fields &amp; validation states</h2></div>
+<div class="card card-b" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px">
+<div class="field"><label for="d1">Email address<span class="req">*</span></label><div class="inwrap"><span class="lead"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg></span><input id="d1" class="input has-lead" placeholder="name@company.com"></div><span class="help">Default · placeholder</span></div>
+<div class="field"><label for="d2">Email address<span class="req">*</span></label><div class="inwrap"><span class="lead" style="color:#2563EB"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg></span><input id="d2" class="input has-lead is-focus" value="juan@coffee"></div><span class="help">Focus · 3px blue ring</span></div>
+<div class="field"><label for="d3">Email address<span class="req">*</span></label><div class="inwrap"><span class="lead" style="color:#DC2626"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg></span><input id="d3" class="input has-lead is-err" value="juan@coffee" aria-invalid="true"></div><span class="err"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16h.01"></path></svg>Enter a valid email, e.g. name@company.com</span></div>
+<div class="field"><label for="d4">Email address<span class="req">*</span></label><div class="inwrap"><span class="lead" style="color:#16A34A"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg></span><input id="d4" class="input has-lead is-ok" value="juan@coffeeshop.ph"></div><span class="okmsg"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>Looks good</span></div>
+
+<div class="field"><label for="d5">Password<span class="req">*</span></label><div class="inwrap"><span class="lead"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></span><input id="d5" class="input has-lead" type="password" value="secretpass"><button class="trail" type="button" aria-label="Show password"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div><span class="help">Show / hide toggle</span></div>
+<div class="field"><label for="d6">Amount (₱)<span class="req">*</span></label><input id="d6" class="input is-err" value="-500" aria-invalid="true"><span class="err"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16h.01"></path></svg>Amount must be greater than ₱0.00</span></div>
+<div class="field"><label for="d7">Permit expiration date<span class="req">*</span></label><input id="d7" class="input" type="date" value="2027-12-31"><span class="help">Must be a future date</span></div>
+<div class="field"><label for="d8">Assigned unit</label><input id="d8" class="input" value="Unit 104" disabled=""><span class="help">Disabled · read-only for your role</span></div>
+
+<div class="field" style="grid-column:span 2"><label for="d9">Rejection reason<span class="req">*</span></label><textarea id="d9" class="input is-err" aria-invalid="true">Blurry</textarea><div style="display:flex;justify-content:space-between"><span class="err"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16h.01"></path></svg>Reason must be at least 10 characters</span><span class="help">6 / 500</span></div></div>
+<div class="field"><label for="d10">Vendor<span class="req">*</span></label><select id="d10" class="input"><option>Select a vendor…</option><option>John's Coffee (V-104)</option></select><span class="help">Searchable select</span></div>
+<div style="display:flex;flex-direction:column;gap:12px;justify-content:center">
+<label class="check"><input type="checkbox" checked="">Remember this device</label>
+<label class="check"><input type="checkbox">Send email notification</label>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<div class="sec-h"><span>05</span><h2>Status badges</h2></div>
+<div class="card card-b" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+<span class="badge b-green"><span class="dot"></span>Approved</span>
+<span class="badge b-green"><span class="dot"></span>Available</span>
+<span class="badge b-green"><span class="dot"></span>Up to date</span>
+<span class="badge b-green"><span class="dot"></span>Active</span>
+<span class="badge b-yellow"><span class="dot"></span>Pending Review</span>
+<span class="badge b-yellow"><span class="dot"></span>Pending Due</span>
+<span class="badge b-orange"><span class="dot"></span>Expiring in 14 days</span>
+<span class="badge b-red"><span class="dot"></span>Rejected</span>
+<span class="badge b-red"><span class="dot"></span>Flagged – Expired</span>
+<span class="badge b-red"><span class="dot"></span>Delinquent</span>
+<span class="badge b-red"><span class="dot"></span>Occupied</span>
+<span class="badge b-red"><span class="dot"></span>Missing Permit</span>
+<span class="badge b-gray"><span class="dot"></span>Deactivated</span>
+<span class="badge b-gray"><span class="dot"></span>Locked</span>
+<span class="badge b-blue"><span class="dot"></span>Admin</span>
+<span class="badge b-blue"><span class="dot"></span>Vendor</span>
+</div>
+</section>
+
+<section class="sec">
+<div class="sec-h"><span>06</span><h2>Cards</h2></div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px">
+<div class="card kpi"><div class="kpi-top"><span class="label">Total units</span><span class="ico ico-blue"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg></span></div><div class="kpi-val">48</div><span class="small muted">36 occupied · 75% occupancy</span></div>
+<div class="card kpi"><div class="kpi-top"><span class="label">Delinquent accts</span><span class="ico ico-red"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z"></path><path d="M12 10v4M12 17h.01"></path></svg></span></div><div class="kpi-val" style="color:#DC2626">3</div><span class="small" style="color:#B91C1C">₱42,350 overdue</span></div>
+<div class="card" style="padding:18px;display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;background:#F0FDF4;border-color:#86EFAC"><b style="color:#1E293B;font-size:16px">Unit 103</b><span class="badge b-green"><span class="dot"></span>Available</span><span class="small muted">24 m² · ₱15,000/mo</span><button class="btn btn-secondary btn-sm" type="button" style="margin-top:6px">Assign Vendor</button></div>
+<div class="card" style="padding:16px;display:flex;gap:12px;align-items:center"><span class="ico ico-blue"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"></path><path d="M14 3v5h5M9 13h6M9 17h4"></path></svg></span><div style="flex:1;min-width:0"><b style="color:#1E293B;display:block">Business_Permit_2026.pdf</b><span class="small muted">V-104 · Exp Dec 31, 2027</span></div><span class="badge b-yellow">Pending</span></div>
+</div>
+</section>
+
+<section class="sec">
+<div class="sec-h"><span>07</span><h2>Iconography — 24px grid, 2px stroke, rounded</h2></div>
+<div class="ig">
+<div class="ic"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg>Dashboard</div>
+<div class="ic"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>Spaces</div>
+<div class="ic"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M10 17V7h3a3 3 0 0 1 0 6h-3M8 9.5h8M8 11.5h8"></path></svg>Ledger ₱</div>
+<div class="ic"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"></path><path d="M14 3v5h5"></path><path d="m9 14 2 2 4-4"></path></svg>Compliance</div>
+<div class="ic"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"></path></svg>Users</div>
+<div class="ic"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"></path><path d="m9 12 2 2 4-4"></path></svg>Audit / Security</div>
+<div class="ic"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"></path></svg>Reports</div>
+<div class="ic"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9"></path><path d="M10 19a2 2 0 0 0 4 0"></path></svg>Notifications</div>
+<div class="ic"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h4"></path><path d="m16 17 5-5-5-5M21 12H9"></path></svg>Log out</div>
+<div class="ic"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-4"></path><path d="m8 7-5 5 5 5M3 12h12"></path></svg>Log in</div>
+<div class="ic"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>Lock</div>
+<div class="ic"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5"></path><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"></path></svg>Upload</div>
+<div class="ic"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Date</div>
+<div class="ic"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>Clock / timeout</div>
+<div class="ic"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>Search</div>
+<div class="ic"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12"></path><circle cx="12" cy="12" r="3"></circle></svg>Show</div>
+<div class="ic"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg>Success</div>
+<div class="ic"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m15 9-6 6M9 9l6 6"></path></svg>Error</div>
+<div class="ic"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z"></path><path d="M12 10v4M12 17h.01"></path></svg>Warning</div>
+<div class="ic"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg>Info</div>
+<div class="ic"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"></rect><path d="M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-4h4v4"></path></svg>Building</div>
+<div class="ic"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 9-9M17 6l3 3M15 8l2 2"></path></svg>Password / key</div>
+<div class="ic"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add</div>
+<div class="ic"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5"></path><path d="M4 19h16"></path></svg>Download</div>
+</div>
+</section>
+
+<section class="sec">
+<div class="sec-h"><span>08</span><h2>Alerts &amp; toasts — success, error, warning, info</h2></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div class="alert a-success" role="status"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg><div><b>Payment recorded</b>₱15,000.00 credited to John's Coffee (V-104). New balance ₱450.00.</div></div>
+<div class="alert a-error" role="alert"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m15 9-6 6M9 9l6 6"></path></svg><div><b>Unit already occupied</b>Unit 103 was assigned to another vendor 2 minutes ago. Refresh and pick another unit.</div></div>
+<div class="alert a-warn" role="status"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z"></path><path d="M12 10v4M12 17h.01"></path></svg><div><b>Permit expiring soon</b>Your business permit expires in 14 days (Dec 15, 2026). Upload a renewed permit to stay compliant.</div></div>
+<div class="alert a-info" role="status"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg><div><b>Scheduled maintenance</b>Ledger exports are unavailable Sunday 1:00–2:00 AM.</div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+<div class="toast" role="status"><span class="bar" style="background:#16A34A"></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#16A34A"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg><div><b>Permit approved</b>Vendor V-851 notified by email.</div><button class="x" type="button" aria-label="Dismiss"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div>
+<div class="toast" role="alert"><span class="bar" style="background:#DC2626"></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#DC2626"><circle cx="12" cy="12" r="9"></circle><path d="m15 9-6 6M9 9l6 6"></path></svg><div><b>Couldn't save changes</b>Network error. Your entries are kept — try again. <a href="#">Retry</a></div><button class="x" type="button" aria-label="Dismiss"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div>
+<div class="toast" role="status"><span class="bar" style="background:#EAB308"></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#A16207"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><div><b>Session expires in 2:00</b>You'll be logged out for inactivity. <a href="#">Stay signed in</a></div></div>
+<div class="toast" role="status"><span class="bar" style="background:#2563EB"></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#2563EB"><path d="M9 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h4"></path><path d="m16 17 5-5-5-5M21 12H9"></path></svg><div><b>You've been logged out</b>Your session ended securely.</div></div>
+<p class="small muted">Toasts: bottom-right, auto-dismiss 5s (success/info), errors persist until dismissed. Screen readers: role="status" / role="alert".</p>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<div class="sec-h"><span>09</span><h2>Spacing, radius, elevation &amp; layout</h2></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px">
+<div class="card card-b" style="display:flex;flex-direction:column;gap:10px"><h3>Spacing — 4px base</h3>
+<div style="display:flex;align-items:flex-end;gap:10px"><i style="width:4px;height:4px;background:#2563EB"></i><i style="width:8px;height:8px;background:#2563EB"></i><i style="width:12px;height:12px;background:#2563EB"></i><i style="width:16px;height:16px;background:#2563EB"></i><i style="width:24px;height:24px;background:#2563EB"></i><i style="width:32px;height:32px;background:#2563EB"></i><i style="width:48px;height:48px;background:#2563EB"></i></div>
+<span class="small muted">4 · 8 · 12 · 16 · 24 · 32 · 48</span></div>
+<div class="card card-b" style="display:flex;flex-direction:column;gap:10px"><h3>Radius &amp; shadow</h3>
+<div style="display:flex;gap:14px"><div style="width:56px;height:56px;border:1px solid #CBD5E1;border-radius:6px"></div><div style="width:56px;height:56px;border:1px solid #CBD5E1;border-radius:8px"></div><div style="width:56px;height:56px;border:1px solid #CBD5E1;border-radius:12px;box-shadow:0 1px 2px rgba(15,23,42,.08)"></div><div style="width:56px;height:56px;border-radius:14px;background:#fff;box-shadow:0 24px 60px rgba(15,23,42,.25)"></div></div>
+<span class="small muted">6 badge · 8 input/button · 12 card (shadow-sm) · 14 modal</span></div>
+<div class="card card-b" style="display:flex;flex-direction:column;gap:10px"><h3>Layout</h3>
+<p class="small">Fixed 256px (w-64) dark sidebar + scrolling content, 12-column grid, 24px gutters. Below 768px the sidebar collapses to a top bar + drawer; tables scroll horizontally; forms max 560px wide.</p>
+<div style="display:flex;gap:6px;height:40px"><div style="width:48px;background:#0F172A;border-radius:4px"></div><div style="flex:1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px"><i style="background:#DBEAFE"></i><i style="background:#DBEAFE"></i><i style="background:#DBEAFE"></i><i style="background:#DBEAFE"></i><i style="background:#DBEAFE"></i><i style="background:#DBEAFE"></i><i style="background:#DBEAFE"></i><i style="background:#DBEAFE"></i><i style="background:#DBEAFE"></i><i style="background:#DBEAFE"></i><i style="background:#DBEAFE"></i><i style="background:#DBEAFE"></i></div></div></div>
+</div>
+</section>
+
+<section class="sec">
+<div class="sec-h"><span>10</span><h2>Navigation — sidebar, top bar, tabs, pagination, stepper</h2></div>
+<div style="display:grid;grid-template-columns:272px minmax(0,1fr);gap:24px;align-items:start">
+<nav class="side" aria-label="Main" style="flex:none;border-radius:12px">
+<div class="brand"><div class="logo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"></rect><path d="M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-4h4v4"></path></svg></div>Rent<span>Track</span></div>
+<div class="nav">
+<div class="nav-label">Operations</div>
+<a href="#" class="on" aria-current="page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg>Dashboard</a>
+<a href="#"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>Space Allocation</a>
+<a href="#"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M10 17V7h3a3 3 0 0 1 0 6h-3M8 9.5h8M8 11.5h8"></path></svg>Ledger &amp; Billing</a>
+<a href="#"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"></path><path d="M14 3v5h5"></path><path d="m9 14 2 2 4-4"></path></svg>Compliance<span class="cnt">4</span></a>
+<div class="nav-label">Administration</div>
+<a href="#"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"></path></svg>Users</a>
+<a href="#"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"></path><path d="m9 12 2 2 4-4"></path></svg>Audit Logs</a>
+<a href="#"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"></path></svg>Reports</a>
+</div>
+<div class="side-foot">
+<div class="sess"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>Session ends in 28 min</div>
+<div class="nav"><a href="#"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h4"></path><path d="m16 17 5-5-5-5M21 12H9"></path></svg>Log out</a></div>
+</div>
+</nav>
+<div style="display:flex;flex-direction:column;gap:20px;min-width:0">
+<div class="card" style="overflow:hidden">
+<div class="top" style="border-bottom:0">
+<div style="display:flex;flex-direction:column;gap:2px"><span class="small muted">Admin / Compliance</span><b style="color:#1E293B;font-size:16px">Compliance Review</b></div>
+<div class="top-r">
+<div class="inwrap search"><span class="lead"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg></span><label for="nv-s" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search vendors</label><input id="nv-s" class="input has-lead" placeholder="Search vendors, units…"></div>
+<button class="iconbtn" type="button" aria-label="Notifications, 3 unread"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9"></path><path d="M10 19a2 2 0 0 0 4 0"></path></svg><span class="pip"></span></button>
+<button class="who" type="button"><span class="avatar">MS</span><span><b>Maria Santos</b><small>System Admin</small></span></button>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="tabs" role="tablist" aria-label="Vendor filter">
+<a href="#" class="on" role="tab" aria-selected="true">All vendors <span class="n">48</span></a>
+<a href="#" role="tab" aria-selected="false">Active <span class="n">36</span></a>
+<a href="#" role="tab" aria-selected="false">Pending review <span class="n">4</span></a>
+<a href="#" role="tab" aria-selected="false">Flagged <span class="n">3</span></a>
+<a href="#" role="tab" aria-selected="false">Deactivated <span class="n">2</span></a>
+</div>
+<div class="pager">
+<span>Showing <b style="color:#1E293B">1–10</b> of 48 vendors</span>
+<nav aria-label="Pagination" style="display:flex;gap:6px;align-items:center">
+<button class="btn btn-secondary btn-sm" type="button" disabled="">Previous</button>
+<button class="btn btn-primary btn-sm" type="button" aria-current="page">1</button>
+<button class="btn btn-secondary btn-sm" type="button">2</button>
+<button class="btn btn-secondary btn-sm" type="button">3</button>
+<span class="muted">…</span>
+<button class="btn btn-secondary btn-sm" type="button">5</button>
+<button class="btn btn-secondary btn-sm" type="button">Next</button>
+</nav>
+</div>
+</div>
+<div class="card card-b" style="display:flex;flex-direction:column;gap:14px">
+<span class="label">Stepper · permit upload</span>
+<div class="steps">
+<div class="step done"><i>✓</i>Choose file</div><span class="sline"></span>
+<div class="step on"><i>2</i>Permit details</div><span class="sline"></span>
+<div class="step"><i>3</i>Review &amp; submit</div>
+</div>
+</div>
+<p class="small muted">Active nav item: Blue-600 tint with a 1px inset outline and aria-current="page". Counters on nav items use Red-600 only for items that need action. Tabs show counts; pagination keeps 10 rows per page by default.</p>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<div class="sec-h"><span>11</span><h2>Data table</h2></div>
+<div class="card" style="overflow:hidden">
+<div class="card-h">
+<h3>Vendor ledger · December 2026</h3>
+<div style="display:flex;gap:10px;align-items:center">
+<button class="btn btn-secondary btn-sm" type="button"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"></path></svg>Filter</button>
+<button class="btn btn-secondary btn-sm" type="button"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5"></path><path d="M4 19h16"></path></svg>Export CSV</button>
+</div>
+</div>
+<table class="dst">
+<thead><tr>
+<th scope="col" style="width:26%">Vendor</th>
+<th scope="col" style="width:11%">Unit</th>
+<th scope="col" style="width:15%;text-align:right">Monthly rent</th>
+<th scope="col" style="width:15%;text-align:right">Balance</th>
+<th scope="col" style="width:20%">Permit</th>
+<th scope="col" style="width:13%;text-align:right">Actions</th>
+</tr></thead>
+<tbody>
+<tr>
+<th scope="row"><b style="color:#1E293B;font-weight:600;display:block">John's Coffee</b><span class="small muted">V-104</span></th>
+<td>Unit 104</td>
+<td class="num" style="text-align:right">₱15,000.00</td>
+<td class="num" style="text-align:right">₱450.00</td>
+<td><span class="badge b-green"><span class="dot"></span>Approved</span></td>
+<td style="text-align:right"><a class="btn btn-ghost btn-sm" href="#">View</a></td>
+</tr>
+<tr>
+<th scope="row"><b style="color:#1E293B;font-weight:600;display:block">Bicol Express Eatery</b><span class="small muted">V-212</span></th>
+<td>Unit 212</td>
+<td class="num" style="text-align:right">₱12,500.00</td>
+<td class="num" style="text-align:right">₱0.00</td>
+<td><span class="badge b-orange"><span class="dot"></span>Expiring in 14 days</span></td>
+<td style="text-align:right"><a class="btn btn-ghost btn-sm" href="#">View</a></td>
+</tr>
+<tr>
+<th scope="row" style="background:#FEF2F2"><b style="color:#1E293B;font-weight:600;display:block">Naga Mobile Repair</b><span class="small muted">V-318</span></th>
+<td style="background:#FEF2F2">Unit 318</td>
+<td class="num" style="text-align:right;background:#FEF2F2">₱9,800.00</td>
+<td class="num" style="text-align:right;background:#FEF2F2;color:#B91C1C;font-weight:600">₱29,400.00</td>
+<td style="background:#FEF2F2"><span class="badge b-red"><span class="dot"></span>Delinquent</span></td>
+<td style="text-align:right;background:#FEF2F2"><a class="btn btn-ghost btn-sm" href="#">View</a></td>
+</tr>
+<tr>
+<th scope="row"><b style="color:#1E293B;font-weight:600;display:block">Lola's Kakanin</b><span class="small muted">V-405</span></th>
+<td>Unit 405</td>
+<td class="num" style="text-align:right">₱8,000.00</td>
+<td class="num" style="text-align:right">₱8,000.00</td>
+<td><span class="badge b-yellow"><span class="dot"></span>Pending Review</span></td>
+<td style="text-align:right"><a class="btn btn-ghost btn-sm" href="#">View</a></td>
+</tr>
+</tbody>
+<tfoot><tr>
+<td>Total · 4 vendors</td>
+<td><br></td>
+<td class="num" style="text-align:right">₱45,300.00</td>
+<td class="num" style="text-align:right">₱37,850.00</td>
+<td><br></td>
+<td><br></td>
+</tr></tfoot>
+</table>
+<div class="pager"><span>Flagged rows use a Red-50 fill plus a status badge. Money is right-aligned in tabular numbers.</span><span>Sample data</span></div>
+</div>
+</section>
+
+<section class="sec">
+<div class="sec-h"><span>12</span><h2>Modal &amp; confirmation dialogs</h2></div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:start">
+<div style="position:relative;height:440px;border-radius:12px;overflow:hidden;background:#E2E8F0">
+<div class="scrim" style="padding:40px 16px">
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="mdl-t">
+<div class="modal-h"><span class="ico ico-red"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z"></path><path d="M12 10v4M12 17h.01"></path></svg></span><div style="flex:1"><h2 id="mdl-t">Reject this permit?</h2><p class="small muted" style="margin-top:4px">John's Coffee (V-104) will be notified by email and asked to upload a new file.</p></div><button class="trail" type="button" aria-label="Close" style="border:0;background:none;color:#94A3B8;cursor:pointer;display:flex"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div>
+<div class="modal-b"><div class="field"><label for="mdl-r">Rejection reason<span class="req">*</span></label><textarea id="mdl-r" class="input" style="min-height:80px">The permit image is blurry and the expiration date cannot be read.</textarea><span class="help">Shown to the vendor · 10 to 500 characters</span></div></div>
+<div class="modal-f"><button class="btn btn-secondary" type="button">Cancel</button><button class="btn btn-danger" type="button">Reject Permit</button></div>
+</div>
+</div>
+</div>
+<div class="card card-b" style="display:flex;flex-direction:column;gap:12px">
+<h3>Dialog rules</h3>
+<ul class="rules">
+<li>Max width 500px, 14px radius, Slate-900 scrim at 55%.</li>
+<li>Destructive actions (reject, delete, end assignment) always confirm in a dialog; the danger button sits on the right.</li>
+<li>Focus moves into the dialog and stays trapped; Esc and Cancel close it and return focus to the trigger.</li>
+<li>The title states the action as a question; the body says what happens next and who is notified.</li>
+<li>Below 768px the dialog becomes a full-width bottom sheet.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<div class="sec-h"><span>13</span><h2>Empty, loading &amp; error states</h2></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px">
+<div class="card card-b" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:32px 24px">
+<span class="ico ico-slate"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg></span>
+<h3>No units yet</h3>
+<p class="small muted" style="max-width:260px">Add your first commercial space to start assigning vendors.</p>
+<button class="btn btn-primary btn-sm" type="button"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add Unit</button>
+<span class="state" style="margin-top:4px">Empty</span>
+</div>
+<div class="card card-b" style="display:flex;flex-direction:column;gap:14px;padding:32px 24px" aria-busy="true">
+<div style="display:flex;gap:12px;align-items:center"><span class="sk" style="width:40px;height:40px;border-radius:10px;display:block"></span><div style="flex:1;display:flex;flex-direction:column;gap:8px"><span class="sk" style="height:12px;width:60%;display:block"></span><span class="sk" style="height:10px;width:40%;display:block"></span></div></div>
+<span class="sk" style="height:12px;width:100%;display:block"></span>
+<span class="sk" style="height:12px;width:90%;display:block"></span>
+<span class="sk" style="height:12px;width:70%;display:block"></span>
+<span class="state" style="align-self:center;margin-top:4px">Loading · skeleton</span>
+</div>
+<div class="card card-b" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:32px 24px">
+<span class="ico ico-red"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m15 9-6 6M9 9l6 6"></path></svg></span>
+<h3>Couldn't load the ledger</h3>
+<p class="small muted" style="max-width:260px">Check your connection and try again. Your filters are kept.</p>
+<button class="btn btn-secondary btn-sm" type="button">Try again</button>
+<span class="state" style="margin-top:4px">Error</span>
+</div>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4520}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

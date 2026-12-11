@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RentTrack — Payment proofs and reservations</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="rt.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2563EB}a:hover{color:#1D4ED8}
+.dt{width:100%;border-collapse:separate;border-spacing:0;overflow:clip}
+.dt thead th{text-align:left;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#64748B;padding:12px 16px;background:#F8FAFC;border-bottom:1px solid #E2E8F0;white-space:nowrap}
+.dt tbody td,.dt tbody th{padding:13px 16px;border-bottom:1px solid #F1F5F9;font-size:14px;color:#475569;vertical-align:middle;text-align:left;font-weight:400}
+.dt tbody tr:last-child td,.dt tbody tr:last-child th{border-bottom:0}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid #E2E8F0;border-radius:8px;background:#fff;font-size:13px;color:#334155;cursor:pointer}
+.chk input{width:16px;height:16px;margin-top:1px;accent-color:#16A34A;flex:none}
+.chk b{display:block;color:#1E293B;font-size:13px}
+.lvl{display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:10px;border:1px solid #E2E8F0;background:#fff;font-size:12px;color:#64748B;flex:1;min-width:150px}
+.lvl b{font-size:13px;color:#1E293B}
+.sec-t{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#64748B}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(132px,auto);gap:14px}
+.bt{position:relative;overflow:hidden;border-radius:18px;padding:20px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;color:#fff;text-decoration:none}
+.bt:hover{text-decoration:none;filter:brightness(1.04)}
+.bt .lb{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.bt .big{font-size:46px;font-weight:700;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.bt .mid{font-size:32px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.bt .sub{font-size:13px;line-height:1.4}
+.bt .chip{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600}
+.bt .orb{position:absolute;border-radius:50%;pointer-events:none}
+.bt .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:relative}
+.bt .ico-w{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.span2{grid-column:span 2}.rows2{grid-row:span 2}
+.spark{display:flex;align-items:flex-end;gap:6px;height:64px;position:relative}
+.spark i{display:block;flex:1;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.32)}
+.spark i.hi{background:#fff}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:18px;overflow:hidden}
+.ladder>div{padding:18px 20px;display:flex;flex-direction:column;gap:6px;position:relative}
+.ladder .n{font-size:34px;font-weight:700;line-height:1}
+.ladder b{font-size:15px}
+.ladder span{font-size:12.5px;line-height:1.45}
+@media (max-width:900px){.bento,.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+</style>
+</helmet>
+<div class="app" style="min-height:1500px">
+<aside class="side" aria-label="Main navigation">
+<div class="brand"><div class="logo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-4h4v4"/></svg></div>Rent<span>Track</span></div>
+<nav class="nav compact"><div class="nav-label">Main menu</div>
+<a href="Admin-Dashboard.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Dashboard</a>
+<a href="Space-Allocation.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Space Allocation</a>
+<a href="HF-Vendors.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-4h4v4"/></svg>Tenants &amp; Vendors</a>
+<a href="HF-Applications.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16a3 3 0 0 1 6 0M14 10h4M14 13h3"/></svg>Applications<span class="cnt">4</span></a>
+<a href="HF-Leases.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Leases</a>
+<a href="HF-Rent-Dues.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Rent &amp; Dues</a>
+<a href="HF-Payments.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Payments</a>
+<a class="on" aria-current="page" href="HF-Payment-Proofs.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>Proofs &amp; Reservations<span class="cnt">3</span></a>
+<a href="Ledger-Billing.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 17V7h3a3 3 0 0 1 0 6h-3M8 9.5h8M8 11.5h8"/></svg>Ledger</a>
+<a href="Compliance-Review.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/></svg>Compliance<span class="cnt">5</span></a>
+<a href="HF-Violations.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Violations<span class="cnt">2</span></a>
+<a href="HF-Reports.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>Reports</a>
+<div class="nav-label">Administration</div>
+<a href="Users-Audit.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Users &amp; Audit</a>
+<a href="HF-System-Health.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>System Health</a>
+<a href="HF-Settings-Violations.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Settings</a>
+</nav>
+<div class="side-foot"><div class="nav compact"><a href="HF-Profile.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>My Profile</a><a href="Login.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>Log out</a></div></div>
+</aside>
+<div class="main">
+<header class="top"><span class="muted">Finance / Payment Proofs &amp; Reservations</span>
+<div class="top-r"><a class="iconbtn" href="HF-Notifications.dc.html" aria-label="Notifications"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><span class="pip"></span></a><button class="who" type="button"><span class="avatar">LG</span><span><b>L. Garcia</b><small>Finance Officer</small></span></button></div></header>
+<div class="content">
+<div class="ph"><div><h1>Payment Proofs &amp; Reservations</h1><p>Vendors pay at the office or by bank deposit and upload the receipt. Check each one, then accept it to post it to the ledger.</p></div></div>
+<div class="bento">
+<div class="bt span2 rows2" style="background:#1E3A8A;color:#FFFFFF"><span class="orb" style="width:200px;height:200px;right:-70px;top:-80px;background:rgba(255,255,255,.09)"></span><span class="orb" style="width:90px;height:90px;right:40px;bottom:-50px;background:rgba(255,255,255,.09)"></span><div class="row"><span class="lb">Proofs to review</span><span class="ico-w" style="background:rgba(255,255,255,.16)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#FFFFFF"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></span></div><div style="position:relative;display:flex;flex-direction:column;gap:8px"><div class="big">{{ nPend }}</div><span class="sub">Oldest sent {{ oldest }}</span><span class="chip" style="background:rgba(255,255,255,.16)">Accepting a proof posts the payment to the ledger</span></div></div>
+<div class="bt " style="background:#FBBF24;color:#1E293B"><span class="orb" style="width:200px;height:200px;right:-70px;top:-80px;background:rgba(15,23,42,.06)"></span><span class="orb" style="width:90px;height:90px;right:40px;bottom:-50px;background:rgba(15,23,42,.06)"></span><div class="row"><span class="lb">Units on hold</span><span class="ico-w" style="background:rgba(15,23,42,.08)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#1E293B"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div><div style="position:relative;display:flex;flex-direction:column;gap:8px"><div class="mid">{{ nHold }}</div><span class="sub">Released automatically if not paid in time</span></div></div>
+<div class="bt " style="background:#B91C1C;color:#FFFFFF"><span class="orb" style="width:200px;height:200px;right:-70px;top:-80px;background:rgba(255,255,255,.09)"></span><span class="orb" style="width:90px;height:90px;right:40px;bottom:-50px;background:rgba(255,255,255,.09)"></span><div class="row"><span class="lb">Flagged by checks</span><span class="ico-w" style="background:rgba(255,255,255,.16)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#FFFFFF"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg></span></div><div style="position:relative;display:flex;flex-direction:column;gap:8px"><div class="mid">{{ nFlag }}</div><span class="sub">Duplicate reference or amount mismatch</span></div></div>
+<div class="bt span2" style="background:#334155;color:#FFFFFF"><span class="orb" style="width:200px;height:200px;right:-70px;top:-80px;background:rgba(255,255,255,.09)"></span><span class="orb" style="width:90px;height:90px;right:40px;bottom:-50px;background:rgba(255,255,255,.09)"></span><div class="row"><span class="lb">Released this week</span><span class="ico-w" style="background:rgba(255,255,255,.16)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#FFFFFF"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span></div><div style="position:relative;display:flex;flex-direction:column;gap:8px"><div class="mid">{{ nLapsed }}</div><span class="sub">Holds that expired without an accepted payment</span></div></div>
+</div>
+
+<section class="card" style="overflow:hidden" id="reservations"><div class="card-h"><h2>Unit holds</h2><span class="small muted">Hold length: 3 days · paused while a proof is in review</span></div>
+<div class="tw"><table class="dt" style="min-width:900px"><thead><tr><th scope="col" style="width:14%">Unit</th><th scope="col" style="width:22%">Vendor</th><th scope="col" style="width:22%">Hold ends</th><th scope="col" style="width:16%">Time left</th><th scope="col" style="width:26%">Status</th></tr></thead><tbody>
+<sc-for list="{{ holds }}" as="h" hint-placeholder-count="2">
+<tr><th scope="row"><b style="color:#1E293B">Unit {{ h.unit }}</b><div class="small muted">{{ h.fee }} fee</div></th><td>{{ h.vendor }}</td><td>{{ h.ends }}</td><td><b style="color:{{ h.color }}">{{ h.left }}</b></td><td><span class="badge {{ h.badge }}" style="white-space:normal;height:auto;padding:4px 10px">{{ h.status }}</span></td></tr>
+</sc-for>
+</tbody></table></div></section>
+
+<div style="display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start">
+<section class="card" style="overflow:hidden"><div class="card-h"><h3>Submitted proofs</h3></div>
+<div style="display:flex;flex-direction:column;padding:8px;gap:2px">
+<sc-for list="{{ list }}" as="p" hint-placeholder-count="3">
+<button type="button" onClick="{{ p.pick }}" style="{{ p.style }}"><span style="display:flex;flex-direction:column;gap:3px;text-align:left;flex:1"><b style="color:#1E293B;font-size:13px">{{ p.vendor }}</b><span class="small muted">{{ p.what }} · {{ p.amount }} · {{ p.sent }}</span><span class="badge {{ p.badge }}" style="align-self:flex-start;height:20px;font-size:10px">{{ p.status }}</span></span></button>
+</sc-for></div></section>
+
+<section class="card" style="overflow:hidden"><div class="card-h"><div><h2>{{ cur.vendor }} · {{ cur.what }}</h2><span class="small muted">{{ cur.vid }} · sent {{ cur.sentFull }} · {{ cur.file }}</span></div><span class="badge {{ cur.badge }}"><span class="dot"></span>{{ cur.status }}</span></div>
+<div style="display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);gap:20px;padding:20px">
+<div style="min-height:260px;border-radius:12px;background:#F1F5F9;border:1px dashed #CBD5E1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#64748B;text-align:center;padding:20px"><svg class="i i-xl" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><b style="color:#334155">Receipt preview</b><span class="small">{{ cur.preview }}</span></div>
+<div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+<span class="sec-t">Submission vs receipt</span>
+<table class="dt"><thead><tr><th scope="col" style="width:26%">Field</th><th scope="col" style="width:26%">Vendor typed</th><th scope="col" style="width:28%">Read from receipt</th><th scope="col" style="width:20%">Result</th></tr></thead><tbody>
+<sc-for list="{{ cur.rows }}" as="m" hint-placeholder-count="5">
+<tr><th scope="row" style="font-weight:600;color:#1E293B">{{ m.f }}</th><td>{{ m.t }}</td><td style="color:#1E293B;font-weight:500">{{ m.r }}</td><td><span class="badge {{ m.b }}" style="white-space:normal;height:auto;padding:3px 9px">{{ m.res }}</span></td></tr>
+</sc-for></tbody></table>
+<dl class="kv"><dt>Balance before</dt><dd>{{ cur.before }}</dd><dt>After posting</dt><dd>{{ cur.after }}</dd><dt>Vendor note</dt><dd>{{ cur.vnote }}</dd></dl>
+<sc-if value="{{ cur.flag }}" hint-placeholder-val="{{ false }}"><div class="alert a-error"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><div><b>Can't accept</b>{{ cur.flag }}</div></div></sc-if>
+<sc-if value="{{ cur.done }}" hint-placeholder-val="{{ false }}"><div class="alert {{ cur.doneCls }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div>{{ cur.done }}</div></div></sc-if>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-success" type="button" onClick="{{ accept }}" disabled="{{ acceptOff }}"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Accept and post to ledger</button><button class="btn btn-danger" type="button" onClick="{{ openReject }}" disabled="{{ rejectOff }}">Reject…</button></div>
+</div></div></section>
+</div>
+
+<sc-if value="{{ isRej }}" hint-placeholder-val="{{ false }}">
+<div class="scrim" role="dialog" aria-modal="true" aria-labelledby="pr-t"><div class="modal" style="max-width:540px">
+<div class="modal-h"><span class="ico ico-red"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg></span><div style="flex:1"><h2 id="pr-t">Reject this proof?</h2><p class="small muted" style="margin-top:4px">The vendor sees the reason word for word and can submit a new proof. A rejected proof does not pause the unit hold.</p></div></div>
+<div class="modal-b"><div style="display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ reasons }}" as="r" hint-placeholder-count="6"><label class="chk" style="{{ r.style }}"><input type="radio" name="prr" checked="{{ r.on }}" onChange="{{ r.pick }}" style="accent-color:#DC2626"><span>{{ r.t }}</span></label></sc-for></div>
+<div class="field"><label for="pr-n">Note to vendor</label><textarea id="pr-n" class="input" value="{{ note }}" onChange="{{ setNote }}"></textarea></div><sc-if value="{{ rErr }}" hint-placeholder-val="{{ false }}"><span class="err"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>{{ rErr }}</span></sc-if></div>
+<div class="modal-f"><button class="btn btn-secondary" type="button" onClick="{{ close }}">Cancel</button><button class="btn btn-danger" type="button" onClick="{{ confirmReject }}">Reject proof</button></div>
+</div></div></sc-if>
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div class="toasts"><div class="toast" role="status"><span class="bar" style="background:{{ toastColor }}"></span><div><b>{{ toastT }}</b>{{ toast }}</div><button class="x" type="button" aria-label="Dismiss" onClick="{{ dismiss }}"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg></button></div></div></sc-if>
+
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { sel: 0, modal: false, pickR: '', note: '', tried: false, toast: '', toastT: '', toastColor: '#16A34A',
+      st: ['pending', 'pending', 'pending'] };
+  }
+  data() {
+    const M = (f, t, r, ok, res) => ({ f, t, r, ok, res });
+    return [
+      { vendor: 'Sari-Sari Express', vid: 'V-111', what: 'Reservation fee', amount: 10000, sent: '2026-12-10T19:42:00+08:00', file: 'receipt_OR-RS-1210.jpg', preview: 'Property office official receipt OR-RS-1210', before: '₱10,000.00 due', after: '₱0.00 · reservation confirmed', vnote: 'Paid at the cashier this afternoon.', res: true,
+        rows: [M('Amount', '₱10,000.00', '₱10,000.00', 1, 'Match'), M('Date paid', 'Dec 10, 2026', 'DEC 10 2026', 1, 'Match'), M('Reference', 'OR-RS-1210', 'OR-RS-1210', 1, 'Match · not used before'), M('Payer', 'Sari-Sari Express', 'SARI-SARI EXPRESS', 1, 'Match')] },
+      { vendor: 'John\'s Coffee', vid: 'V-104', what: 'November rent', amount: 15450, sent: '2026-12-10T10:05:00+08:00', file: 'bank_deposit_slip.pdf', preview: 'Bank deposit slip to the property account', before: '₱15,450.00 · ' + this._late('2026-11-01') + ' late', after: '₱0.00 · up to date', vnote: 'Includes the ₱450 penalty.', res: false,
+        rows: [M('Amount', '₱15,450.00', '₱15,450.00', 1, 'Match'), M('Date paid', 'Dec 9, 2026', 'DEC 09 2026', 1, 'Match'), M('Reference', 'DS-880214', 'DS-880214', 1, 'Match · not used before'), M('Payer', 'John\'s Coffee', 'JUAN DELA CRUZ', 1, 'Match · registered owner')] },
+      { vendor: 'Kusina Express', vid: 'V-205', what: 'November rent', amount: 14900, sent: '2026-12-09T16:30:00+08:00', file: 'receipt.jpg', preview: 'Official receipt OR-2026-0915', before: '₱15,320.00', after: 'n/a', vnote: 'n/a', res: false,
+        rows: [M('Amount', '₱14,900.00', '₱14,900.00', 1, 'Match'), M('Date paid', 'Dec 9, 2026', 'SEP 15 2026', 0, 'Mismatch'), M('Reference', 'OR-2026-0915', 'OR-2026-0915', 0, 'Already recorded on Sep 15'), M('Payer', 'Kusina Express', 'KUSINA EXPRESS', 1, 'Match')],
+        flag: 'This receipt number was already posted on Sep 15, 2026, and the date on it doesn\'t match. Reject with the reason "Reference already used".' }
+    ];
+  }
+  componentDidMount() { this._tick = setInterval(() => this.forceUpdate(), 30000); }
+  componentWillUnmount() { clearInterval(this._tick); if (this.t) clearTimeout(this.t); if (this.t2) clearTimeout(this.t2); }
+  _now() { return new Date(); }
+  _ymd(d) { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Manila', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d || this._now()); }
+  _dn(ymd) { const p = ymd.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000; }
+  _days(from, to) { return this._dn(to || this._ymd()) - this._dn(from); }
+  _pl(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+  _fmt(d, o) { return new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: 'Asia/Manila' }, o)).format(d); }
+  _late(due) { const n = this._days(due); return n > 0 ? this._pl(n, 'day') : (n === 0 ? 'due today' : 'not yet due'); }
+  _lateN(due) { return Math.max(0, this._days(due)); }
+  _lateCls(due) { const n = this._days(due); return n > 15 ? 'b-red' : (n > 0 ? 'b-orange' : 'b-gray'); }
+  _ago(iso) {
+    const d = new Date(iso), m = Math.floor((this._now() - d) / 60000);
+    if (m < 1) return 'just now';
+    if (m < 60) return m + ' min ago';
+    const days = this._days(this._ymd(d));
+    if (days === 0) return Math.floor(m / 60) + ' h ago';
+    if (days === 1) return 'Yesterday';
+    if (days < 7) return days + ' days ago';
+    return this._fmt(d, { month: 'short', day: 'numeric' });
+  }
+  _stamp(iso) {
+    const d = new Date(iso), n = this._days(this._ymd(d)), t = this._fmt(d, { hour: 'numeric', minute: '2-digit' });
+    return (n === 0 ? 'Today ' : n === 1 ? 'Yesterday ' : this._fmt(d, { month: 'short', day: 'numeric' }) + ', ') + t;
+  }
+  _left(ymd) { const n = -this._days(ymd); return n > 1 ? 'in ' + n + ' days' : n === 1 ? 'tomorrow' : n === 0 ? 'today' : this._pl(-n, 'day') + ' ago'; }
+  _ends(ymd) { const n = -this._days(ymd); return n > 0 ? 'Ends in ' + this._pl(n, 'day') : n === 0 ? 'Ends today' : 'Ended ' + this._pl(-n, 'day') + ' ago'; }
+  _endsCls(ymd) { const n = -this._days(ymd); return n <= 0 ? 'b-gray' : n <= 30 ? 'b-orange' : 'b-yellow'; }
+  _exp(ymd) { const n = -this._days(ymd); return n > 0 ? 'Expiring in ' + this._pl(n, 'day') : n === 0 ? 'Expires today' : 'Expired ' + this._pl(-n, 'day') + ' ago'; }
+  _waiting(ymd) { const n = this._days(ymd); return n <= 0 ? 'Submitted today' : 'Waiting ' + this._pl(n, 'day'); }
+  _cd(iso) { const ms = new Date(iso) - this._now(); if (ms <= 0) return ''; const m = Math.floor(ms / 60000), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mm = m % 60; return (d ? d + 'd ' : '') + (d || h ? h + 'h ' : '') + mm + 'm'; }
+  _past(iso) { return this._now() >= new Date(iso); }
+  _today() { return this._fmt(this._now(), { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }); }
+  _todayShort() { return this._fmt(this._now(), { month: 'short', day: 'numeric', year: 'numeric' }); }
+  _dayShort() { return this._fmt(this._now(), { weekday: 'short', month: 'short', day: 'numeric' }); }
+  _live() {
+    return {
+      today: this._today(), todayShort: this._todayShort(), dayShort: this._dayShort()
+    };
+  }
+  renderVals() {
+    const s = this.state, d = this.data(), peso = (n) => '₱' + n.toLocaleString('en-PH', { minimumFractionDigits: 2 });
+    const lab = { pending: ['Pending review', 'b-yellow'], accepted: ['Accepted · posted', 'b-green'], rejected: ['Rejected', 'b-gray'] };
+    const list = d.map((p, i) => ({ vendor: p.vendor, what: p.what, amount: peso(p.amount), sent: this._ago(p.sent), status: p.flag && s.st[i] === 'pending' ? 'Flagged' : lab[s.st[i]][0], badge: p.flag && s.st[i] === 'pending' ? 'b-red' : lab[s.st[i]][1],
+      pick: () => this.setState({ sel: i }), style: 'display:flex;padding:10px 12px;border:0;border-radius:10px;cursor:pointer;font-family:Inter,sans-serif;background:' + (i === s.sel ? '#EFF6FF' : 'transparent') }));
+    const c = d[s.sel], cst = s.st[s.sel];
+    const resAccepted = s.st[0] === 'accepted', resPending = s.st[0] === 'pending';
+    const HOLD = '2026-12-12T18:00:00+08:00', LAPSED = '2026-12-08T18:00:00+08:00';
+    const holds = [
+      (() => { const past = this._past(HOLD);
+        if (resAccepted) return { unit: '107', vendor: 'Sari-Sari Express · V-111', fee: '₱10,000', ends: this._stamp(HOLD), left: 'n/a', color: '#15803D', status: 'Confirmed · lease signing next', badge: 'b-green' };
+        if (resPending) return { unit: '107', vendor: 'Sari-Sari Express · V-111', fee: '₱10,000', ends: this._stamp(HOLD), left: past ? 'Paused' : this._cd(HOLD), color: '#1E3A8A', status: 'Proof in review · hold paused', badge: 'b-blue' };
+        return { unit: '107', vendor: 'Sari-Sari Express · V-111', fee: '₱10,000', ends: this._stamp(HOLD), left: past ? 'Expired' : this._cd(HOLD), color: past ? '#475569' : '#B91C1C', status: past ? 'Released · unit Available again' : 'Waiting for payment proof', badge: past ? 'b-gray' : 'b-red' }; })(),
+      { unit: '201', vendor: 'Bicol Brew · V-112', fee: '₱18,000', ends: this._stamp(LAPSED), left: this._past(LAPSED) ? 'Expired' : this._cd(LAPSED), color: '#475569', status: this._past(LAPSED) ? 'Released ' + this._ago(LAPSED).toLowerCase() + ' · no payment' : 'Waiting for payment proof', badge: 'b-gray' }
+    ];
+    const reasonsT = ['Amount doesn\'t match the receipt', 'Receipt is blurry or cut off', 'Reference already used', 'Date doesn\'t match the receipt', 'Not a receipt from the property office or its bank account', 'Other (explain in the note)'];
+    const reasons = reasonsT.map((t) => ({ t, on: s.pickR === t, style: s.pickR === t ? 'border-color:#FCA5A5;background:#FEF2F2' : '', pick: () => this.setState({ pickR: t }) }));
+    const rErr = s.tried ? (!s.pickR ? 'Choose a reason.' : (s.pickR.indexOf('Other') === 0 && s.note.trim().length < 10 ? 'Explain in the note (at least 10 characters).' : '')) : '';
+    const nPend = s.st.filter((x) => x === 'pending').length;
+    const say = (t, m, col) => this.setState({ toastT: t, toast: m, toastColor: col || '#16A34A' });
+    const setSt = (v) => { const st = this.state.st.slice(); st[this.state.sel] = v; this.setState({ st }); };
+    return {
+      t: this._live(),
+      nPend, oldest: this._ago(d[2].sent).toLowerCase(), nHold: holds.filter((h) => h.badge !== 'b-gray' && h.badge !== 'b-green').length, nFlag: d.filter((p, i) => p.flag && s.st[i] === 'pending').length, nLapsed: holds.filter((h) => h.badge === 'b-gray').length,
+      holds, list,
+      cur: { vendor: c.vendor, vid: c.vid, what: c.what, sentFull: this._stamp(c.sent), file: c.file, preview: c.preview, rows: c.rows.map((m) => ({ f: m.f, t: m.t, r: m.r, res: m.res, b: m.ok ? 'b-green' : 'b-red' })),
+        before: c.before, after: c.after, vnote: c.vnote, flag: cst === 'pending' ? (c.flag || '') : '', status: lab[cst][0], badge: lab[cst][1],
+        done: cst === 'accepted' ? (c.res ? 'Posted to the ledger as ' + c.rows[2].t + '. Reservation confirmed, so Unit 107 will not be released. Leasing was notified to schedule the lease signing.' : 'Posted to the ledger as ' + c.rows[2].t + '. New balance ₱0.00. The vendor\'s status changed to Up to date.') : (cst === 'rejected' ? 'Rejected. The vendor was told the reason and can submit a new proof.' : ''),
+        doneCls: cst === 'accepted' ? 'a-success' : 'a-info' },
+      acceptOff: cst !== 'pending' || !!c.flag, rejectOff: cst !== 'pending',
+      accept: () => { setSt('accepted'); say('Proof accepted', c.vendor + ': ' + peso(c.amount) + ' posted to the ledger as ' + c.rows[2].t + '.'); },
+      openReject: () => this.setState({ modal: true, tried: false, note: '', pickR: c.flag ? 'Reference already used' : '' }),
+      isRej: s.modal, reasons, rErr, note: s.note, setNote: (ev) => this.setState({ note: ev.target.value }),
+      close: () => this.setState({ modal: false }),
+      confirmReject: () => { if (!this.state.pickR || (this.state.pickR.indexOf('Other') === 0 && this.state.note.trim().length < 10)) { this.setState({ tried: true }); return; } setSt('rejected'); this.setState({ modal: false }); say('Proof rejected', c.vendor + ' was told: ' + this.state.pickR + '.', '#DC2626'); },
+      toast: s.toast, toastT: s.toastT, toastColor: s.toastColor, dismiss: () => this.setState({ toast: '' })
+    };
+  }
+}
+</script>
+</body>
+</html>

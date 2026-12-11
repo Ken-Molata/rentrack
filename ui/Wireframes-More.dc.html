@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RentTrack lo-fi wireframes: role dashboards, vendor extras, Phase 2</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+a{color:#333}a:hover{color:#000}
+.wf{display:flex;flex-direction:column;gap:10px}
+.wf-t{display:flex;justify-content:space-between;align-items:baseline;font:600 15px Inter,sans-serif;color:#222}
+.wf-t span{font:400 12px Inter,sans-serif;color:#666}
+.scr{height:440px;border:2px solid #444;border-radius:6px;background:#fff;display:flex;overflow:hidden;font:500 11px Inter,sans-serif;color:#555}
+.sb{width:118px;background:#E4E4E4;border-right:2px solid #444;padding:12px 10px;display:flex;flex-direction:column;gap:8px}
+.sb i{display:block;height:14px;border-radius:3px;background:#BDBDBD}
+.sb i.on{background:#7A7A7A}
+.sb b{font:700 12px Inter;color:#333;margin-bottom:6px}
+.mn{flex:1;display:flex;flex-direction:column;min-width:0}
+.tb{height:34px;border-bottom:2px solid #444;display:flex;align-items:center;justify-content:space-between;padding:0 12px;gap:8px}
+.ct{flex:1;padding:12px;display:flex;flex-direction:column;gap:9px;min-height:0}
+.box{border:1.5px solid #888;border-radius:4px;background:#F4F4F4;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;color:#555;white-space:pre-line}
+.ln{height:8px;background:#CFCFCF;border-radius:3px}
+.bt{height:24px;border:1.5px solid #444;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;padding:0 10px;font:600 10px Inter;color:#222;background:#DADADA;white-space:nowrap}
+.bt.o{background:#fff}
+.in{height:26px;border:1.5px solid #888;border-radius:4px;background:#fff;display:flex;align-items:center;padding:0 8px;color:#999;font-size:10px}
+.row{display:flex;gap:8px;align-items:center}
+.col{display:flex;flex-direction:column;gap:4px}
+.grow{flex:1;min-width:0}
+.cir{width:20px;height:20px;border-radius:50%;border:1.5px solid #666;background:#E4E4E4;flex:none}
+.note{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#2563EB;color:#fff;font:700 9px Inter;flex:none}
+.h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.h b{font:700 13px Inter;color:#222}
+.tr{display:grid;gap:8px;align-items:center;padding:6px 4px;border-bottom:1px solid #CCC;font-size:10px;color:#444}
+.tr.th{font-weight:700;color:#222}
+.pill{display:inline-flex;height:18px;align-items:center;padding:0 6px;border:1.5px solid #444;border-radius:9px;font:600 9px Inter;color:#222;background:#fff;white-space:nowrap}
+.it{display:flex;gap:8px;align-items:center;padding:6px 4px;border-bottom:1px solid #CCC}
+.it .col b{font:600 10px Inter;color:#222}.it .col span{font:400 9px Inter;color:#666}
+.bars{flex:1;display:flex;align-items:flex-end;gap:6px}
+.bars i{flex:1;background:#BDBDBD;display:block}
+.chart{border:1.5px solid #888;border-radius:4px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.chart>span{font:600 10px Inter;color:#333}
+.ro{height:28px;border:1.5px solid #444;border-radius:4px;background:#EBEBEB;display:flex;align-items:center;justify-content:space-between;padding:0 8px;font-size:10px;color:#444}
+.ro b{font:700 10px Inter;color:#222}
+.card{width:310px;border:2px solid #444;border-radius:6px;background:#fff;padding:18px;display:flex;flex-direction:column;gap:9px}
+.legend{font:400 12px Inter;color:#444;line-height:1.6}
+.sec{display:flex;flex-direction:column;gap:6px;border-top:2px solid #DDD;padding-top:20px}
+.sec h2{margin:0;font:700 22px Inter;color:#111}
+.sec p{margin:0;font:400 13px Inter;color:#555}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 48px}
+</style>
+</helmet>
+<div style="width:1440px;min-height:3400px;background:#FAFAFA;padding:60px 80px;display:flex;flex-direction:column;gap:36px;font-family:Inter,sans-serif">
+<header style="display:flex;flex-direction:column;gap:8px">
+<span style="font:600 13px Inter;color:#2563EB;letter-spacing:.08em;text-transform:uppercase">Low fidelity · grayscale · continued</span>
+<h1 style="margin:0;font:700 36px Inter;color:#111">More wireframes — role dashboards, vendor extras, Phase 2</h1>
+<p style="margin:0;font:400 15px Inter;color:#555;max-width:900px">Completes the screen set so every stakeholder in the proposal has a view. Blue dots continue the validation and security numbering (22–33). The admin module wireframes I–U are on the Wireframes page of the Figma file.</p>
+</header>
+
+<div class="sec"><h2>Role dashboards (V–Y)</h2><p>Each MVP staff role lands on its own dashboard. The sidebar shows only that role's modules (RBAC).</p></div>
+<div class="g2">
+
+<div class="wf"><div class="wf-t">V · Property Manager Dashboard <span>/pm · Property Manager</span></div>
+<div class="scr"><div class="sb"><b>RentTrack</b><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="mn"><div class="tb"><span>Date</span><div class="row"><span class="cir"></span><span class="cir"></span></div></div>
+<div class="ct"><div class="h"><b>Property Overview</b><span class="bt o">Export report</span></div>
+<div class="row"><div class="box grow" style="height:50px">OCCUPANCY
+75%</div><div class="box grow" style="height:50px">LEASES ENDING
+4</div><div class="box grow" style="height:50px">NON-COMPLIANT
+3</div><div class="box grow" style="height:50px">OVERDUE
+₱42,350</div></div>
+<div class="row" style="align-items:stretch"><div class="chart grow" style="height:150px"><span>Occupancy by floor</span><div class="bars"><i style="height:40%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:80%"></i></div></div><div class="box grow" style="height:150px">Compliance overview
+Approved 30 · Pending 5
+Expired 1 · Missing 1</div></div>
+<div class="row"><div class="box grow" style="height:56px">Quick reports
+Occupancy · Compliance · Balances</div><div class="box grow" style="height:56px">Vendors needing action
+(expired permit + overdue)</div></div>
+<div class="row" style="margin-top:auto"><span class="note">22</span><span>Manages vendors, spaces, leases · finance values are read-only</span></div></div></div></div></div>
+
+<div class="wf"><div class="wf-t">W · Leasing Officer Dashboard <span>/leasing · Leasing Officer</span></div>
+<div class="scr"><div class="sb"><b>RentTrack</b><i class="on"></i><i></i><i></i><i></i><i></i></div>
+<div class="mn"><div class="tb"><span>Date</span><div class="row"><span class="cir"></span><span class="cir"></span></div></div>
+<div class="ct"><div class="h"><b>Leasing Dashboard</b><span class="bt">+ New Assignment</span></div>
+<div class="row"><div class="box grow" style="height:50px">AVAILABLE
+12</div><div class="box grow" style="height:50px">ASSIGNED THIS MONTH
+3</div><div class="box grow" style="height:50px">ENDING ≤ 60 DAYS
+4</div></div>
+<div class="row"><div class="box grow" style="height:130px">Availability map
+(units by floor, Available / Occupied)</div><div class="box grow" style="height:130px">Waitlist / applicants
+(Phase 2)</div></div>
+<b style="font:700 11px Inter;color:#222">Upcoming lease ends</b>
+<div class="tr th" style="grid-template-columns:1.4fr .6fr .8fr 1fr"><span>VENDOR</span><span>UNIT</span><span>ENDS</span><span>ACTION</span></div>
+<div class="tr" style="grid-template-columns:1.4fr .6fr .8fr 1fr"><span>Print Hub</span><span>102</span><span>Dec 31</span><span class="row"><span class="bt o" style="height:18px">Renew</span><span class="bt o" style="height:18px">End</span></span></div>
+<div class="tr" style="grid-template-columns:1.4fr .6fr .8fr 1fr"><span>Boutique 7</span><span>108</span><span>Jan 31</span><span class="row"><span class="bt o" style="height:18px">Renew</span><span class="bt o" style="height:18px">End</span></span></div>
+<div class="row" style="margin-top:auto"><span class="note">23</span><span>No access to payments · conflict check on every assignment</span></div></div></div></div></div>
+
+<div class="wf"><div class="wf-t">X · Finance Officer Dashboard <span>/finance · Finance Officer</span></div>
+<div class="scr"><div class="sb"><b>RentTrack</b><i class="on"></i><i></i><i></i><i></i><i></i></div>
+<div class="mn"><div class="tb"><span>Date</span><div class="row"><span class="cir"></span><span class="cir"></span></div></div>
+<div class="ct"><div class="h"><b>Finance Dashboard</b><div class="row"><span class="bt o">Generate Invoices</span><span class="bt">Record Payment</span></div></div>
+<div class="row"><div class="box grow" style="height:50px">BILLED (DEC)
+₱540,000</div><div class="box grow" style="height:50px">COLLECTED
+₱497,650</div><div class="box grow" style="height:50px">OUTSTANDING
+₱42,350</div><div class="box grow" style="height:50px">DELINQUENT
+3</div></div>
+<div class="row" style="align-items:stretch"><div class="chart grow" style="height:130px"><span>Collections vs billed (6 months)</span><div class="bars"><i style="height:60%"></i><i style="height:75%"></i><i style="height:50%"></i><i style="height:85%"></i><i style="height:70%"></i><i style="height:90%"></i></div></div><div class="box grow" style="height:130px">Aging buckets
+1–15 days · 16–30 · 30+</div></div>
+<div class="tr th" style="grid-template-columns:1.4fr 1fr .6fr 1fr"><span>VENDOR</span><span>BALANCE</span><span>DAYS</span><span>ACTION</span></div>
+<div class="tr" style="grid-template-columns:1.4fr 1fr .6fr 1fr"><span>John's Coffee</span><span>₱15,450</span><span>31</span><span><span class="bt o" style="height:18px">Send notice</span></span></div>
+<div class="tr" style="grid-template-columns:1.4fr 1fr .6fr 1fr"><span>Boutique 7</span><span>₱12,000</span><span>15</span><span><span class="bt o" style="height:18px">Send notice</span></span></div>
+<div class="row" style="margin-top:auto"><span class="note">24</span><span>Ledger changes only via charges, payments, adjustments · all logged</span></div></div></div></div></div>
+
+<div class="wf"><div class="wf-t">Y · Compliance Officer Dashboard <span>/compliance · Compliance Officer</span></div>
+<div class="scr"><div class="sb"><b>RentTrack</b><i class="on"></i><i></i><i></i><i></i></div>
+<div class="mn"><div class="tb"><span>Date</span><div class="row"><span class="cir"></span><span class="cir"></span></div></div>
+<div class="ct"><div class="h"><b>Compliance Dashboard</b><span class="bt">Open review queue</span></div>
+<div class="row"><div class="box grow" style="height:50px">PENDING
+5</div><div class="box grow" style="height:50px">EXPIRING 30D
+2</div><div class="box grow" style="height:50px">EXPIRED
+1</div><div class="box grow" style="height:50px">MISSING
+1</div></div>
+<div class="row" style="align-items:stretch;flex:1;min-height:0"><div class="col grow"><b style="font:700 11px Inter;color:#222">Review queue (oldest first)</b>
+<div class="it"><span class="cir"></span><div class="col grow"><b>V-851 Bakery Co.</b><span>Waiting 3 days</span></div><span class="bt o" style="height:18px">Review</span></div>
+<div class="it"><span class="cir"></span><div class="col grow"><b>V-852 Print Hub</b><span>Waiting 2 days</span></div><span class="bt o" style="height:18px">Review</span></div>
+<div class="it"><span class="cir"></span><div class="col grow"><b>V-853 Kusina Express</b><span>Waiting 1 day</span></div><span class="bt o" style="height:18px">Review</span></div></div>
+<div class="box" style="width:170px">Expiry calendar
+(Dec–Feb, permits per week)</div></div>
+<div class="row"><span class="note">25</span><span>Approve / reject only · reject needs a reason · vendor notified</span></div></div></div></div></div>
+</div>
+
+<div class="sec"><h2>Vendor extras &amp; password recovery (Z–AC)</h2><p>Remaining vendor-portal screens plus the full public forgot / reset password flow.</p></div>
+<div class="g2">
+
+<div class="wf"><div class="wf-t">Z · Vendor Notifications <span>/portal/notifications</span></div>
+<div class="scr"><div class="sb"><b>RentTrack</b><i></i><i></i><i></i><i class="on"></i><i></i></div>
+<div class="mn"><div class="tb"><span>Date</span><div class="row"><span class="cir"></span><span class="cir"></span></div></div>
+<div class="ct"><div class="h"><b>Notifications</b><span class="bt o">Mark all read</span></div>
+<div class="row"><span class="bt">All</span><span class="bt o">Unread (2)</span><span class="bt o">Payments</span><span class="bt o">Permits</span></div>
+<div class="it"><span class="cir"></span><div class="col grow"><b>Payment overdue</b><span>Nov rent ₱15,000.00 is 31 days late · Today</span></div></div>
+<div class="it"><span class="cir"></span><div class="col grow"><b>Permit received</b><span>Business_Permit_2026.pdf awaiting review · Today</span></div></div>
+<div class="it"><span class="cir"></span><div class="col grow"><b>Permit rejected</b><span>"Document is blurry — upload a clear scan." · Nov 25</span></div></div>
+<div class="it"><span class="cir"></span><div class="col grow"><b>Rent charge posted</b><span>December base rent ₱15,000.00 · Dec 1</span></div></div>
+<div class="it"><span class="cir"></span><div class="col grow"><b>Permit expiring</b><span>Your permit expires in 30 days · Nov 30</span></div></div>
+<div class="row" style="margin-top:auto"><span class="note">26</span><span>Vendor sees only their own notices · email copy for overdue and rejected</span></div></div></div></div></div>
+
+<div class="wf"><div class="wf-t">AA · Vendor Profile &amp; Password <span>/portal/profile</span></div>
+<div class="scr"><div class="sb"><b>RentTrack</b><i></i><i></i><i></i><i></i><i class="on"></i></div>
+<div class="mn"><div class="tb"><span>Date</span><div class="row"><span class="cir"></span><span class="cir"></span></div></div>
+<div class="ct"><div class="h"><b>My Profile</b></div>
+<div class="row" style="align-items:stretch">
+<div class="col grow" style="border:1.5px solid #444;border-radius:4px;padding:10px;gap:5px"><b style="font:700 11px Inter;color:#222">Business (read-only)</b><span>Business: John's Coffee</span><span>Vendor ID: V-104</span><span>Unit: 104 · Floor 1</span><span>Lease: to Aug 31, 2027</span><span style="font-size:9px;color:#777">Changes? Contact the property office.</span></div>
+<div class="col grow" style="border:1.5px solid #444;border-radius:4px;padding:10px;gap:6px"><b style="font:700 11px Inter;color:#222">Contact</b><div class="col"><span>Contact person *</span><div class="in">Juan D.</div></div><div class="col"><span>Phone *</span><div class="in">0917 000 0000</div></div><span class="bt" style="align-self:flex-start">Save</span></div></div>
+<div class="col" style="border:1.5px solid #444;border-radius:4px;padding:10px;gap:6px"><b style="font:700 11px Inter;color:#222">Change password</b><div class="row"><div class="col grow"><span>Current *</span><div class="in">••••••••</div></div><div class="col grow"><span>New *</span><div class="in">••••••••</div></div><div class="col grow"><span>Confirm *</span><div class="in">••••••••</div></div></div><span class="bt" style="align-self:flex-start">Update password</span></div>
+<div class="row" style="margin-top:auto"><span class="note">27</span><span>Business fields locked for vendors · password change logs out other devices</span></div></div></div></div></div>
+
+<div class="wf"><div class="wf-t">AB · Forgot Password <span>/forgot-password · public</span></div>
+<div class="scr" style="align-items:center;justify-content:center;background:#EFEFEF">
+<div class="card"><div class="row"><div class="box" style="width:24px;height:24px"></div><b style="font:700 13px Inter;color:#222">RentTrack</b></div>
+<b style="font:700 13px Inter;color:#222">Forgot your password?</b><span style="font-size:10px">Enter your account email. We'll send a reset link.</span>
+<div class="col"><span>Email *</span><div class="in">name@company.com</div></div>
+<div class="bt" style="height:30px">SEND RESET LINK</div><span style="font-size:10px">← Back to login</span>
+<div class="col" style="border:1.5px solid #444;border-radius:4px;padding:8px"><b style="font:700 10px Inter;color:#222">After submit:</b><span style="font-size:10px">"If an account exists for that email, a link is on its way." · Resend in 0:58</span></div>
+<div class="row"><span class="note">28</span><span style="font-size:10px">Same message whether or not the account exists · 3 requests / hour</span></div></div></div></div>
+
+<div class="wf"><div class="wf-t">AC · Reset Password <span>/reset-password?token=… · public</span></div>
+<div class="scr" style="align-items:center;justify-content:center;background:#EFEFEF">
+<div class="card"><div class="row"><div class="box" style="width:24px;height:24px"></div><b style="font:700 13px Inter;color:#222">RentTrack</b></div>
+<b style="font:700 13px Inter;color:#222">Set a new password</b>
+<div class="col"><span>New password *</span><div class="in">••••••••</div></div><div class="col"><span>Confirm password *</span><div class="in">••••••••</div></div>
+<div class="ln" style="width:100%"></div><span style="font-size:10px">✓ 10+ characters · ✓ Upper &amp; lowercase · ✗ Number · ✗ Symbol</span>
+<div class="bt" style="height:30px">UPDATE PASSWORD</div>
+<div class="col" style="border:1.5px solid #444;border-radius:4px;padding:8px"><b style="font:700 10px Inter;color:#222">Link expired / already used:</b><span style="font-size:10px">"This link is no longer valid." → Request a new link</span></div>
+<div class="row"><span class="note">29</span><span style="font-size:10px">Token single-use, 30 min · success → login page with toast</span></div></div></div></div>
+</div>
+
+<div class="sec"><h2>Phase 2 read-only views (AD–AG)</h2><p>Limited or read-only roles from the proposal, planned after the MVP, shown so the RBAC model covers all ten stakeholders.</p></div>
+<div class="g2">
+
+<div class="wf"><div class="wf-t">AD · Owner / Executive Summary <span>/executive · Property Owner</span></div>
+<div class="scr"><div class="sb"><b>RentTrack</b><i class="on"></i><i></i><i></i></div>
+<div class="mn"><div class="tb"><span>Date</span><div class="row"><span class="cir"></span><span class="cir"></span></div></div>
+<div class="ct"><div class="ro"><b>🔒 READ-ONLY · Phase 2</b><span>No edit actions on this account</span></div>
+<div class="h"><b>Executive Summary</b><span class="bt o">Export PDF</span></div>
+<div class="row"><div class="box grow" style="height:50px">OCCUPANCY
+75%</div><div class="box grow" style="height:50px">COLLECTION RATE
+92%</div><div class="box grow" style="height:50px">COMPLIANCE
+88%</div><div class="box grow" style="height:50px">OUTSTANDING
+₱42,350</div></div>
+<div class="row" style="align-items:stretch"><div class="chart grow" style="height:140px"><span>Revenue by month</span><div class="bars"><i style="height:50%"></i><i style="height:65%"></i><i style="height:60%"></i><i style="height:80%"></i><i style="height:75%"></i></div></div><div class="chart grow" style="height:140px"><span>Occupancy trend</span><div class="bars"><i style="height:70%"></i><i style="height:72%"></i><i style="height:68%"></i><i style="height:75%"></i><i style="height:75%"></i></div></div></div>
+<div class="box" style="height:34px">Top risks: 3 delinquent · 1 expired permit · 4 leases ending</div>
+<div class="row" style="margin-top:auto"><span class="note">30</span><span>Summaries only — no tenant contact data or per-entry ledger</span></div></div></div></div></div>
+
+<div class="wf"><div class="wf-t">AE · Internal Auditor <span>/audit · Internal Auditor</span></div>
+<div class="scr"><div class="sb"><b>RentTrack</b><i class="on"></i><i></i><i></i></div>
+<div class="mn"><div class="tb"><span>Date</span><div class="row"><span class="cir"></span><span class="cir"></span></div></div>
+<div class="ct"><div class="ro"><b>🔒 READ-ONLY · Phase 2</b><span>Full history · cannot change records</span></div>
+<div class="h"><b>Audit Trail</b><span class="bt o">Export CSV</span></div>
+<div class="row"><div class="in grow">Search actor, entity or reference</div><span class="bt o">Action ▾</span><span class="bt o">Date ▾</span></div>
+<div class="tr th" style="grid-template-columns:.9fr .9fr 1.3fr 1.4fr"><span>TIME</span><span>ACTOR</span><span>ACTION</span><span>ENTITY</span></div>
+<div class="tr" style="grid-template-columns:.9fr .9fr 1.3fr 1.4fr"><span>Dec 1 09:15</span><span>L. Garcia</span><span>PAYMENT_RECORDED</span><span>V-101 · BT-2026-1201</span></div>
+<div class="tr" style="grid-template-columns:.9fr .9fr 1.3fr 1.4fr"><span>Nov 30 17:30</span><span>M. Perez</span><span>ACCESS_DENIED</span><span>/admin/users</span></div>
+<div class="tr" style="grid-template-columns:.9fr .9fr 1.3fr 1.4fr"><span>Nov 18 14:02</span><span>L. Garcia</span><span>ADJUSTMENT</span><span>ADJ-0007 −₱500</span></div>
+<div class="row"><div class="box grow" style="height:64px">Before
+balance ₱15,000.00</div><div class="box grow" style="height:64px">After
+balance ₱0.00</div></div>
+<div class="row" style="margin-top:auto"><span class="note">31</span><span>Before/after view per change · exports watermarked with auditor + time</span></div></div></div></div></div>
+
+<div class="wf"><div class="wf-t">AF · Facilities / Maintenance <span>/facilities · Facilities Officer</span></div>
+<div class="scr"><div class="sb"><b>RentTrack</b><i class="on"></i><i></i></div>
+<div class="mn"><div class="tb"><span>Date</span><div class="row"><span class="cir"></span><span class="cir"></span></div></div>
+<div class="ct"><div class="ro"><b>🔒 READ-ONLY · Phase 2</b><span>Operational info only</span></div>
+<div class="h"><b>Assigned Spaces</b></div>
+<div class="row"><div class="in grow">Search unit</div><span class="bt o">Floor ▾</span></div>
+<div class="tr th" style="grid-template-columns:.6fr .6fr 1.4fr 1fr"><span>UNIT</span><span>FLOOR</span><span>OCCUPANT</span><span>STATUS</span></div>
+<div class="tr" style="grid-template-columns:.6fr .6fr 1.4fr 1fr"><span>101</span><span>1</span><span>Tech Haven</span><span><span class="pill">Occupied</span></span></div>
+<div class="tr" style="grid-template-columns:.6fr .6fr 1.4fr 1fr"><span>103</span><span>1</span><span>—</span><span><span class="pill">Available</span></span></div>
+<div class="tr" style="grid-template-columns:.6fr .6fr 1.4fr 1fr"><span>107</span><span>1</span><span>Flower Stall</span><span><span class="pill">Occupied</span></span></div>
+<div class="box" style="height:60px">Unit 103 details
+Size 30 m² · East wing · Utilities: water, power</div>
+<div class="box" style="height:36px">Work orders (Phase 2)</div>
+<div class="row" style="margin-top:auto"><span class="note">32</span><span>No balances, payments or permits shown</span></div></div></div></div></div>
+
+<div class="wf"><div class="wf-t">AG · Security / Front Desk <span>/frontdesk · Security Officer</span></div>
+<div class="scr"><div class="sb"><b>RentTrack</b><i class="on"></i><i></i></div>
+<div class="mn"><div class="tb"><span>Date</span><div class="row"><span class="cir"></span><span class="cir"></span></div></div>
+<div class="ct"><div class="ro"><b>🔒 READ-ONLY · Phase 2</b><span>Verification lookup only</span></div>
+<div class="h"><b>Vendor Lookup</b></div>
+<div class="row"><div class="in grow">Scan or type vendor ID / unit</div><span class="bt">Verify</span></div>
+<div class="row" style="border:2px solid #444;border-radius:6px;padding:10px;gap:10px;align-items:stretch"><div class="box" style="width:80px;height:90px">Photo</div>
+<div class="col grow" style="gap:6px"><b style="font:700 12px Inter;color:#222">John's Coffee · V-104</b><span>Unit 104 · Floor 1</span><span class="pill" style="align-self:flex-start">Permit: valid to Dec 31, 2027</span><span class="pill" style="align-self:flex-start">Access: allowed</span></div></div>
+<div class="box" style="height:40px">Not found / expired → "Not authorized — contact the property office"</div>
+<div class="row" style="margin-top:auto"><span class="note">33</span><span>Shows identity + permit validity only · lookups logged · 30 / min limit</span></div></div></div></div></div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px" class="legend">
+<div><span class="note">22–25</span> <b>Role dashboards:</b> each role sees only its own modules; data the role can't change is shown read-only.</div>
+<div><span class="note">26–29</span> <b>Vendor &amp; recovery:</b> vendors are scoped to their own records; reset flow never reveals whether an email exists.</div>
+<div><span class="note">30–33</span> <b>Phase 2:</b> read-only accounts with no edit controls; every lookup and export is logged.</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3400}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

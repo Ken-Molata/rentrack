@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RentTrack — Finance Officer dashboard</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="rt.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2563EB}a:hover{color:#1D4ED8}
+</style>
+</helmet>
+<div class="app" style="min-height:1060px">
+<aside class="side" aria-label="Main navigation">
+<div class="brand"><div class="logo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-4h4v4"/></svg></div>Rent<span>Track</span></div>
+<nav class="nav"><div class="nav-label">Finance Officer</div>
+<a class="on" href="HF-Finance-Dash.dc.html" aria-current="page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Dashboard</a>
+<a href="HF-Rent-Dues.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Rent &amp; Dues</a>
+<a href="HF-Payments.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Payments</a>
+<a href="Ledger-Billing.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 17V7h3a3 3 0 0 1 0 6h-3M8 9.5h8M8 11.5h8"/></svg>Ledger</a>
+<a href="HF-Reports.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>Reports</a>
+</nav>
+<div class="side-foot"><div class="nav"><a href="HF-Profile.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>My Profile</a><a href="Login.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>Log out</a></div></div>
+</aside>
+<div class="main">
+<header class="top"><span class="muted">{{ t.today }}</span>
+<div class="top-r"><a class="iconbtn" href="HF-Notifications.dc.html" aria-label="Notifications"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><span class="pip"></span></a><button class="who" type="button"><span class="avatar">LG</span><span><b>L. Garcia</b><small>Finance Officer</small></span></button></div></header>
+<div class="content">
+<div class="ph"><div><h1>Finance Dashboard</h1><p>December 2026 billing period · due Dec 5</p></div>
+<div style="display:flex;gap:10px"><a class="btn btn-secondary" href="HF-Invoices.dc.html">Generate Invoices</a><a class="btn btn-primary" href="Ledger-Billing.dc.html">Record Payment</a></div></div>
+<div class="kpis">
+<div class="card kpi"><span class="label">Billed (Dec)</span><div class="kpi-val">₱540,000</div><span class="small muted">34 invoices</span></div>
+<div class="card kpi"><span class="label">Collected</span><div class="kpi-val" style="color:#15803D">₱497,650</div><span class="small muted">92% collection rate</span></div>
+<div class="card kpi"><span class="label">Outstanding</span><div class="kpi-val" style="color:#DC2626">₱42,350</div><span class="small" style="color:#B91C1C">3 delinquent vendors</span></div>
+</div>
+<div class="grid2">
+<section class="card"><div class="card-h"><h2>Collected vs billed</h2><div class="legend"><span><i style="background:#BFDBFE"></i>Billed</span><span><i style="background:#2563EB"></i>Collected</span></div></div>
+<div class="card-b"><div class="bars">
+<div><div class="pair" style="display:flex"><i class="lt" style="height:88%"></i><i style="height:82%"></i></div>Jul</div>
+<div><div class="pair" style="display:flex"><i class="lt" style="height:88%"></i><i style="height:85%"></i></div>Aug</div>
+<div><div class="pair" style="display:flex"><i class="lt" style="height:94%"></i><i style="height:90%"></i></div>Sep</div>
+<div><div class="pair" style="display:flex"><i class="lt" style="height:94%"></i><i style="height:88%"></i></div>Oct</div>
+<div><div class="pair" style="display:flex"><i class="lt" style="height:100%"></i><i style="height:94%"></i></div>Nov</div>
+<div><div class="pair" style="display:flex"><i class="lt" style="height:100%"></i><i style="height:92%"></i></div>Dec</div>
+</div></div></section>
+<section class="card"><div class="card-h"><h2>Aging of unpaid balances</h2></div>
+<div class="card-b" style="display:flex;flex-direction:column;gap:14px">
+<div><div style="display:flex;justify-content:space-between" class="small"><b style="color:#1E293B">1–15 days</b><span>₱14,900 · 1 vendor</span></div><div class="meter" style="margin-top:6px"><i style="width:35%;background:#EAB308"></i></div></div>
+<div><div style="display:flex;justify-content:space-between" class="small"><b style="color:#1E293B">16–30 days</b><span>₱12,000 · 1 vendor</span></div><div class="meter" style="margin-top:6px"><i style="width:28%;background:#EA580C"></i></div></div>
+<div><div style="display:flex;justify-content:space-between" class="small"><b style="color:#1E293B">30+ days</b><span>₱15,450 · 1 vendor</span></div><div class="meter" style="margin-top:6px"><i style="width:37%;background:#DC2626"></i></div></div>
+</div></section>
+</div>
+<section class="card"><div class="card-h"><h2>Overdue accounts</h2></div>
+<div class="tw"><table class="t"><thead><tr><th>Vendor</th><th>Unit</th><th class="r">Balance</th><th>Days late</th><th>Last notice</th><th></th></tr></thead><tbody>
+<tr class="flag"><td><b>John's Coffee</b></td><td>104</td><td class="r" style="color:#B91C1C;font-weight:600">₱15,450.00</td><td><span class="badge {{ t.c1 }}">{{ t.n1 }}</span></td><td>Nov 16 (day 15)</td><td><button class="btn btn-secondary btn-sm" type="button">Send notice</button></td></tr>
+<tr><td><b>Boutique 7</b></td><td>108</td><td class="r" style="color:#B91C1C;font-weight:600">₱12,000.00</td><td><span class="badge {{ t.c2 }}">{{ t.n2 }}</span></td><td>Nov 22 (day 7)</td><td><button class="btn btn-secondary btn-sm" type="button">Send notice</button></td></tr>
+<tr><td><b>Kusina Express</b></td><td>105</td><td class="r" style="font-weight:600;color:#1E293B">₱14,900.00</td><td><span class="badge {{ t.c3 }}">{{ t.n3 }}</span></td><td>Dec 1 (day 1)</td><td><button class="btn btn-secondary btn-sm" type="button" disabled>{{ t.sent }}</button></td></tr>
+</tbody></table></div></section>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1060}}'>
+class Component extends DCLogic {
+    componentDidMount() { this._tick = setInterval(() => this.forceUpdate(), 30000); }
+  componentWillUnmount() { clearInterval(this._tick); if (this.t) clearTimeout(this.t); if (this.t2) clearTimeout(this.t2); }
+  _now() { return new Date(); }
+  _ymd(d) { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Manila', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d || this._now()); }
+  _dn(ymd) { const p = ymd.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000; }
+  _days(from, to) { return this._dn(to || this._ymd()) - this._dn(from); }
+  _pl(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+  _fmt(d, o) { return new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: 'Asia/Manila' }, o)).format(d); }
+  _late(due) { const n = this._days(due); return n > 0 ? this._pl(n, 'day') : (n === 0 ? 'due today' : 'not yet due'); }
+  _lateN(due) { return Math.max(0, this._days(due)); }
+  _lateCls(due) { const n = this._days(due); return n > 15 ? 'b-red' : (n > 0 ? 'b-orange' : 'b-gray'); }
+  _ago(iso) {
+    const d = new Date(iso), m = Math.floor((this._now() - d) / 60000);
+    if (m < 1) return 'just now';
+    if (m < 60) return m + ' min ago';
+    const days = this._days(this._ymd(d));
+    if (days === 0) return Math.floor(m / 60) + ' h ago';
+    if (days === 1) return 'Yesterday';
+    if (days < 7) return days + ' days ago';
+    return this._fmt(d, { month: 'short', day: 'numeric' });
+  }
+  _stamp(iso) {
+    const d = new Date(iso), n = this._days(this._ymd(d)), t = this._fmt(d, { hour: 'numeric', minute: '2-digit' });
+    return (n === 0 ? 'Today ' : n === 1 ? 'Yesterday ' : this._fmt(d, { month: 'short', day: 'numeric' }) + ', ') + t;
+  }
+  _left(ymd) { const n = -this._days(ymd); return n > 1 ? 'in ' + n + ' days' : n === 1 ? 'tomorrow' : n === 0 ? 'today' : this._pl(-n, 'day') + ' ago'; }
+  _ends(ymd) { const n = -this._days(ymd); return n > 0 ? 'Ends in ' + this._pl(n, 'day') : n === 0 ? 'Ends today' : 'Ended ' + this._pl(-n, 'day') + ' ago'; }
+  _endsCls(ymd) { const n = -this._days(ymd); return n <= 0 ? 'b-gray' : n <= 30 ? 'b-orange' : 'b-yellow'; }
+  _exp(ymd) { const n = -this._days(ymd); return n > 0 ? 'Expiring in ' + this._pl(n, 'day') : n === 0 ? 'Expires today' : 'Expired ' + this._pl(-n, 'day') + ' ago'; }
+  _waiting(ymd) { const n = this._days(ymd); return n <= 0 ? 'Submitted today' : 'Waiting ' + this._pl(n, 'day'); }
+  _today() { return this._fmt(this._now(), { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }); }
+  _todayShort() { return this._fmt(this._now(), { month: 'short', day: 'numeric', year: 'numeric' }); }
+  _dayShort() { return this._fmt(this._now(), { weekday: 'short', month: 'short', day: 'numeric' }); }
+  _live() {
+    return {
+      today: this._today(), todayShort: this._todayShort(), dayShort: this._dayShort(),
+      n1: this._lateN('2026-11-01'), c1: this._lateCls('2026-11-01'), n2: this._lateN('2026-11-15'), c2: this._lateCls('2026-11-15'), n3: this._lateN('2026-11-30'), c3: this._lateCls('2026-11-30'),
+      sent: this._days('2026-12-01') === 0 ? 'Sent today' : 'Sent ' + this._ago('2026-12-01T09:00:00+08:00')
+    };
+  }
+  renderVals() { return { t: this._live() }; }
+}
+</script>
+</body>
+</html>

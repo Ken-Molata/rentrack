@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RentTrack — System health</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="rt.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2563EB}a:hover{color:#1D4ED8}
+.dt{width:100%;border-collapse:separate;border-spacing:0;overflow:clip}
+.dt thead th{text-align:left;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#64748B;padding:12px 16px;background:#F8FAFC;border-bottom:1px solid #E2E8F0;white-space:nowrap}
+.dt tbody td,.dt tbody th{padding:13px 16px;border-bottom:1px solid #F1F5F9;font-size:14px;color:#475569;vertical-align:middle;text-align:left;font-weight:400}
+.dt tbody tr:last-child td,.dt tbody tr:last-child th{border-bottom:0}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid #E2E8F0;border-radius:8px;background:#fff;font-size:13px;color:#334155;cursor:pointer}
+.chk input{width:16px;height:16px;margin-top:1px;accent-color:#16A34A;flex:none}
+.chk b{display:block;color:#1E293B;font-size:13px}
+.lvl{display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:10px;border:1px solid #E2E8F0;background:#fff;font-size:12px;color:#64748B;flex:1;min-width:150px}
+.lvl b{font-size:13px;color:#1E293B}
+.sec-t{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#64748B}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(132px,auto);gap:14px}
+.bt{position:relative;overflow:hidden;border-radius:18px;padding:20px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;color:#fff;text-decoration:none}
+.bt:hover{text-decoration:none;filter:brightness(1.04)}
+.bt .lb{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.bt .big{font-size:46px;font-weight:700;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.bt .mid{font-size:32px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.bt .sub{font-size:13px;line-height:1.4}
+.bt .chip{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600}
+.bt .orb{position:absolute;border-radius:50%;pointer-events:none}
+.bt .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:relative}
+.bt .ico-w{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.span2{grid-column:span 2}.rows2{grid-row:span 2}
+.spark{display:flex;align-items:flex-end;gap:6px;height:64px;position:relative}
+.spark i{display:block;flex:1;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.32)}
+.spark i.hi{background:#fff}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:18px;overflow:hidden}
+.ladder>div{padding:18px 20px;display:flex;flex-direction:column;gap:6px;position:relative}
+.ladder .n{font-size:34px;font-weight:700;line-height:1}
+.ladder b{font-size:15px}
+.ladder span{font-size:12.5px;line-height:1.45}
+@media (max-width:900px){.bento,.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+</style>
+</helmet>
+<div class="app" style="min-height:1320px">
+<aside class="side" aria-label="Main navigation">
+<div class="brand"><div class="logo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-4h4v4"/></svg></div>Rent<span>Track</span></div>
+<nav class="nav compact"><div class="nav-label">Main menu</div>
+<a href="Admin-Dashboard.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Dashboard</a>
+<a href="Space-Allocation.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Space Allocation</a>
+<a href="HF-Vendors.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-4h4v4"/></svg>Tenants &amp; Vendors</a>
+<a href="HF-Applications.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16a3 3 0 0 1 6 0M14 10h4M14 13h3"/></svg>Applications<span class="cnt">4</span></a>
+<a href="HF-Leases.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Leases</a>
+<a href="HF-Rent-Dues.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Rent &amp; Dues</a>
+<a href="HF-Payments.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Payments</a>
+<a href="HF-Payment-Proofs.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>Proofs &amp; Reservations<span class="cnt">3</span></a>
+<a href="Ledger-Billing.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 17V7h3a3 3 0 0 1 0 6h-3M8 9.5h8M8 11.5h8"/></svg>Ledger</a>
+<a href="Compliance-Review.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/></svg>Compliance<span class="cnt">5</span></a>
+<a href="HF-Violations.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Violations<span class="cnt">2</span></a>
+<a href="HF-Reports.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>Reports</a>
+<div class="nav-label">Administration</div>
+<a href="Users-Audit.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Users &amp; Audit</a>
+<a class="on" aria-current="page" href="HF-System-Health.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>System Health</a>
+<a href="HF-Settings-Violations.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Settings</a>
+</nav>
+<div class="side-foot"><div class="nav compact"><a href="HF-Profile.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>My Profile</a><a href="Login.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>Log out</a></div></div>
+</aside>
+<div class="main">
+<header class="top"><span class="muted">Administration / System Health</span>
+<div class="top-r"><a class="iconbtn" href="HF-Notifications.dc.html" aria-label="Notifications"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><span class="pip"></span></a><button class="who" type="button"><span class="avatar">AR</span><span><b>A. Reyes</b><small>System Administrator</small></span></button></div></header>
+<div class="content">
+<div class="ph"><div><h1>System Health</h1><p>Every error and every blocked conflict is counted. Each number links to its audit log entries.</p></div>
+<div style="display:flex;gap:10px"><select class="input" style="width:160px;height:40px" aria-label="Period"><option>Today</option><option>Last 7 days</option><option>Last 30 days</option></select><button class="btn btn-secondary" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>Export</button></div></div>
+<div class="bento">
+<div class="bt span2 rows2" style="background:#1E3A8A;color:#FFFFFF"><span class="orb" style="width:200px;height:200px;right:-70px;top:-80px;background:rgba(255,255,255,.09)"></span><span class="orb" style="width:90px;height:90px;right:40px;bottom:-50px;background:rgba(255,255,255,.09)"></span><div class="row"><span class="lb">Errors today</span><span class="ico-w" style="background:rgba(255,255,255,.16)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#FFFFFF"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span></div><div class="spark" aria-hidden="true"><i class="" style="height:29%"></i><i class="" style="height:50%"></i><i class="" style="height:36%"></i><i class="hi" style="height:100%"></i><i class="" style="height:43%"></i><i class="" style="height:21%"></i><i class="" style="height:57%"></i><i class="" style="height:31%"></i><i class="" style="height:26%"></i><i class="" style="height:14%"></i></div><div style="position:relative;display:flex;flex-direction:column;gap:8px"><div class="big">33</div><span class="sub">Failed logins, access denied and server errors · spike at 11 AM</span><span class="chip" style="background:rgba(255,255,255,.16)">1 security alert unread</span></div></div>
+<div class="bt " style="background:#FBBF24;color:#1E293B"><span class="orb" style="width:200px;height:200px;right:-70px;top:-80px;background:rgba(15,23,42,.06)"></span><span class="orb" style="width:90px;height:90px;right:40px;bottom:-50px;background:rgba(15,23,42,.06)"></span><div class="row"><span class="lb">Conflicts blocked</span><span class="ico-w" style="background:rgba(15,23,42,.08)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#1E293B"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span></div><div style="position:relative;display:flex;flex-direction:column;gap:8px"><div class="mid">5</div><span class="sub">Duplicates, double assignments, flags</span></div></div>
+<div class="bt " style="background:#B91C1C;color:#FFFFFF"><span class="orb" style="width:200px;height:200px;right:-70px;top:-80px;background:rgba(255,255,255,.09)"></span><span class="orb" style="width:90px;height:90px;right:40px;bottom:-50px;background:rgba(255,255,255,.09)"></span><div class="row"><span class="lb">Security alerts</span><span class="ico-w" style="background:rgba(255,255,255,.16)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#FFFFFF"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg></span></div><div style="position:relative;display:flex;flex-direction:column;gap:8px"><div class="mid">2</div><span class="sub">1 unread · V-205 denied 5 times</span></div></div>
+<div class="bt span2" style="background:#15803D;color:#FFFFFF"><span class="orb" style="width:200px;height:200px;right:-70px;top:-80px;background:rgba(255,255,255,.09)"></span><span class="orb" style="width:90px;height:90px;right:40px;bottom:-50px;background:rgba(255,255,255,.09)"></span><div class="row"><span class="lb">Nightly jobs</span><span class="ico-w" style="background:rgba(255,255,255,.16)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#FFFFFF"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span></div><div style="position:relative;display:flex;flex-direction:column;gap:8px"><div class="mid">6 / 6</div><span class="sub">Last run {{ t.run }} · permit expiry, penalties, reminders and lease checks all succeeded</span></div></div>
+</div>
+<div class="alert a-error" style="align-items:center;flex-wrap:wrap"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><div style="flex:1;min-width:240px"><b>Security alert · 11:04 AM</b>Vendor account V-205 was denied access to admin pages 5 times today. No data was exposed.</div><a class="btn btn-secondary btn-sm" href="Users-Audit.dc.html">Review in audit log</a></div>
+<section class="card" style="overflow:hidden"><div class="card-h"><h2>Counters and thresholds</h2><a class="small" href="HF-Settings-Violations.dc.html">Change thresholds →</a></div>
+<div class="tw"><table class="dt" style="min-width:1000px"><thead><tr><th scope="col" style="width:22%">Counter</th><th scope="col" style="width:17%">Threshold</th><th scope="col" style="width:7%">Today</th><th scope="col" style="width:22%">Status</th><th scope="col" style="width:20%">Action at threshold</th><th scope="col" style="width:12%;text-align:right">Details</th></tr></thead><tbody>
+<tr><th scope="row"><b style="color:#1E293B;font-weight:600">Failed logins</b><div class="small muted">User Management</div></th><td>5 per email and IP in 15 min</td><td class="num" style="font-weight:700;color:#1E293B">23</td><td><span class="badge b-yellow">Locked 1 account (V-112)</span></td><td class="small">Lock for 15 min, alert admin</td><td style="text-align:right"><a class="btn btn-ghost btn-sm" href="Users-Audit.dc.html">Log entries</a></td></tr>
+<tr><th scope="row"><b style="color:#1E293B;font-weight:600">Access denied (403)</b><div class="small muted">Audit Log</div></th><td>5 per user per day</td><td class="num" style="font-weight:700;color:#1E293B">7</td><td><span class="badge b-red">Alert sent: vendor V-205 tried /admin 5 times</span></td><td class="small">Security alert to System Admin</td><td style="text-align:right"><a class="btn btn-ghost btn-sm" href="Users-Audit.dc.html">Log entries</a></td></tr>
+<tr><th scope="row"><b style="color:#1E293B;font-weight:600">Rejected permits</b><div class="small muted">Vendor Profile, Permits</div></th><td>3 in a row per vendor</td><td class="num" style="font-weight:700;color:#1E293B">2</td><td><span class="badge b-gray">V-108 at 2 of 3</span></td><td class="small">Flag for in-person check</td><td style="text-align:right"><a class="btn btn-ghost btn-sm" href="Users-Audit.dc.html">Log entries</a></td></tr>
+<tr><th scope="row"><b style="color:#1E293B;font-weight:600">Permit uploads</b><div class="small muted">Vendor Profile, Permits</div></th><td>10 per vendor per hour</td><td class="num" style="font-weight:700;color:#1E293B">14</td><td><span class="badge b-gray">Below limit</span></td><td class="small">Block uploads for the hour</td><td style="text-align:right"><a class="btn btn-ghost btn-sm" href="Users-Audit.dc.html">Log entries</a></td></tr>
+<tr><th scope="row"><b style="color:#1E293B;font-weight:600">Duplicate payments blocked</b><div class="small muted">Payments</div></th><td>Each attempt</td><td class="num" style="font-weight:700;color:#1E293B">1</td><td><span class="badge b-yellow">OR-2026-0915 tried again</span></td><td class="small">Alert Finance Officer</td><td style="text-align:right"><a class="btn btn-ghost btn-sm" href="Users-Audit.dc.html">Log entries</a></td></tr>
+<tr><th scope="row"><b style="color:#1E293B;font-weight:600">Assignment conflicts blocked</b><div class="small muted">Space Allocation</div></th><td>Each attempt</td><td class="num" style="font-weight:700;color:#1E293B">2</td><td><span class="badge b-yellow">Unit 103 contested twice</span></td><td class="small">List unit as contested</td><td style="text-align:right"><a class="btn btn-ghost btn-sm" href="Users-Audit.dc.html">Log entries</a></td></tr>
+<tr><th scope="row"><b style="color:#1E293B;font-weight:600">Applications flagged</b><div class="small muted">Applications</div></th><td>Each match</td><td class="num" style="font-weight:700;color:#1E293B">2</td><td><span class="badge b-yellow">1 banned match, 1 possible duplicate</span></td><td class="small">Hold for review or override</td><td style="text-align:right"><a class="btn btn-ghost btn-sm" href="Users-Audit.dc.html">Log entries</a></td></tr>
+<tr><th scope="row"><b style="color:#1E293B;font-weight:600">Server errors (500)</b><div class="small muted">System Health</div></th><td>10 per hour</td><td class="num" style="font-weight:700;color:#1E293B">3</td><td><span class="badge b-gray">Below limit</span></td><td class="small">Security alert to System Admin</td><td style="text-align:right"><a class="btn btn-ghost btn-sm" href="Users-Audit.dc.html">Log entries</a></td></tr>
+</tbody></table></div></section>
+<section class="card card-b" style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;align-items:center"><h3>Errors by hour</h3><div class="legend"><span><i style="background:#2563EB"></i>Normal</span><span><i style="background:#DC2626"></i>Spike</span></div></div>
+<div class="bars" role="img" aria-label="Errors by hour today, spike at 11 AM"><div><i style="height:20%;"></i><span>8a</span></div><div><i style="height:35%;"></i><span>9a</span></div><div><i style="height:25%;"></i><span>10a</span></div><div><i style="height:70%;background:#DC2626"></i><span>11a</span></div><div><i style="height:30%;"></i><span>12p</span></div><div><i style="height:15%;"></i><span>1p</span></div><div><i style="height:40%;"></i><span>2p</span></div><div><i style="height:22%;"></i><span>3p</span></div><div><i style="height:18%;"></i><span>4p</span></div><div><i style="height:10%;"></i><span>5p</span></div></div></section>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1320}}'>
+class Component extends DCLogic {
+    componentDidMount() { this._tick = setInterval(() => this.forceUpdate(), 30000); }
+  componentWillUnmount() { clearInterval(this._tick); if (this.t) clearTimeout(this.t); if (this.t2) clearTimeout(this.t2); }
+  _now() { return new Date(); }
+  _ymd(d) { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Manila', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d || this._now()); }
+  _dn(ymd) { const p = ymd.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000; }
+  _days(from, to) { return this._dn(to || this._ymd()) - this._dn(from); }
+  _pl(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+  _fmt(d, o) { return new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: 'Asia/Manila' }, o)).format(d); }
+  _late(due) { const n = this._days(due); return n > 0 ? this._pl(n, 'day') : (n === 0 ? 'due today' : 'not yet due'); }
+  _lateN(due) { return Math.max(0, this._days(due)); }
+  _lateCls(due) { const n = this._days(due); return n > 15 ? 'b-red' : (n > 0 ? 'b-orange' : 'b-gray'); }
+  _ago(iso) {
+    const d = new Date(iso), m = Math.floor((this._now() - d) / 60000);
+    if (m < 1) return 'just now';
+    if (m < 60) return m + ' min ago';
+    const days = this._days(this._ymd(d));
+    if (days === 0) return Math.floor(m / 60) + ' h ago';
+    if (days === 1) return 'Yesterday';
+    if (days < 7) return days + ' days ago';
+    return this._fmt(d, { month: 'short', day: 'numeric' });
+  }
+  _stamp(iso) {
+    const d = new Date(iso), n = this._days(this._ymd(d)), t = this._fmt(d, { hour: 'numeric', minute: '2-digit' });
+    return (n === 0 ? 'Today ' : n === 1 ? 'Yesterday ' : this._fmt(d, { month: 'short', day: 'numeric' }) + ', ') + t;
+  }
+  _left(ymd) { const n = -this._days(ymd); return n > 1 ? 'in ' + n + ' days' : n === 1 ? 'tomorrow' : n === 0 ? 'today' : this._pl(-n, 'day') + ' ago'; }
+  _ends(ymd) { const n = -this._days(ymd); return n > 0 ? 'Ends in ' + this._pl(n, 'day') : n === 0 ? 'Ends today' : 'Ended ' + this._pl(-n, 'day') + ' ago'; }
+  _endsCls(ymd) { const n = -this._days(ymd); return n <= 0 ? 'b-gray' : n <= 30 ? 'b-orange' : 'b-yellow'; }
+  _exp(ymd) { const n = -this._days(ymd); return n > 0 ? 'Expiring in ' + this._pl(n, 'day') : n === 0 ? 'Expires today' : 'Expired ' + this._pl(-n, 'day') + ' ago'; }
+  _waiting(ymd) { const n = this._days(ymd); return n <= 0 ? 'Submitted today' : 'Waiting ' + this._pl(n, 'day'); }
+  _cd(iso) { const ms = new Date(iso) - this._now(); if (ms <= 0) return ''; const m = Math.floor(ms / 60000), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mm = m % 60; return (d ? d + 'd ' : '') + (d || h ? h + 'h ' : '') + mm + 'm'; }
+  _past(iso) { return this._now() >= new Date(iso); }
+  _today() { return this._fmt(this._now(), { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }); }
+  _todayShort() { return this._fmt(this._now(), { month: 'short', day: 'numeric', year: 'numeric' }); }
+  _dayShort() { return this._fmt(this._now(), { weekday: 'short', month: 'short', day: 'numeric' }); }
+  _live() {
+    return {
+      today: this._today(), todayShort: this._todayShort(), dayShort: this._dayShort(),
+      run: this._stamp(this._ymd() + 'T02:00:00+08:00')
+    };
+  }
+  renderVals() { return { t: this._live() }; }
+}
+</script>
+</body>
+</html>

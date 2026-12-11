@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RentTrack — Vendor Portal</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="rt.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2563EB}a:hover{color:#1D4ED8}
+.nt{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid #F1F5F9}
+</style>
+</helmet>
+<div class="app" style="min-height:980px">
+<aside class="side" aria-label="Main navigation">
+<div class="brand"><div class="logo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-4h4v4"/></svg></div>Rent<span>Track</span></div>
+<nav class="nav"><div class="nav-label">Vendor menu</div>
+<a class="on" href="Vendor-Portal.dc.html" aria-current="page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Dashboard</a>
+<a href="Vendor-Ledger.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 17V7h3a3 3 0 0 1 0 6h-3M8 9.5h8M8 11.5h8"/></svg>My Ledger</a>
+<a href="Permit-Upload.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/></svg>Permit Compliance</a>
+<a href="#"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>Notifications<span class="cnt">2</span></a>
+<a href="#"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>My Profile</a>
+</nav>
+<div class="side-foot"><div class="sess"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Signed in securely</div><div class="nav"><a href="Login.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>Log out</a></div></div>
+</aside>
+
+<div class="main">
+<header class="top"><span class="muted">{{ t.today }}</span>
+<div class="top-r"><button class="iconbtn" type="button" aria-label="Notifications, 2 unread"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><span class="pip"></span></button><button class="who" type="button"><span class="avatar">JC</span><span><b>John's Coffee</b><small>Vendor · Unit 104</small></span></button></div></header>
+
+<div class="content">
+<div><h1>Vendor Portal</h1><p class="muted" style="margin-top:4px">Welcome back, John's Coffee Shop (Unit 104)</p></div>
+
+<div class="alert a-error" role="alert" style="align-items:center;flex-wrap:wrap"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><div style="flex:1;min-width:240px"><b>Delinquent account warning</b>You have an outstanding balance of ₱15,450.00 past the Nov 1 due date. A late fee was added on Oct 5.</div><a class="btn btn-danger" href="Vendor-Ledger.dc.html">View balance &amp; how to pay</a></div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px">
+<div class="card kpi"><div class="kpi-top"><span class="label">Net outstanding balance</span><span class="ico ico-red"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 17V7h3a3 3 0 0 1 0 6h-3M8 9.5h8M8 11.5h8"/></svg></span></div><div class="kpi-val" style="font-size:34px;color:#DC2626">₱15,450.00</div><div style="display:flex;justify-content:space-between;align-items:center"><span class="badge b-red"><span class="dot"></span>Delinquent · {{ t.l1 }}</span><a href="Vendor-Ledger.dc.html" class="small">View full ledger →</a></div></div>
+<div class="card kpi"><div class="kpi-top"><span class="label">Permit status</span><span class="ico ico-yellow"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/><path d="M12 12v3l2 1"/></svg></span></div><div style="display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700;color:#854D0E"><i style="width:12px;height:12px;border-radius:50%;background:#EAB308"></i>Pending Review</div><div style="display:flex;justify-content:space-between;align-items:center"><span class="small muted">Submitted Dec 1, 2026</span><a href="Permit-Upload.dc.html" class="small">Manage compliance →</a></div></div>
+<div class="card kpi"><div class="kpi-top"><span class="label">My unit</span><span class="ico ico-blue"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-4h4v4"/></svg></span></div><div class="kpi-val" style="font-size:26px">Unit 104</div><span class="small muted">Floor 1 · 24 m² · ₱15,000.00/month · lease to Aug 31, 2027</span></div>
+</div>
+
+<a href="HF-Vendor-Standing.dc.html" class="card card-b" style="display:flex;gap:16px;align-items:center;border-left:4px solid #B91C1C;text-decoration:none;color:inherit"><span class="ico ico-red"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg></span><div style="flex:1;min-width:0"><b style="color:#1E293B">My standing: Final warning · 3 of 4 violations</b><div class="small muted">2 late payments (Oct 11, Nov 11) and 1 space misuse (Nov 26). Pay your balance and follow the space rules to stay in good standing. A violation can be disputed within 7 days of being recorded.</div></div><span class="btn btn-ghost btn-sm">View my standing →</span></a>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:24px">
+<section class="card"><div class="card-h"><h2>Notifications</h2><a href="#" class="small">Mark all read</a></div>
+<div class="card-b" style="padding-top:2px;padding-bottom:2px">
+<div class="nt"><span class="ico ico-red" style="width:34px;height:34px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 17V7h3a3 3 0 0 1 0 6h-3"/></svg></span><div style="flex:1"><b style="color:#1E293B">Payment overdue</b><p class="small muted">Your Nov rent of ₱15,000.00 is {{ t.l1 }} late.</p></div><span class="small muted">{{ t.n1 }}</span></div>
+<div class="nt"><span class="ico ico-yellow" style="width:34px;height:34px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/></svg></span><div style="flex:1"><b style="color:#1E293B">Permit received</b><p class="small muted">Business_Permit_2026.pdf is awaiting review.</p></div><span class="small muted">{{ t.n2 }}</span></div>
+<div class="nt" style="border:0"><span class="ico ico-red" style="width:34px;height:34px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg></span><div style="flex:1"><b style="color:#1E293B">Permit rejected</b><p class="small muted">"Document is blurry — please upload a clear scan." — Compliance</p></div><span class="small muted">{{ t.n3 }}</span></div>
+</div></section>
+
+<section class="card"><div class="card-h"><h2>Recent transactions</h2><a href="Vendor-Ledger.dc.html" class="small">All →</a></div>
+<div class="tw"><table class="t" style="min-width:420px"><thead><tr><th>Date</th><th>Description</th><th class="r">Amount</th></tr></thead><tbody>
+<tr><td>Oct 05</td><td style="color:#B91C1C">Late Penalty Fee</td><td class="r" style="color:#B91C1C">+₱450.00</td></tr>
+<tr><td>Oct 01</td><td>Base Rent (Unit 104)</td><td class="r">+₱15,000.00</td></tr>
+<tr><td>Sep 15</td><td>Payment · OR 0004512</td><td class="r" style="color:#15803D">−₱15,000.00</td></tr>
+</tbody></table></div></section>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":980}}'>
+class Component extends DCLogic {
+    componentDidMount() { this._tick = setInterval(() => this.forceUpdate(), 30000); }
+  componentWillUnmount() { clearInterval(this._tick); if (this.t) clearTimeout(this.t); if (this.t2) clearTimeout(this.t2); }
+  _now() { return new Date(); }
+  _ymd(d) { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Manila', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d || this._now()); }
+  _dn(ymd) { const p = ymd.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000; }
+  _days(from, to) { return this._dn(to || this._ymd()) - this._dn(from); }
+  _pl(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+  _fmt(d, o) { return new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: 'Asia/Manila' }, o)).format(d); }
+  _late(due) { const n = this._days(due); return n > 0 ? this._pl(n, 'day') : (n === 0 ? 'due today' : 'not yet due'); }
+  _lateN(due) { return Math.max(0, this._days(due)); }
+  _lateCls(due) { const n = this._days(due); return n > 15 ? 'b-red' : (n > 0 ? 'b-orange' : 'b-gray'); }
+  _ago(iso) {
+    const d = new Date(iso), m = Math.floor((this._now() - d) / 60000);
+    if (m < 1) return 'just now';
+    if (m < 60) return m + ' min ago';
+    const days = this._days(this._ymd(d));
+    if (days === 0) return Math.floor(m / 60) + ' h ago';
+    if (days === 1) return 'Yesterday';
+    if (days < 7) return days + ' days ago';
+    return this._fmt(d, { month: 'short', day: 'numeric' });
+  }
+  _stamp(iso) {
+    const d = new Date(iso), n = this._days(this._ymd(d)), t = this._fmt(d, { hour: 'numeric', minute: '2-digit' });
+    return (n === 0 ? 'Today ' : n === 1 ? 'Yesterday ' : this._fmt(d, { month: 'short', day: 'numeric' }) + ', ') + t;
+  }
+  _left(ymd) { const n = -this._days(ymd); return n > 1 ? 'in ' + n + ' days' : n === 1 ? 'tomorrow' : n === 0 ? 'today' : this._pl(-n, 'day') + ' ago'; }
+  _ends(ymd) { const n = -this._days(ymd); return n > 0 ? 'Ends in ' + this._pl(n, 'day') : n === 0 ? 'Ends today' : 'Ended ' + this._pl(-n, 'day') + ' ago'; }
+  _endsCls(ymd) { const n = -this._days(ymd); return n <= 0 ? 'b-gray' : n <= 30 ? 'b-orange' : 'b-yellow'; }
+  _exp(ymd) { const n = -this._days(ymd); return n > 0 ? 'Expiring in ' + this._pl(n, 'day') : n === 0 ? 'Expires today' : 'Expired ' + this._pl(-n, 'day') + ' ago'; }
+  _waiting(ymd) { const n = this._days(ymd); return n <= 0 ? 'Submitted today' : 'Waiting ' + this._pl(n, 'day'); }
+  _today() { return this._fmt(this._now(), { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }); }
+  _todayShort() { return this._fmt(this._now(), { month: 'short', day: 'numeric', year: 'numeric' }); }
+  _dayShort() { return this._fmt(this._now(), { weekday: 'short', month: 'short', day: 'numeric' }); }
+  _live() {
+    return {
+      today: this._today(), todayShort: this._todayShort(), dayShort: this._dayShort(),
+      l1: this._late('2026-11-01'), n1: this._ago('2026-12-02T08:00:00+08:00'), n2: this._ago('2026-12-02T09:05:00+08:00'), n3: this._ago('2026-11-25T14:00:00+08:00')
+    };
+  }
+  renderVals() { return { t: this._live() }; }
+}
+</script>
+</body>
+</html>

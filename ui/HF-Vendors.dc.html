@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RentTrack — Tenants and Vendors</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="rt.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2563EB}a:hover{color:#1D4ED8}
+</style>
+</helmet>
+<div class="app" style="min-height:1000px">
+<aside class="side" aria-label="Main navigation">
+<div class="brand"><div class="logo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-4h4v4"/></svg></div>Rent<span>Track</span></div>
+<nav class="nav compact"><div class="nav-label">Main menu</div>
+<a href="Admin-Dashboard.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Dashboard</a>
+<a href="Space-Allocation.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Space Allocation</a>
+<a class="on" href="HF-Vendors.dc.html" aria-current="page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-4h4v4"/></svg>Tenants &amp; Vendors</a>
+<a href="HF-Leases.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Leases</a>
+<a href="HF-Rent-Dues.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Rent &amp; Dues</a>
+<a href="HF-Payments.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Payments</a>
+<a href="Ledger-Billing.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 17V7h3a3 3 0 0 1 0 6h-3M8 9.5h8M8 11.5h8"/></svg>Ledger</a>
+<a href="Compliance-Review.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/></svg>Compliance<span class="cnt">5</span></a>
+<a href="HF-Reports.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>Reports</a>
+<div class="nav-label">Administration</div>
+<a href="Users-Audit.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Users &amp; Audit</a>
+<a href="HF-Settings.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Settings</a>
+</nav>
+<div class="side-foot"><div class="nav compact"><a href="HF-Profile.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>My Profile</a><a href="Login.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>Log out</a></div></div>
+</aside>
+<div class="main">
+<header class="top"><span class="muted">{{ t.today }}</span>
+<div class="top-r"><a class="iconbtn" href="HF-Notifications.dc.html" aria-label="Notifications, 4 unread"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><span class="pip"></span></a><button class="who" type="button"><span class="avatar">MP</span><span><b>M. Perez</b><small>Property Manager</small></span></button></div></header>
+<div class="content">
+<div class="ph"><div><h1>Tenants &amp; Vendors</h1><p>36 active vendors · 3 delinquent · 2 with permit issues</p></div>
+<div style="display:flex;gap:10px"><button class="btn btn-secondary" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>Export</button><button class="btn btn-primary" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add Vendor</button></div></div>
+<section class="card">
+<div class="card-h"><div style="display:flex;gap:10px;flex-wrap:wrap"><div class="inwrap search"><span class="lead"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><input class="input has-lead" style="height:38px" placeholder="Search name, vendor ID or unit" aria-label="Search vendors"></div>
+<select class="input" style="width:150px;height:38px" aria-label="Account status"><option>All statuses</option><option>Active</option><option>Delinquent</option><option>Banned</option><option>Deactivated</option></select>
+<select class="input" style="width:160px;height:38px" aria-label="Permit status"><option>All permits</option><option>Approved</option><option>Pending</option><option>Expired / Missing</option></select></div>
+<span class="small muted">Showing 1–6 of 38</span></div>
+<div class="tw"><table class="t"><thead><tr><th>Vendor</th><th>Contact</th><th>Unit</th><th>Permit</th><th class="r">Balance</th><th>Account and registry</th><th></th></tr></thead><tbody>
+<tr class="flag"><td><b>John's Coffee</b><div class="small muted">V-104 · since Sep 2026</div></td><td>Juan D.<div class="small muted">0917 ••• 4421</div></td><td>Unit 104</td><td><span class="badge b-yellow"><span class="dot"></span>Pending</span></td><td class="r" style="color:#B91C1C;font-weight:600">₱15,450.00</td><td><span class="badge b-red"><span class="dot"></span>Delinquent</span><div class="small" style="margin-top:4px;color:#15803D;font-weight:600">✓ Registered</div></td><td><a href="HF-Vendor-Profile.dc.html">View →</a></td></tr>
+<tr><td><b>Tech Haven</b><div class="small muted">V-101 · since Mar 2025</div></td><td>Liza M.<div class="small muted">0918 ••• 0032</div></td><td>Unit 101</td><td><span class="badge b-green"><span class="dot"></span>Approved</span></td><td class="r" style="color:#15803D;font-weight:600">₱0.00</td><td><span class="badge b-green"><span class="dot"></span>Active</span><div class="small" style="margin-top:4px;color:#15803D;font-weight:600">✓ Registered</div></td><td><a href="HF-Vendor-Profile.dc.html">View →</a></td></tr>
+<tr><td><b>Flower Stall</b><div class="small muted">V-107 · since Jun 2024</div></td><td>Rosa P.<div class="small muted">0927 ••• 7781</div></td><td>Unit 107</td><td><span class="badge b-red"><span class="dot"></span>Flagged – Expired</span></td><td class="r">₱0.00</td><td><span class="badge b-green"><span class="dot"></span>Active</span><div class="small" style="margin-top:4px;color:#15803D;font-weight:600">✓ Registered</div></td><td><a href="HF-Vendor-Profile.dc.html">View →</a></td></tr>
+<tr><td><b>Print Hub</b><div class="small muted">V-852 · since Jan 2026</div></td><td>Ben T.<div class="small muted">0939 ••• 1180</div></td><td>Unit 102</td><td><span class="badge {{ t.ec }}"><span class="dot"></span>{{ t.exp }}</span></td><td class="r">₱0.00</td><td><span class="badge b-green"><span class="dot"></span>Active</span><div class="small" style="margin-top:4px;color:#15803D;font-weight:600">✓ Registered</div></td><td><a href="HF-Vendor-Profile.dc.html">View →</a></td></tr>
+<tr><td><b>Bakery Co.</b><div class="small muted">V-851 · new</div></td><td>Carla S.<div class="small muted">0916 ••• 5521</div></td><td><span class="muted">Not assigned</span></td><td><span class="badge b-yellow"><span class="dot"></span>Pending</span></td><td class="r">₱0.00</td><td><span class="badge b-blue"><span class="dot"></span>Onboarding</span><div class="small" style="margin-top:4px;color:#15803D;font-weight:600">✓ Registered</div></td><td><a href="HF-Vendor-Profile.dc.html">View →</a></td></tr>
+<tr><td><b style="color:#64748B">Lucky Mobile (old)</b><div class="small muted">V-066 · Dante R. Velasco · 4 violations</div></td><td>—</td><td>—</td><td><span class="badge b-gray">—</span></td><td class="r" style="color:#B91C1C;font-weight:600">₱31,200.00</td><td><span class="badge b-red"><span class="dot"></span>Banned</span><div class="small muted" style="margin-top:4px">Banned 2026-03-14 · login, TIN, ID and reg. no. blocked</div></td><td><a href="HF-Violations.dc.html">View →</a></td></tr>
+</tbody></table></div>
+<div class="pager"><span>Phone numbers are masked for non-admin roles</span><div style="display:flex;gap:6px"><button class="btn btn-secondary btn-sm" type="button" disabled>Previous</button><button class="btn btn-secondary btn-sm" type="button">Next</button></div></div>
+</section>
+<div class="grid2">
+<div class="card card-b" style="display:flex;flex-direction:column;gap:12px"><h3>Empty search state</h3><div style="border:1px dashed #CBD5E1;border-radius:10px;padding:24px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center"><span class="ico ico-slate"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><b style="color:#1E293B">No vendors match "Kusin"</b><span class="small muted">Check the spelling or clear the filters.</span><button class="btn btn-secondary btn-sm" type="button">Clear filters</button></div></div>
+<div class="card card-b" style="display:flex;flex-direction:column;gap:12px"><h3>Deactivate confirmation (row action)</h3><div class="alert a-warn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><div><b>Can't deactivate John's Coffee yet</b>The vendor still occupies Unit 104 and owes ₱15,450.00. End the lease first; the balance stays on the ledger.</div></div><div class="alert a-info"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><div><b>One registration per business</b>Each record is labelled Registered or Banned. Business name, TIN, ID number and registration number can only belong to one account. A new application that matches a banned record is blocked; a match with a registered record is sent back as already registered.</div></div></div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+    componentDidMount() { this._tick = setInterval(() => this.forceUpdate(), 30000); }
+  componentWillUnmount() { clearInterval(this._tick); if (this.t) clearTimeout(this.t); if (this.t2) clearTimeout(this.t2); }
+  _now() { return new Date(); }
+  _ymd(d) { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Manila', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d || this._now()); }
+  _dn(ymd) { const p = ymd.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000; }
+  _days(from, to) { return this._dn(to || this._ymd()) - this._dn(from); }
+  _pl(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+  _fmt(d, o) { return new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: 'Asia/Manila' }, o)).format(d); }
+  _late(due) { const n = this._days(due); return n > 0 ? this._pl(n, 'day') : (n === 0 ? 'due today' : 'not yet due'); }
+  _lateN(due) { return Math.max(0, this._days(due)); }
+  _lateCls(due) { const n = this._days(due); return n > 15 ? 'b-red' : (n > 0 ? 'b-orange' : 'b-gray'); }
+  _ago(iso) {
+    const d = new Date(iso), m = Math.floor((this._now() - d) / 60000);
+    if (m < 1) return 'just now';
+    if (m < 60) return m + ' min ago';
+    const days = this._days(this._ymd(d));
+    if (days === 0) return Math.floor(m / 60) + ' h ago';
+    if (days === 1) return 'Yesterday';
+    if (days < 7) return days + ' days ago';
+    return this._fmt(d, { month: 'short', day: 'numeric' });
+  }
+  _stamp(iso) {
+    const d = new Date(iso), n = this._days(this._ymd(d)), t = this._fmt(d, { hour: 'numeric', minute: '2-digit' });
+    return (n === 0 ? 'Today ' : n === 1 ? 'Yesterday ' : this._fmt(d, { month: 'short', day: 'numeric' }) + ', ') + t;
+  }
+  _left(ymd) { const n = -this._days(ymd); return n > 1 ? 'in ' + n + ' days' : n === 1 ? 'tomorrow' : n === 0 ? 'today' : this._pl(-n, 'day') + ' ago'; }
+  _ends(ymd) { const n = -this._days(ymd); return n > 0 ? 'Ends in ' + this._pl(n, 'day') : n === 0 ? 'Ends today' : 'Ended ' + this._pl(-n, 'day') + ' ago'; }
+  _endsCls(ymd) { const n = -this._days(ymd); return n <= 0 ? 'b-gray' : n <= 30 ? 'b-orange' : 'b-yellow'; }
+  _exp(ymd) { const n = -this._days(ymd); return n > 0 ? 'Expiring in ' + this._pl(n, 'day') : n === 0 ? 'Expires today' : 'Expired ' + this._pl(-n, 'day') + ' ago'; }
+  _waiting(ymd) { const n = this._days(ymd); return n <= 0 ? 'Submitted today' : 'Waiting ' + this._pl(n, 'day'); }
+  _today() { return this._fmt(this._now(), { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }); }
+  _todayShort() { return this._fmt(this._now(), { month: 'short', day: 'numeric', year: 'numeric' }); }
+  _dayShort() { return this._fmt(this._now(), { weekday: 'short', month: 'short', day: 'numeric' }); }
+  _live() {
+    return {
+      today: this._today(), todayShort: this._todayShort(), dayShort: this._dayShort(),
+      exp: this._exp('2026-12-15'), ec: this._days('2026-12-15') > 0 ? 'b-red' : 'b-orange'
+    };
+  }
+  renderVals() { return { t: this._live() }; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RentTrack — Reports</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="rt.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2563EB}a:hover{color:#1D4ED8}
+</style>
+</helmet>
+<div class="app" style="min-height:1100px">
+<aside class="side" aria-label="Main navigation">
+<div class="brand"><div class="logo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-4h4v4"/></svg></div>Rent<span>Track</span></div>
+<nav class="nav compact"><div class="nav-label">Main menu</div>
+<a href="Admin-Dashboard.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Dashboard</a>
+<a href="Space-Allocation.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Space Allocation</a>
+<a href="HF-Vendors.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-4h4v4"/></svg>Tenants &amp; Vendors</a>
+<a href="HF-Leases.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Leases</a>
+<a href="HF-Rent-Dues.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Rent &amp; Dues</a>
+<a href="HF-Payments.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Payments</a>
+<a href="Ledger-Billing.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 17V7h3a3 3 0 0 1 0 6h-3M8 9.5h8M8 11.5h8"/></svg>Ledger</a>
+<a href="Compliance-Review.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/></svg>Compliance<span class="cnt">5</span></a>
+<a class="on" href="HF-Reports.dc.html" aria-current="page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>Reports</a>
+<div class="nav-label">Administration</div>
+<a href="Users-Audit.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Users &amp; Audit</a>
+<a href="HF-Settings.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Settings</a>
+</nav>
+<div class="side-foot"><div class="nav compact"><a href="HF-Profile.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>My Profile</a><a href="Login.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>Log out</a></div></div>
+</aside>
+<div class="main">
+<header class="top"><span class="muted">Wednesday, December 2, 2026</span>
+<div class="top-r"><a class="iconbtn" href="HF-Notifications.dc.html" aria-label="Notifications"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><span class="pip"></span></a><button class="who" type="button"><span class="avatar">MP</span><span><b>M. Perez</b><small>Property Manager</small></span></button></div></header>
+<div class="content">
+<div class="ph"><div><h1>Reports</h1><p>Data shown depends on your role. Exports are limited to 10 per hour and logged.</p></div>
+<div style="display:flex;gap:10px"><button class="btn btn-secondary" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>Export PDF</button><button class="btn btn-secondary" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>Export CSV</button></div></div>
+<div style="display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap">
+<nav class="setnav card" style="padding:8px" aria-label="Report types"><a class="on" href="#">Occupancy</a><a href="#">Compliance</a><a href="#">Outstanding balances</a><a href="#">Transactions</a><a href="#">Lease expiries</a></nav>
+<div style="flex:1;min-width:420px;display:flex;flex-direction:column;gap:20px">
+<div class="card card-b" style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap"><div class="field"><label for="f1">From</label><input id="f1" class="input" type="date" value="2026-07-01" style="width:170px"></div><div class="field"><label for="f2">To</label><input id="f2" class="input" type="date" value="2026-12-31" style="width:170px"></div><div class="field"><label for="f3">Floor</label><select id="f3" class="input" style="width:150px"><option>All floors</option></select></div><button class="btn btn-primary" type="button">Run report</button></div>
+<section class="card"><div class="card-h"><h2>Occupancy rate by month</h2><div class="legend"><span><i style="background:#2563EB"></i>Floor 1</span><span><i style="background:#BFDBFE"></i>Floor 2</span></div></div>
+<div class="card-b"><div class="bars">
+<div><div class="pair" style="display:flex"><i style="height:62%"></i><i class="lt" style="height:55%"></i></div>Jul</div>
+<div><div class="pair" style="display:flex"><i style="height:62%"></i><i class="lt" style="height:60%"></i></div>Aug</div>
+<div><div class="pair" style="display:flex"><i style="height:75%"></i><i class="lt" style="height:66%"></i></div>Sep</div>
+<div><div class="pair" style="display:flex"><i style="height:75%"></i><i class="lt" style="height:70%"></i></div>Oct</div>
+<div><div class="pair" style="display:flex"><i style="height:75%"></i><i class="lt" style="height:75%"></i></div>Nov</div>
+<div><div class="pair" style="display:flex"><i style="height:75%"></i><i class="lt" style="height:75%"></i></div>Dec</div>
+</div></div></section>
+<section class="card"><div class="tw"><table class="t" style="min-width:0"><thead><tr><th>Floor</th><th class="r">Units</th><th class="r">Occupied</th><th class="r">Available</th><th class="r">Rate</th></tr></thead><tbody>
+<tr><td><b>Floor 1</b></td><td class="r">8</td><td class="r">6</td><td class="r">2</td><td class="r"><b>75%</b></td></tr>
+<tr><td><b>Floor 2</b></td><td class="r">40</td><td class="r">30</td><td class="r">10</td><td class="r"><b>75%</b></td></tr>
+<tr><td><b>Total</b></td><td class="r">48</td><td class="r">36</td><td class="r">12</td><td class="r"><b>75%</b></td></tr>
+</tbody></table></div></section>
+<div class="alert a-warn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Export limit reached</b>You've exported 10 reports this hour. Try again at 3:00 PM.</div></div>
+</div></div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

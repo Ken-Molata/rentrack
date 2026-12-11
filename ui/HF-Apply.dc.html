@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RentTrack — Apply as a vendor</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="rt.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2563EB}a:hover{color:#1D4ED8}
+.dt{width:100%;border-collapse:separate;border-spacing:0;overflow:clip}
+.dt thead th{text-align:left;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#64748B;padding:12px 16px;background:#F8FAFC;border-bottom:1px solid #E2E8F0;white-space:nowrap}
+.dt tbody td,.dt tbody th{padding:13px 16px;border-bottom:1px solid #F1F5F9;font-size:14px;color:#475569;vertical-align:middle;text-align:left;font-weight:400}
+.dt tbody tr:last-child td,.dt tbody tr:last-child th{border-bottom:0}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid #E2E8F0;border-radius:8px;background:#fff;font-size:13px;color:#334155;cursor:pointer}
+.chk input{width:16px;height:16px;margin-top:1px;accent-color:#16A34A;flex:none}
+.chk b{display:block;color:#1E293B;font-size:13px}
+.lvl{display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:10px;border:1px solid #E2E8F0;background:#fff;font-size:12px;color:#64748B;flex:1;min-width:150px}
+.lvl b{font-size:13px;color:#1E293B}
+.sec-t{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#64748B}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(132px,auto);gap:14px}
+.bt{position:relative;overflow:hidden;border-radius:18px;padding:20px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;color:#fff;text-decoration:none}
+.bt:hover{text-decoration:none;filter:brightness(1.04)}
+.bt .lb{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.bt .big{font-size:46px;font-weight:700;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.bt .mid{font-size:32px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.bt .sub{font-size:13px;line-height:1.4}
+.bt .chip{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600}
+.bt .orb{position:absolute;border-radius:50%;pointer-events:none}
+.bt .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:relative}
+.bt .ico-w{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.span2{grid-column:span 2}.rows2{grid-row:span 2}
+.spark{display:flex;align-items:flex-end;gap:6px;height:64px;position:relative}
+.spark i{display:block;flex:1;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.32)}
+.spark i.hi{background:#fff}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:18px;overflow:hidden}
+.ladder>div{padding:18px 20px;display:flex;flex-direction:column;gap:6px;position:relative}
+.ladder .n{font-size:34px;font-weight:700;line-height:1}
+.ladder b{font-size:15px}
+.ladder span{font-size:12.5px;line-height:1.45}
+@media (max-width:900px){.bento,.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+</style>
+</helmet>
+<div style="font-family:Inter,system-ui,sans-serif"><div style="min-height:1500px;background:#F8FAFC">
+<header style="background:#fff;border-bottom:1px solid #E2E8F0;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+<div class="brand" style="color:#0F172A;padding:0"><div class="logo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-4h4v4"/></svg></div>Rent<span style="color:#2563EB">Track</span></div>
+<nav style="display:flex;gap:18px;align-items:center;font-size:14px"><a href="HF-Units.dc.html">Available units</a><a href="HF-Application-Status.dc.html">Track my application</a><a href="Login.dc.html">Log in</a></nav>
+</header>
+<main style="max-width:880px;margin:0 auto;padding:32px 20px 64px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap"><div><h1 style="font-size:28px">Apply as a vendor</h1><p class="muted" style="margin-top:6px">Every field is checked as you type. You can continue once everything on a step is filled in correctly.</p></div>
+<button class="btn btn-ghost btn-sm" type="button" onClick="{{ fillDemo }}">Fill demo data</button></div>
+
+<nav class="steps" aria-label="Application steps">
+<sc-for list="{{ stepList }}" as="s" hint-placeholder-count="5">
+<div class="{{ s.cls }}"><i>{{ s.n }}</i>{{ s.label }}</div><sc-if value="{{ s.line }}" hint-placeholder-val="{{ true }}"><span class="sline" style="width:28px"></span></sc-if>
+</sc-for>
+</nav>
+
+<sc-if value="{{ isS1 }}" hint-placeholder-val="{{ true }}">
+<section class="card card-b" style="display:flex;flex-direction:column;gap:20px">
+<div><h2>1. Create your account</h2><p class="small muted" style="margin-top:4px">You'll use this to log in and track your application. Staff confirm your contact details when they review your documents.</p></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+<div class="field"><label for="ap-email">Email address<span class="req">*</span></label><div class="inwrap"><span class="lead"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><input id="ap-email" class="input has-lead {{ c.email }}" type="email" value="{{ f.email }}" onChange="{{ set.email }}" placeholder="name@business.ph"></div><sc-if value="{{ e.email }}" hint-placeholder-val="{{ false }}"><span class="err"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>{{ e.email }}</span></sc-if><sc-if value="{{ ok.email }}" hint-placeholder-val="{{ false }}"><span class="okmsg"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>{{ ok.email }}</span></sc-if></div>
+<div class="field"><label for="ap-email2">Confirm email<span class="req">*</span></label><input id="ap-email2" class="input {{ c.email2 }}" type="email" value="{{ f.email2 }}" onChange="{{ set.email2 }}" placeholder="Type it again"><sc-if value="{{ e.email2 }}" hint-placeholder-val="{{ false }}"><span class="err"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>{{ e.email2 }}</span></sc-if><sc-if value="{{ ok.email2 }}" hint-placeholder-val="{{ false }}"><span class="okmsg"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>{{ ok.email2 }}</span></sc-if></div>
+<div class="field"><label for="ap-mob">Mobile number<span class="req">*</span></label><div class="inwrap"><span class="lead"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><input id="ap-mob" class="input has-lead {{ c.mobile }}" inputmode="tel" value="{{ f.mobile }}" onChange="{{ set.mobile }}" placeholder="09XX XXX XXXX"></div><sc-if value="{{ e.mobile }}" hint-placeholder-val="{{ false }}"><span class="err"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>{{ e.mobile }}</span></sc-if><sc-if value="{{ ok.mobile }}" hint-placeholder-val="{{ false }}"><span class="okmsg"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>{{ ok.mobile }}</span></sc-if></div>
+<div></div>
+<div class="field"><label for="ap-pw">Password<span class="req">*</span></label><input id="ap-pw" class="input {{ c.pw }}" type="password" value="{{ f.pw }}" onChange="{{ set.pw }}"><sc-if value="{{ e.pw }}" hint-placeholder-val="{{ false }}"><span class="err"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>{{ e.pw }}</span></sc-if><sc-if value="{{ ok.pw }}" hint-placeholder-val="{{ false }}"><span class="okmsg"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>{{ ok.pw }}</span></sc-if>
+<div class="pw-rules small"><sc-for list="{{ pwRules }}" as="r" hint-placeholder-count="4"><span style="{{ r.style }}">{{ r.mark }} {{ r.t }}</span></sc-for></div></div>
+<div class="field"><label for="ap-pw2">Confirm password<span class="req">*</span></label><input id="ap-pw2" class="input {{ c.pw2 }}" type="password" value="{{ f.pw2 }}" onChange="{{ set.pw2 }}"><sc-if value="{{ e.pw2 }}" hint-placeholder-val="{{ false }}"><span class="err"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>{{ e.pw2 }}</span></sc-if><sc-if value="{{ ok.pw2 }}" hint-placeholder-val="{{ false }}"><span class="okmsg"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>{{ ok.pw2 }}</span></sc-if></div>
+</div>
+<div class="alert a-info"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div><b>No codes to enter</b>We don't send verification links or SMS codes. Type your email and number carefully. The compliance officer checks them against your documents, and the leasing office may call this number.</div></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid #F1F5F9;padding-top:16px"><span></span>
+<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><sc-if value="{{ left }}" hint-placeholder-val="{{ true }}"><span class="small" style="color:#854D0E">{{ left }} <button type="button" onClick="{{ showMissing }}" style="border:0;background:none;color:#2563EB;font:inherit;cursor:pointer;padding:0;text-decoration:underline">Show me</button></span></sc-if>
+<button class="btn btn-primary" type="button" onClick="{{ next1 }}" disabled="{{ stepInvalid }}">Continue</button></div></div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isS2 }}" hint-placeholder-val="{{ false }}">
+<section class="card card-b" style="display:flex;flex-direction:column;gap:20px">
+<div><h2>2. Owner, business and unit</h2><p class="small muted" style="margin-top:4px">Type details exactly as printed on your ID and registration. RentTrack compares them with your documents automatically.</p></div>
+<span class="sec-t">Business owner</span>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+<div class="field"><label for="ap-name">Full name<span class="req">*</span></label><input id="ap-name" class="input {{ c.name }}" value="{{ f.name }}" onChange="{{ set.name }}" placeholder="First, middle and last name"><sc-if value="{{ e.name }}" hint-placeholder-val="{{ false }}"><span class="err"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>{{ e.name }}</span></sc-if><sc-if value="{{ ok.name }}" hint-placeholder-val="{{ false }}"><span class="okmsg"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>{{ ok.name }}</span></sc-if></div>
+<div class="field"><label for="ap-bd">Birthdate<span class="req">*</span></label><input id="ap-bd" class="input {{ c.bday }}" type="date" value="{{ f.bday }}" onChange="{{ set.bday }}"><sc-if value="{{ e.bday }}" hint-placeholder-val="{{ false }}"><span class="err"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>{{ e.bday }}</span></sc-if><sc-if value="{{ ok.bday }}" hint-placeholder-val="{{ false }}"><span class="okmsg"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>{{ ok.bday }}</span></sc-if></div>
+<div class="field" style="grid-column:span 2"><label for="ap-addr">Home address<span class="req">*</span></label><input id="ap-addr" class="input {{ c.addr }}" value="{{ f.addr }}" onChange="{{ set.addr }}" placeholder="House no., street, barangay, city"><sc-if value="{{ e.addr }}" hint-placeholder-val="{{ false }}"><span class="err"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>{{ e.addr }}</span></sc-if><sc-if value="{{ ok.addr }}" hint-placeholder-val="{{ false }}"><span class="okmsg"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>{{ ok.addr }}</span></sc-if></div>
+<div class="field"><label for="ap-idt">ID type<span class="req">*</span></label><select id="ap-idt" class="input" value="{{ f.idtype }}" onChange="{{ set.idtype }}"><option>PhilSys National ID</option><option>Passport</option><option>Driver's license</option><option>UMID</option><option>PRC ID</option></select></div>
+<div class="field"><label for="ap-idn">ID number<span class="req">*</span></label><input id="ap-idn" class="input {{ c.idno }}" value="{{ f.idno }}" onChange="{{ set.idno }}" placeholder="As printed on the ID"><sc-if value="{{ e.idno }}" hint-placeholder-val="{{ false }}"><span class="err"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>{{ e.idno }}</span></sc-if><sc-if value="{{ ok.idno }}" hint-placeholder-val="{{ false }}"><span class="okmsg"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>{{ ok.idno }}</span></sc-if></div>
+</div>
+<span class="sec-t">Business</span>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+<div class="field"><label for="ap-biz">Business name<span class="req">*</span></label><input id="ap-biz" class="input {{ c.biz }}" value="{{ f.biz }}" onChange="{{ set.biz }}" placeholder="As registered with DTI, SEC or CDA"><sc-if value="{{ e.biz }}" hint-placeholder-val="{{ false }}"><span class="err"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>{{ e.biz }}</span></sc-if><sc-if value="{{ ok.biz }}" hint-placeholder-val="{{ false }}"><span class="okmsg"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>{{ ok.biz }}</span></sc-if></div>
+<div class="field"><label for="ap-type">Business type<span class="req">*</span></label><select id="ap-type" class="input" value="{{ f.btype }}" onChange="{{ set.btype }}"><option>Food and beverage</option><option>Retail</option><option>Services</option></select><span class="help">Food businesses also need a Sanitary Permit</span></div>
+<div class="field"><label for="ap-reg">Registration<span class="req">*</span></label><select id="ap-reg" class="input" value="{{ f.reg }}" onChange="{{ set.reg }}"><option>DTI (sole proprietor)</option><option>SEC (partnership or corporation)</option><option>CDA (cooperative)</option></select></div>
+<div class="field"><label for="ap-regno">Registration number<span class="req">*</span></label><input id="ap-regno" class="input {{ c.regno }}" value="{{ f.regno }}" onChange="{{ set.regno }}" placeholder="From your certificate"><sc-if value="{{ e.regno }}" hint-placeholder-val="{{ false }}"><span class="err"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>{{ e.regno }}</span></sc-if><sc-if value="{{ ok.regno }}" hint-placeholder-val="{{ false }}"><span class="okmsg"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>{{ ok.regno }}</span></sc-if></div>
+<div class="field"><label for="ap-tin">TIN<span class="req">*</span></label><input id="ap-tin" class="input {{ c.tin }}" value="{{ f.tin }}" onChange="{{ set.tin }}" placeholder="000-000-000-000"><sc-if value="{{ e.tin }}" hint-placeholder-val="{{ false }}"><span class="err"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>{{ e.tin }}</span></sc-if><sc-if value="{{ ok.tin }}" hint-placeholder-val="{{ false }}"><span class="okmsg"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>{{ ok.tin }}</span></sc-if></div>
+<div class="field"><label for="ap-unit">Preferred unit<span class="req">*</span></label><select id="ap-unit" class="input {{ c.unit }}" value="{{ f.unit }}" onChange="{{ set.unit }}"><option value="">Choose an available unit…</option><option value="106">Unit 106 · Kiosk · 20 m² · ₱10,000/mo</option><option value="201">Unit 201 · Shop · 40 m² · ₱18,000/mo</option><option value="202">Unit 202 · Shop · 40 m² · ₱18,000/mo</option></select><sc-if value="{{ e.unit }}" hint-placeholder-val="{{ false }}"><span class="err"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>{{ e.unit }}</span></sc-if><sc-if value="{{ ok.unit }}" hint-placeholder-val="{{ false }}"><span class="okmsg"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>{{ ok.unit }}</span></sc-if><a class="small" href="HF-Units.dc.html">Compare available units →</a></div>
+</div>
+<sc-if value="{{ blocked }}" hint-placeholder-val="{{ false }}"><div class="alert a-warn" role="alert"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div><b>We can't continue this application online</b>Please visit the property office with your valid ID. Staff will help you complete your application in person.</div></div></sc-if>
+<p class="small muted">Each business, TIN, ID number and registration number can be registered only once. Demo: TIN 100-200-304-000 is already registered; TIN 552-552-552-000 matches a record that can't apply online.</p>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid #F1F5F9;padding-top:16px"><button class="btn btn-secondary" type="button" onClick="{{ back }}">Back</button>
+<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><sc-if value="{{ left }}" hint-placeholder-val="{{ true }}"><span class="small" style="color:#854D0E">{{ left }} <button type="button" onClick="{{ showMissing }}" style="border:0;background:none;color:#2563EB;font:inherit;cursor:pointer;padding:0;text-decoration:underline">Show me</button></span></sc-if>
+<button class="btn btn-primary" type="button" onClick="{{ next2 }}" disabled="{{ stepInvalid }}">Continue</button></div></div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isS3 }}" hint-placeholder-val="{{ false }}">
+<section class="card card-b" style="display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap"><div><h2>3. Upload your documents</h2><p class="small muted" style="margin-top:4px">PDF, PNG or JPEG, up to 5 MB each. Each file is checked the moment you upload it.</p></div><span class="badge {{ docBadge }}">{{ docCount }}</span></div>
+<sc-for list="{{ docs }}" as="d" hint-placeholder-count="7">
+<div style="display:flex;flex-direction:column;gap:10px;padding:14px;border:1px solid {{ d.border }};border-radius:12px;background:{{ d.bg }}">
+<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+<span class="ico {{ d.ico }}" style="width:36px;height:36px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+<div style="flex:1;min-width:220px"><b style="color:#1E293B;display:block;font-size:14px">{{ d.label }}<sc-if value="{{ d.req }}" hint-placeholder-val="{{ true }}"><span class="req">*</span></sc-if></b><span class="small muted">{{ d.hint }}</span></div>
+<span class="badge {{ d.badge }}"><span class="dot"></span>{{ d.status }}</span>
+<button class="btn btn-secondary btn-sm" type="button" onClick="{{ d.upload }}"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>{{ d.btn }}</button>
+</div>
+<sc-if value="{{ d.err }}" hint-placeholder-val="{{ false }}"><span class="err"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg>{{ d.err }}</span></sc-if>
+<sc-if value="{{ d.ok }}" hint-placeholder-val="{{ false }}"><span class="okmsg"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>{{ d.ok }}</span></sc-if>
+<sc-if value="{{ d.isPermit }}" hint-placeholder-val="{{ false }}">
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-top:4px">
+<div class="field"><label for="ap-pt">Permit type<span class="req">*</span></label><select id="ap-pt" class="input" value="{{ f.ptype }}" onChange="{{ set.ptype }}"><option>New Business Permit</option><option>Renewal Business Permit</option><option>Special or Temporary Permit</option><option>Amended Permit</option><option>Not yet issued, will follow</option></select></div>
+<div class="field"><label for="ap-pno">Permit number<span class="req">*</span></label><input id="ap-pno" class="input {{ c.pno }}" value="{{ f.pno }}" onChange="{{ set.pno }}" disabled="{{ noPermitYet }}" placeholder="As printed"><sc-if value="{{ e.pno }}" hint-placeholder-val="{{ false }}"><span class="err"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>{{ e.pno }}</span></sc-if><sc-if value="{{ ok.pno }}" hint-placeholder-val="{{ false }}"><span class="okmsg"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>{{ ok.pno }}</span></sc-if></div>
+<div class="field"><label for="ap-pexp">Expiration date<span class="req">*</span></label><input id="ap-pexp" class="input {{ c.pexp }}" type="date" value="{{ f.pexp }}" onChange="{{ set.pexp }}" disabled="{{ noPermitYet }}"><sc-if value="{{ e.pexp }}" hint-placeholder-val="{{ false }}"><span class="err"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>{{ e.pexp }}</span></sc-if><sc-if value="{{ ok.pexp }}" hint-placeholder-val="{{ false }}"><span class="okmsg"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>{{ ok.pexp }}</span></sc-if></div>
+</div>
+<sc-if value="{{ noPermitYet }}" hint-placeholder-val="{{ false }}"><div class="alert a-info"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div><b>Conditional assignment</b>If verified, your unit can be reserved. Upload the permit for that unit within 30 days. You cannot open for business until it is approved.</div></div></sc-if>
+</sc-if>
+</div>
+</sc-for>
+<label class="check"><input type="checkbox" checked="{{ f.rep }}" onChange="{{ toggleRep }}">Someone else is applying on the owner's behalf (adds an authorization letter and the representative's ID)</label>
+<p class="small muted">Demo: the first upload of the BIR form is too large and the first Barangay clearance is the wrong file type. Click Upload again to retry.</p>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid #F1F5F9;padding-top:16px"><button class="btn btn-secondary" type="button" onClick="{{ back }}">Back</button>
+<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><sc-if value="{{ left }}" hint-placeholder-val="{{ true }}"><span class="small" style="color:#854D0E">{{ left }} <button type="button" onClick="{{ showMissing }}" style="border:0;background:none;color:#2563EB;font:inherit;cursor:pointer;padding:0;text-decoration:underline">Show me</button></span></sc-if>
+<button class="btn btn-primary" type="button" onClick="{{ next3 }}" disabled="{{ stepInvalid }}">Continue</button></div></div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isS4 }}" hint-placeholder-val="{{ false }}">
+<section class="card card-b" style="display:flex;flex-direction:column;gap:18px">
+<h2>4. Review and submit</h2>
+<dl class="kv"><dt>Owner</dt><dd>{{ f.name }} · {{ f.idtype }}</dd><dt>Business</dt><dd>{{ f.biz }} · {{ f.btype }}</dd><dt>TIN</dt><dd>{{ tinMasked }}</dd><dt>Unit</dt><dd>Unit {{ f.unit }}</dd><dt>Email</dt><dd>{{ f.email }}</dd><dt>Mobile</dt><dd>{{ f.mobile }}</dd><dt>Permit</dt><dd>{{ f.ptype }}</dd><dt>Documents</dt><dd>{{ docCount }}</dd></dl>
+<div class="alert a-info"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><b>Data Privacy Act of 2012 notice</b>Your ID and documents are used only to verify your identity and business and to manage your lease. Only compliance staff and the system administrator can view them, and each view is recorded.</div></div>
+<label class="check"><input type="checkbox" checked="{{ f.consent }}" onChange="{{ toggleConsent }}">I confirm the information is true and I consent to the processing of my personal data for this application.<span class="req">*</span></label>
+<sc-if value="{{ e.consent }}" hint-placeholder-val="{{ false }}"><span class="err"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>{{ e.consent }}</span></sc-if><sc-if value="{{ ok.consent }}" hint-placeholder-val="{{ false }}"><span class="okmsg"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>{{ ok.consent }}</span></sc-if>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid #F1F5F9;padding-top:16px"><button class="btn btn-secondary" type="button" onClick="{{ back }}">Back</button>
+<div style="display:flex;gap:12px;align-items:center"><sc-if value="{{ left }}" hint-placeholder-val="{{ false }}"><span class="small" style="color:#854D0E">{{ left }}</span></sc-if><button class="btn btn-primary" type="button" onClick="{{ submit }}" disabled="{{ submitOff }}"><sc-if value="{{ submitting }}" hint-placeholder-val="{{ false }}"><span class="spin"></span></sc-if>{{ submitText }}</button></div></div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isS5 }}" hint-placeholder-val="{{ false }}">
+<section class="card card-b" style="display:flex;flex-direction:column;gap:16px;align-items:flex-start">
+<div class="alert a-success" style="width:100%"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><div><b>Application submitted</b>Reference APP-2026-0147. You can see its status any time under Track my application.</div></div>
+<span class="badge b-yellow"><span class="dot"></span>Pending Verification</span>
+<div class="tl" style="width:100%">
+<div><b>Automatic checks done</b><span class="small muted">Your typed details were matched against your documents, and no duplicate or banned record was found.</span></div>
+<div class="fut"><b>Staff review</b><span class="small muted">Usually 1 to 3 working days. If a document needs fixing, you'll be told which one and why, and you can re-upload it.</span></div>
+<div class="fut"><b>Verified</b><span class="small muted">You get your vendor ID and the leasing office contacts you about Unit {{ f.unit }}.</span></div>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="HF-Application-Status.dc.html">Track my application</a><button class="btn btn-secondary" type="button" onClick="{{ restart }}">Start the demo again</button></div>
+</section>
+</sc-if>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = this.fresh(); }
+  fresh() {
+    return {
+      step: 1, touched: {}, showAll: {}, submitting: false,
+      f: { email: '', email2: '', mobile: '', pw: '', pw2: '', name: '', bday: '', addr: '', idtype: 'PhilSys National ID', idno: '', biz: '', btype: 'Food and beverage', reg: 'DTI (sole proprietor)', regno: '', tin: '', unit: '', ptype: 'New Business Permit', pno: '', pexp: '', rep: false, consent: false },
+      up: {}, tries: {}
+    };
+  }
+  componentWillUnmount() { clearTimeout(this.t); }
+  docList() {
+    const f = this.state.f, later = f.ptype === 'Not yet issued, will follow';
+    const reg = f.reg.split(' ')[0];
+    const l = [
+      { k: 'id', label: 'Government-issued ID, front and back', hint: f.idtype + ' · all four corners visible', req: true, file: 'national_id.jpg' },
+      { k: 'selfie', label: 'Selfie holding the same ID', hint: 'Face and ID both clear', req: true, file: 'selfie_with_id.jpg' },
+      { k: 'reg', label: reg + ' registration certificate', hint: 'Business name and owner must match step 2', req: true, file: reg.toLowerCase() + '_certificate.pdf' },
+      { k: 'bir', label: 'BIR Certificate of Registration (Form 2303)', hint: 'Shows your TIN', req: true, file: 'BIR_2303_scan.pdf' },
+      { k: 'brgy', label: 'Barangay Business Clearance', hint: 'Issued for the current year', req: true, file: 'barangay_clearance.jpg' },
+      { k: 'permit', label: 'Mayor\'s or Business Permit', hint: later ? 'Optional now, due within 30 days of a conditional assignment' : 'Accepted only if issued to ' + (f.biz || 'your business') + ' and ' + (f.name || 'you, the owner') + ', exactly as entered in step 2', req: !later, isPermit: true, file: 'mayors_permit.pdf' }
+    ];
+    if (f.btype === 'Food and beverage') l.push({ k: 'sanitary', label: 'Sanitary Permit', hint: 'Required for food businesses', req: true, file: 'sanitary_permit.pdf' });
+    if (f.rep) l.push({ k: 'auth', label: 'Authorization letter and representative\'s ID', hint: 'Signed by the owner', req: true, file: 'authorization.pdf' });
+    return l;
+  }
+  allErrs() {
+    const s = this.state, f = s.f, e = {}, today = '2026-12-10';
+    const taken = ['rosa@kusinanirosa.demo', 'juan@johnscoffee.demo'];
+    if (!f.email.trim()) e.email = 'Email is required.';
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.trim())) e.email = 'Enter a valid email, e.g. name@business.ph';
+    else if (taken.indexOf(f.email.trim().toLowerCase()) >= 0) e.email = 'This email already has an account. Log in or use Forgot password.';
+    if (!f.email2.trim()) e.email2 = 'Type your email again.';
+    else if (f.email2.trim().toLowerCase() !== f.email.trim().toLowerCase()) e.email2 = 'Emails don\'t match.';
+    const mob = f.mobile.replace(/\s|-/g, '');
+    if (!mob) e.mobile = 'Mobile number is required.';
+    else if (!/^09\d{9}$/.test(mob)) e.mobile = 'Use an 11-digit number starting with 09, e.g. 0917 555 0143.';
+    const rules = this.pwRules(f.pw);
+    if (!f.pw) e.pw = 'Password is required.';
+    else if (rules.some((r) => !r.ok)) e.pw = 'Your password doesn\'t meet all the rules below.';
+    if (!f.pw2) e.pw2 = 'Type your password again.';
+    else if (f.pw2 !== f.pw) e.pw2 = 'Passwords don\'t match.';
+    if (!f.name.trim()) e.name = 'Full name is required.';
+    else if (f.name.trim().split(/\s+/).length < 2) e.name = 'Enter at least your first and last name.';
+    else if (/[^A-Za-zÑñ .'-]/.test(f.name)) e.name = 'Use letters only, as printed on your ID.';
+    if (!f.bday) e.bday = 'Birthdate is required.';
+    else if (f.bday > '2008-12-10') e.bday = 'The business owner must be at least 18 years old.';
+    else if (f.bday < '1920-01-01') e.bday = 'Check the year.';
+    if (!f.addr.trim()) e.addr = 'Home address is required.';
+    else if (f.addr.trim().length < 12) e.addr = 'Include street, barangay and city.';
+    if (!f.idno.trim()) e.idno = 'ID number is required.';
+    else if (f.idno.replace(/[\s-]/g, '').length < 6) e.idno = 'That looks too short. Type it exactly as printed.';
+    if (!f.biz.trim()) e.biz = 'Business name is required.';
+    if (!f.regno.trim()) e.regno = 'Registration number is required.';
+    if (!f.tin.trim()) e.tin = 'TIN is required.';
+    else if (!/^\d{3}-?\d{3}-?\d{3}(-?\d{3,5})?$/.test(f.tin.trim())) e.tin = 'TIN must be 9 or 12 digits, e.g. 123-456-789-000.';
+    const rg = this.reg(), blockMsg = 'We can\'t accept this online. Please visit the property office with your valid ID.';
+    if (rg.banned) { ['tin', 'idno', 'regno'].forEach((k) => { if (!e[k]) e[k] = blockMsg; }); e.blocked = true; }
+    else {
+      if (!e.tin && rg.hit.tin) e.tin = 'This TIN is already registered to a vendor account. Log in instead, or visit the property office if you think this is a mistake.';
+      if (!e.idno && rg.hit.idno) e.idno = 'This ID number is already linked to a vendor account. Each person can register once. Log in instead.';
+      if (!e.regno && rg.hit.regno) e.regno = 'This registration number is already registered. Each business can register once.';
+      if (!e.biz && rg.hit.biz) e.biz = 'A vendor with this business name is already registered. If it\'s yours, log in. If not, use the exact name on your registration certificate, including any branch name.';
+    }
+    if (!f.unit) e.unit = 'Choose the unit you want to rent.';
+    if (f.ptype !== 'Not yet issued, will follow') {
+      if (!f.pno.trim()) e.pno = 'Permit number is required.';
+      if (!f.pexp) e.pexp = 'Expiration date is required.';
+      else if (f.pexp <= today) e.pexp = 'This permit is expired. Upload a current permit.';
+    }
+    const miss = this.docList().filter((d) => d.req && !s.up[d.k]);
+    if (miss.length) e.docs = miss.length + (miss.length === 1 ? ' document' : ' documents') + ' still to upload';
+    if (!f.consent) e.consent = 'Tick the box to give consent.';
+    return e;
+  }
+  reg() {
+    const n = (v) => String(v || '').toLowerCase().replace(/[\s\-.']/g, '');
+    const R = { tin: { '100200304000': 'V-104', '123456789000': 'V-103', '100200301000': 'V-101' }, id: { 'umiddemo0104': 'V-104', 'psndemo4471': 'V-103' },
+      regno: { 'dtidemo0104': 'V-104', 'dtidemo0103': 'V-103', 'dtidemo0101': 'V-101' }, biz: { 'johnscoffee': 'V-104', 'kusinanirosa': 'V-103', 'techhaven': 'V-101' } };
+    const B = { tin: ['552552552000', '100200090000'], id: ['dldemo7781', 'dldemo0090'], regno: ['dtidemo0066', 'dtidemo0090'] };
+    const f = this.state.f;
+    const hit = { tin: R.tin[n(f.tin)], idno: R.id[n(f.idno)], regno: R.regno[n(f.regno)], biz: R.biz[n(f.biz)] };
+    const banned = B.tin.indexOf(n(f.tin)) >= 0 || B.id.indexOf(n(f.idno)) >= 0 || B.regno.indexOf(n(f.regno)) >= 0;
+    return { hit, banned };
+  }
+  pwRules(pw) {
+    return [['At least 10 characters', pw.length >= 10], ['Upper and lowercase letters', /[a-z]/.test(pw) && /[A-Z]/.test(pw)], ['At least one number', /\d/.test(pw)], ['At least one symbol', /[^A-Za-z0-9]/.test(pw)]].map((r) => ({ t: r[0], ok: r[1] }));
+  }
+  stepKeys(n) {
+    return { 1: ['email', 'email2', 'mobile', 'pw', 'pw2'], 2: ['name', 'bday', 'addr', 'idno', 'biz', 'regno', 'tin', 'unit'], 3: ['pno', 'pexp', 'docs'], 4: ['consent'] }[n] || [];
+  }
+  renderVals() {
+    const s = this.state, f = s.f, all = this.allErrs();
+    const keys = this.stepKeys(s.step);
+    const shown = {}, ok = {};
+    keys.forEach((k) => { if (all[k] && (s.touched[k] || s.showAll[s.step])) shown[k] = all[k]; });
+    const okMsg = { email: 'Looks good', email2: 'Emails match', mobile: 'Valid mobile number', pw: 'Strong password', pw2: 'Passwords match', name: 'Looks good', bday: 'Looks good', addr: 'Looks good', idno: 'Not registered yet', biz: 'Name available', regno: 'Not registered yet', tin: 'Valid TIN · not registered yet', unit: 'Unit available', pno: 'Looks good', pexp: 'Valid date', consent: '' };
+    keys.forEach((k) => { if (!all[k] && s.touched[k] && okMsg[k]) ok[k] = okMsg[k]; });
+    const stepBad = keys.filter((k) => all[k]);
+    const cls = (k) => shown[k] ? 'is-err' : (ok[k] ? 'is-ok' : '');
+    const touch = (k, v) => this.setState({ f: Object.assign({}, this.state.f, { [k]: v }), touched: Object.assign({}, this.state.touched, { [k]: true }) });
+    const set = {};
+    ['email', 'email2', 'mobile', 'pw', 'pw2', 'name', 'bday', 'addr', 'idtype', 'idno', 'biz', 'btype', 'reg', 'regno', 'tin', 'unit', 'ptype', 'pno', 'pexp'].forEach((k) => {
+      set[k] = (ev) => {
+        const v = ev.target.value;
+        const extra = {};
+        this.setState(Object.assign(extra, { f: Object.assign({}, this.state.f, { [k]: v }), touched: Object.assign({}, this.state.touched, { [k]: true }) }));
+      };
+    });
+    const labels = ['Account', 'Owner and business', 'Documents', 'Review', 'Submitted'];
+    const stepList = labels.map((l, i) => ({ n: i + 1 < s.step ? '✓' : String(i + 1), label: l, cls: 'step' + (i + 1 === s.step ? ' on' : (i + 1 < s.step ? ' done' : '')), line: i < 4 }));
+    const fails = { bir: ['size', 'BIR_2303_scan.pdf is 7.2 MB. The limit is 5 MB. Compress it or scan at a lower resolution, then upload again.'], brgy: ['type', 'clearance_photo.heic is not allowed. Upload a PDF, PNG or JPEG.'] };
+    const docsRaw = this.docList();
+    const docs = docsRaw.map((d) => {
+      const done = !!s.up[d.k], tries = s.tries[d.k] || 0;
+      const failed = !done && tries > 0;
+      const err = failed && fails[d.k] ? fails[d.k][1] : '';
+      return {
+        label: d.label, hint: d.hint, req: d.req, isPermit: !!d.isPermit,
+        status: done ? 'Uploaded' : (failed ? 'Upload failed' : (d.req ? 'Required' : 'Optional')),
+        badge: done ? 'b-green' : (failed ? 'b-red' : (d.req ? 'b-yellow' : 'b-gray')),
+        ico: done ? 'ico-green' : (failed ? 'ico-red' : 'ico-slate'),
+        bg: done ? '#F0FDF4' : (failed ? '#FEF2F2' : '#fff'), border: done ? '#BBF7D0' : (failed ? '#FECACA' : '#E2E8F0'),
+        btn: done ? 'Replace' : (failed ? 'Try again' : 'Upload'),
+        err, ok: done ? d.file + ' · PDF, PNG or JPEG under 5 MB · checks passed' : '',
+        upload: () => {
+          const t = (this.state.tries[d.k] || 0) + 1;
+          const willFail = fails[d.k] && t === 1;
+          this.setState({ tries: Object.assign({}, this.state.tries, { [d.k]: t }), up: Object.assign({}, this.state.up, { [d.k]: !willFail }), touched: Object.assign({}, this.state.touched, { docs: true }) });
+        }
+      };
+    });
+    const req = docsRaw.filter((d) => d.req), upN = req.filter((d) => s.up[d.k]).length;
+    const n = stepBad.length;
+    const left = n ? (n === 1 ? '1 item left to fix' : n + ' items left to fix') + (all.docs && s.step === 3 ? ' (' + all.docs + ')' : '') : '';
+    const go = (to) => () => { if (!this.stepKeys(this.state.step).some((k) => this.allErrs()[k])) this.setState({ step: to }); };
+    const digits = f.tin.replace(/\D/g, '');
+    return {
+      stepList, f, e: shown, ok, set,
+      c: { email: cls('email'), email2: cls('email2'), mobile: cls('mobile'), pw: cls('pw'), pw2: cls('pw2'), name: cls('name'), bday: cls('bday'), addr: cls('addr'), idno: cls('idno'), biz: cls('biz'), regno: cls('regno'), tin: cls('tin'), unit: cls('unit'), pno: cls('pno'), pexp: cls('pexp') },
+      isS1: s.step === 1, isS2: s.step === 2, isS3: s.step === 3, isS4: s.step === 4, isS5: s.step === 5,
+      pwRules: this.pwRules(f.pw).map((r) => ({ t: r.t, mark: r.ok ? '✓' : '○', style: 'display:block;color:' + (r.ok ? '#15803D' : '#64748B') })),
+      blocked: !!all.blocked && s.step === 2,
+      left, stepInvalid: n > 0,
+      showMissing: () => this.setState({ showAll: Object.assign({}, this.state.showAll, { [this.state.step]: true }) }),
+      next1: go(2), next2: go(3), next3: go(4),
+      back: () => this.setState({ step: Math.max(1, this.state.step - 1) }),
+      docs, docCount: upN + ' of ' + req.length + ' required uploaded', docBadge: upN === req.length ? 'b-green' : 'b-yellow',
+      noPermitYet: f.ptype === 'Not yet issued, will follow',
+      toggleRep: () => this.setState({ f: Object.assign({}, this.state.f, { rep: !this.state.f.rep }) }),
+      toggleConsent: () => this.setState({ f: Object.assign({}, this.state.f, { consent: !this.state.f.consent }), touched: Object.assign({}, this.state.touched, { consent: true }) }),
+      tinMasked: '•••-•••-' + digits.slice(6, 9) + (digits.length > 9 ? '-' + digits.slice(9) : ''),
+      submitting: s.submitting, submitOff: n > 0 || s.submitting,
+      submitText: s.submitting ? 'Matching details and checking for duplicates…' : 'Submit application',
+      submit: () => { if (this.allErrs().consent) return; this.setState({ submitting: true }); this.t = setTimeout(() => this.setState({ submitting: false, step: 5 }), 1400); },
+      fillDemo: () => this.setState({ f: Object.assign({}, this.state.f, { email: 'carmen.rivera@lutong.demo', email2: 'carmen.rivera@lutong.demo', mobile: '0917 555 0188', pw: 'Lutong#2026', pw2: 'Lutong#2026', name: 'Carmen D. Rivera', bday: '1991-08-03', addr: 'Purok 2, Barangay Tinago, Naga City', idno: 'PSN-DEMO-7720', biz: 'Tinago Lutong Bahay', regno: 'DTI-DEMO-2101', tin: '301-554-118-000', unit: '106', pno: 'NC-BP-DEMO-8812', pexp: '2027-12-31' }), touched: { email: true, email2: true, mobile: true, pw: true, pw2: true, name: true, bday: true, addr: true, idno: true, biz: true, regno: true, tin: true, unit: true, pno: true, pexp: true } }),
+      restart: () => this.setState(this.fresh())
+    };
+  }
+}
+</script>
+</body>
+</html>

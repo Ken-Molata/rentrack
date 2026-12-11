@@ -1,0 +1,10 @@
+node_modules
+.next
+.env
+storage/uploads/*
+!storage/uploads/.gitkeep
+seed/renttrack_demo_seed.today.sql
+test-results
+playwright-report
+*.tsbuildinfo
+next-env.d.ts

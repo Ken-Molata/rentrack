@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RentTrack — Vendor profile and password</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="rt.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2563EB}a:hover{color:#1D4ED8}
+</style>
+</helmet>
+<div class="app" style="min-height:980px">
+<aside class="side" aria-label="Main navigation">
+<div class="brand"><div class="logo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-4h4v4"/></svg></div>Rent<span>Track</span></div>
+<nav class="nav"><div class="nav-label">Vendor menu</div>
+<a href="Vendor-Portal.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Dashboard</a>
+<a href="Vendor-Ledger.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 17V7h3a3 3 0 0 1 0 6h-3M8 9.5h8M8 11.5h8"/></svg>My Ledger</a>
+<a href="Permit-Upload.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/></svg>Permit Compliance</a>
+<a href="HF-Vendor-Notifications.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>Notifications<span class="cnt">2</span></a>
+<a class="on" href="HF-Vendor-Account.dc.html" aria-current="page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>My Profile</a>
+</nav>
+<div class="side-foot"><div class="nav"><a href="Login.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>Log out</a></div></div>
+</aside>
+<div class="main">
+<header class="top"><span class="muted">Wednesday, December 2, 2026</span>
+<div class="top-r"><a class="iconbtn" href="HF-Vendor-Notifications.dc.html" aria-label="Notifications"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><span class="pip"></span></a><button class="who" type="button"><span class="avatar">JC</span><span><b>John's Coffee</b><small>Vendor · Unit 104</small></span></button></div></header>
+<div class="content">
+<div class="ph"><div><h1>My Profile</h1><p>Business details are managed by the property office.</p></div></div>
+<div class="grid2">
+<section class="card"><div class="card-h"><h2>Business</h2><span class="badge b-gray">Read-only</span></div>
+<div class="card-b" style="display:flex;flex-direction:column;gap:14px"><dl class="kv"><dt>Business name</dt><dd>John's Coffee</dd><dt>Vendor ID</dt><dd>V-104</dd><dt>Unit</dt><dd>104 · Floor 1</dd><dt>Lease</dt><dd>Sep 1, 2026 → Aug 31, 2027</dd><dt>Login email</dt><dd>juan@coffeeshop.ph</dd></dl>
+<div class="alert a-info"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div>Need to change these? Contact the property office. Changes are made by staff and logged.</div></div></div></section>
+<section class="card"><div class="card-h"><h2>Contact</h2></div>
+<form class="card-b" style="display:flex;flex-direction:column;gap:14px" novalidate="novalidate">
+<div class="field"><label for="v1">Contact person<span class="req">*</span></label><input id="v1" class="input" value="Juan Dela Cruz"></div>
+<div class="field"><label for="v2">Mobile number<span class="req">*</span></label><input id="v2" class="input is-err" value="0917 12" aria-invalid="true"><span class="err"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>Enter an 11-digit mobile number, e.g. 0917 123 4567</span></div>
+<label class="check"><input type="checkbox" checked>Email me payment and permit reminders</label>
+<button class="btn btn-primary" type="submit" style="align-self:flex-start">Save contact</button></form></section>
+</div>
+<section class="card"><div class="card-h"><h2>Change password</h2></div>
+<form class="card-b" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start" novalidate="novalidate">
+<div class="field"><label for="w1">Current password<span class="req">*</span></label><input id="w1" class="input is-err" type="password" value="wrongpass" aria-invalid="true"><span class="err"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>Current password is incorrect.</span></div>
+<div class="field"><label for="w2">New password<span class="req">*</span></label><input id="w2" class="input" type="password" value="Coffee#2026"><div class="meter"><i style="width:80%;background:#16A34A"></i></div><span class="okmsg">Strong</span></div>
+<div class="field"><label for="w3">Confirm new password<span class="req">*</span></label><input id="w3" class="input is-ok" type="password" value="Coffee#2026"><span class="okmsg"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Passwords match</span></div>
+<div style="grid-column:span 3;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span class="small muted">After a change you'll be logged out of your other devices.</span><button class="btn btn-primary" type="submit">Update password</button></div>
+</form></section>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":980}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

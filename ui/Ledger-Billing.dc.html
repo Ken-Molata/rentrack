@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RentTrack — Ledger and Billing</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="rt.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2563EB}a:hover{color:#1D4ED8}
+</style>
+</helmet>
+<div class="app" style="min-height:1000px">
+<aside class="side" aria-label="Main navigation">
+<div class="brand"><div class="logo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-4h4v4"/></svg></div>Rent<span>Track</span></div>
+<nav class="nav"><div class="nav-label">Main menu</div>
+<a href="Admin-Dashboard.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Dashboard</a>
+<a href="Space-Allocation.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Space Allocation</a>
+<a class="on" href="Ledger-Billing.dc.html" aria-current="page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 17V7h3a3 3 0 0 1 0 6h-3M8 9.5h8M8 11.5h8"/></svg>Ledger &amp; Billing</a>
+<a href="Compliance-Review.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/></svg>Compliance Review<span class="cnt">5</span></a>
+<a href="#"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-4h4v4"/></svg>Tenants &amp; Vendors</a>
+<a href="#"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>Reports</a>
+<div class="nav-label" style="margin-top:10px">Administration</div>
+<a href="Users-Audit.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg>Users &amp; Roles</a>
+<a href="Users-Audit.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Audit Logs</a>
+</nav>
+<div class="side-foot"><div class="nav"><a href="Login.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>Log out</a></div></div>
+</aside>
+
+<div class="main">
+<header class="top"><span class="muted">Tuesday, December 1, 2026</span>
+<div class="top-r"><button class="iconbtn" type="button" aria-label="Notifications"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><span class="pip"></span></button><button class="who" type="button"><span class="avatar">LG</span><span><b>L. Garcia</b><small>Finance Officer</small></span></button></div></header>
+
+<div class="content">
+<div class="ph"><div><h1>Ledger &amp; Billing Overview</h1><p>Balance = Σ Charges − Σ Payments. Entries are append-only; corrections are posted as adjustments.</p></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-secondary" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add Charge</button><button class="btn btn-primary" type="button" onClick="{{ open }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 17V7h3a3 3 0 0 1 0 6h-3"/></svg>Record Payment</button></div></div>
+
+<div class="kpis">
+<div class="card kpi"><div class="kpi-top"><span class="label">Total outstanding</span><span class="ico ico-slate"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 17V7h3a3 3 0 0 1 0 6h-3M8 9.5h8M8 11.5h8"/></svg></span></div><div class="kpi-val">{{ totalText }}</div><span class="small muted">Across {{ vendorCount }} vendors</span></div>
+<div class="card kpi"><div class="kpi-top"><span class="label">Collected · Nov</span><span class="ico ico-green"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span></div><div class="kpi-val" style="color:#15803D">₱612,400</div><span class="small muted">94% of billed</span></div>
+<div class="card kpi"><div class="kpi-top"><span class="label">Delinquent</span><span class="ico ico-red"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg></span></div><div class="kpi-val" style="color:#DC2626">{{ delinquentCount }}</div><span class="small muted">Balance &gt; 0 past due date</span></div>
+</div>
+
+<section class="card">
+<div class="card-h"><div style="display:flex;gap:10px;flex-wrap:wrap"><div class="inwrap search"><span class="lead"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><input class="input has-lead" style="height:38px" placeholder="Search vendor or unit" aria-label="Search vendors"></div><select class="input" style="width:160px;height:38px" aria-label="Status filter"><option>All statuses</option><option>Delinquent</option><option>Pending due</option><option>Up to date</option></select></div><button class="btn btn-ghost btn-sm" type="button"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>Export CSV</button></div>
+<div class="tw"><table class="t"><thead><tr><th>Vendor</th><th>Unit</th><th>Due date</th><th class="r">Outstanding balance</th><th>Status</th><th style="text-align:right">Actions</th></tr></thead>
+<tbody>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="4">
+<tr class="{{ r.rowCls }}"><td><b>{{ r.name }}</b><div class="small muted">{{ r.id }}</div></td><td>{{ r.unit }}</td><td>{{ r.due }}</td><td class="r" style="{{ r.balStyle }}">{{ r.balText }}</td><td><span class="badge {{ r.badgeCls }}"><span class="dot"></span>{{ r.status }}</span></td><td style="text-align:right"><a href="#" onClick="{{ r.action }}">{{ r.actionText }}</a></td></tr>
+</sc-for>
+</tbody></table></div>
+<div class="pager"><span>Showing 1–4 of 36 vendors</span><div style="display:flex;gap:6px"><button class="btn btn-secondary btn-sm" type="button" disabled>Previous</button><button class="btn btn-secondary btn-sm" type="button">Next</button></div></div>
+</section>
+</div>
+</div>
+
+<sc-if value="{{ isOpen }}" hint-placeholder-val="{{ false }}">
+<div class="scrim" role="dialog" aria-modal="true" aria-labelledby="rp-t" style="padding-top:56px">
+<form class="modal" style="max-width:540px" onSubmit="{{ submit }}" novalidate="novalidate">
+<div class="modal-h"><span class="ico ico-green"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 17V7h3a3 3 0 0 1 0 6h-3M8 9.5h8M8 11.5h8"/></svg></span><div style="flex:1"><h2 id="rp-t">Record Payment</h2><p class="small muted" style="margin-top:4px">Posts a credit to the vendor's ledger. Fields marked * are required.</p></div><button type="button" onClick="{{ close }}" aria-label="Close" style="border:0;background:none;color:#64748B;cursor:pointer;padding:4px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+<div class="modal-b">
+<sc-if value="{{ hasErrors }}" hint-placeholder-val="{{ false }}"><div class="alert a-error" role="alert"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg><div><b>{{ errorCountText }}</b>The payment wasn't recorded.</div></div></sc-if>
+<div class="field"><label for="pv">Vendor<span class="req">*</span></label><select id="pv" class="input {{ c.vendor }}" value="{{ f.vendor }}" onChange="{{ set.vendor }}"><option value="">Select a vendor…</option><option value="V-104">John's Coffee (V-104) · Unit 104</option><option value="V-101">Tech Haven (V-101) · Unit 101</option><option value="V-108">Boutique 7 (V-108) · Unit 108</option><option value="V-205">Kusina Express (V-205) · Unit 105</option></select>
+<sc-if value="{{ e.vendor }}" hint-placeholder-val="{{ false }}"><span class="err"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>{{ e.vendor }}</span></sc-if>
+<sc-if value="{{ balHint }}" hint-placeholder-val="{{ false }}"><span class="help">Current balance: <b style="color:#1E293B">{{ balHint }}</b></span></sc-if></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+<div class="field"><label for="pa">Amount (₱)<span class="req">*</span></label><input id="pa" class="input {{ c.amount }}" inputmode="decimal" placeholder="0.00" value="{{ f.amount }}" onChange="{{ set.amount }}">
+<sc-if value="{{ e.amount }}" hint-placeholder-val="{{ false }}"><span class="err"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>{{ e.amount }}</span></sc-if>
+<sc-if value="{{ overWarn }}" hint-placeholder-val="{{ false }}"><span class="err" style="color:#854D0E">Exceeds balance — the excess is kept as a credit.</span></sc-if></div>
+<div class="field"><label for="pd">Payment date<span class="req">*</span></label><input id="pd" class="input {{ c.date }}" type="date" max="2026-12-01" value="{{ f.date }}" onChange="{{ set.date }}">
+<sc-if value="{{ e.date }}" hint-placeholder-val="{{ false }}"><span class="err"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>{{ e.date }}</span></sc-if></div>
+</div>
+<div class="field"><label for="pr">Official receipt / reference no.<span class="req">*</span></label><input id="pr" class="input {{ c.ref }}" placeholder="e.g. OR-2026-1201" value="{{ f.ref }}" onChange="{{ set.ref }}">
+<sc-if value="{{ e.ref }}" hint-placeholder-val="{{ false }}"><span class="err"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>{{ e.ref }}</span></sc-if></div>
+<div class="field"><label for="pn">Notes</label><textarea id="pn" class="input" maxlength="200" placeholder="Optional" value="{{ f.notes }}" onChange="{{ set.notes }}" style="min-height:64px"></textarea><span class="help" style="text-align:right">{{ notesCount }} / 200</span></div>
+<p class="small muted" style="display:flex;gap:6px;align-items:center"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/></svg>Recorded as L. Garcia · cannot be edited after saving · try reference OR-2026-0915 to see the duplicate check</p>
+</div>
+<div class="modal-f"><button class="btn btn-secondary" type="button" onClick="{{ close }}">Cancel</button><button class="btn btn-primary" type="submit" disabled="{{ saving }}"><sc-if value="{{ saving }}" hint-placeholder-val="{{ false }}"><span class="spin"></span></sc-if>{{ saveText }}</button></div>
+</form>
+</div>
+</sc-if>
+
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+<div class="toasts"><div class="toast" role="status"><span class="bar" style="background:#16A34A"></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#16A34A"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><div><b>Payment recorded</b>{{ toast }}</div><button class="x" type="button" aria-label="Dismiss" onClick="{{ dismiss }}"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div></div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = {
+      open: false, saving: false, toast: '', submitted: false,
+      f: { vendor: '', amount: '', date: '2026-12-01', ref: '', notes: '' },
+      vendors: [
+        { id: 'V-104', name: "John's Coffee", unit: 'Unit 104', due: 'Nov 1, 2026', bal: 15450 },
+        { id: 'V-101', name: 'Tech Haven', unit: 'Unit 101', due: 'Dec 1, 2026', bal: 0 },
+        { id: 'V-108', name: 'Boutique 7', unit: 'Unit 108', due: 'Nov 15, 2026', bal: 12000 },
+        { id: 'V-205', name: 'Kusina Express', unit: 'Unit 105', due: 'Dec 5, 2026', bal: 14900 }
+      ],
+      usedRefs: ['OR-2026-0915', 'OR-2026-1001']
+    };
+  }
+  componentWillUnmount() { clearTimeout(this.t); clearTimeout(this.t2); }
+  peso(n) { return '₱' + n.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  validate(f) {
+    const e = {};
+    if (!f.vendor) e.vendor = 'Choose the vendor this payment is from.';
+    const a = String(f.amount).replace(/,/g, '').trim();
+    if (!a) e.amount = 'Amount is required.';
+    else if (!/^\d+(\.\d{1,2})?$/.test(a)) e.amount = 'Enter a number with up to 2 decimals.';
+    else if (parseFloat(a) <= 0) e.amount = 'Amount must be greater than ₱0.00.';
+    else if (parseFloat(a) > 1000000) e.amount = 'Amounts over ₱1,000,000 need manager approval.';
+    if (!f.date) e.date = 'Payment date is required.';
+    else if (f.date > '2026-12-01') e.date = "Payment date can't be in the future.";
+    if (!f.ref.trim()) e.ref = 'Official receipt or reference number is required.';
+    else if (!/^[A-Za-z0-9-]{4,30}$/.test(f.ref.trim())) e.ref = 'Use 4–30 letters, numbers or dashes.';
+    if (f.ref.trim() && this.state.usedRefs.indexOf(f.ref.trim().toUpperCase()) >= 0) e.ref = 'This reference was already recorded on Sep 15, 2026. Duplicate payments are blocked.';
+    return e;
+  }
+  renderVals() {
+    const s = this.state, f = s.f;
+    const e = s.submitted ? this.validate(f) : {};
+    const n = Object.keys(e).length;
+    const cls = (k) => e[k] ? 'is-err' : '';
+    const v = s.vendors.find((x) => x.id === f.vendor);
+    const amt = parseFloat(String(f.amount).replace(/,/g, ''));
+    const setF = (k) => (ev) => this.setState({ f: Object.assign({}, this.state.f, { [k]: ev.target.value }) });
+    const total = s.vendors.reduce((t, x) => t + x.bal, 0);
+    const rows = s.vendors.map((x) => {
+      const status = x.bal <= 0 ? 'Up to date' : (x.due.indexOf('Nov') === 0 ? 'Delinquent' : 'Pending due');
+      const delinquent = status === 'Delinquent';
+      return {
+        id: x.id, name: x.name, unit: x.unit, due: x.due, balText: this.peso(x.bal), status,
+        rowCls: delinquent ? 'flag' : '',
+        balStyle: delinquent ? 'color:#B91C1C;font-weight:600' : (x.bal > 0 ? 'color:#1E293B;font-weight:600' : 'color:#15803D;font-weight:600'),
+        badgeCls: delinquent ? 'b-red' : (x.bal > 0 ? 'b-yellow' : 'b-green'),
+        actionText: delinquent ? 'Send Notice' : 'View Ledger',
+        action: (ev) => { if (ev && ev.preventDefault) ev.preventDefault(); }
+      };
+    });
+    return {
+      rows, totalText: this.peso(total), vendorCount: s.vendors.length,
+      delinquentCount: rows.filter((r) => r.status === 'Delinquent').length,
+      isOpen: s.open, f, e, c: { vendor: cls('vendor'), amount: cls('amount'), date: cls('date'), ref: cls('ref') },
+      hasErrors: n > 0, errorCountText: 'Please fix ' + n + (n === 1 ? ' field' : ' fields'),
+      balHint: v ? this.peso(v.bal) : '',
+      overWarn: !!(v && !e.amount && amt > v.bal && v.bal >= 0 && f.amount),
+      notesCount: (f.notes || '').length,
+      saving: s.saving, saveText: s.saving ? 'Saving…' : 'Record Payment',
+      toast: s.toast,
+      set: { vendor: setF('vendor'), amount: setF('amount'), date: setF('date'), ref: setF('ref'), notes: setF('notes') },
+      open: () => this.setState({ open: true, submitted: false, f: { vendor: '', amount: '', date: '2026-12-01', ref: '', notes: '' } }),
+      close: () => this.setState({ open: false }),
+      dismiss: () => this.setState({ toast: '' }),
+      submit: (ev) => {
+        if (ev && ev.preventDefault) ev.preventDefault();
+        if (this.state.saving) return;
+        const errs = this.validate(this.state.f);
+        this.setState({ submitted: true });
+        if (Object.keys(errs).length) return;
+        this.setState({ saving: true });
+        this.t = setTimeout(() => {
+          const ff = this.state.f;
+          const a = parseFloat(String(ff.amount).replace(/,/g, ''));
+          const vs = this.state.vendors.map((x) => x.id === ff.vendor ? Object.assign({}, x, { bal: Math.round((x.bal - a) * 100) / 100 }) : x);
+          const vv = vs.find((x) => x.id === ff.vendor);
+          this.setState({ saving: false, open: false, vendors: vs, usedRefs: ff.ref ? this.state.usedRefs.concat(ff.ref.trim().toUpperCase()) : this.state.usedRefs,
+            toast: this.peso(a) + ' credited to ' + vv.name + '. New balance ' + this.peso(vv.bal) + '.' });
+          clearTimeout(this.t2);
+          this.t2 = setTimeout(() => this.setState({ toast: '' }), 6000);
+        }, 800);
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

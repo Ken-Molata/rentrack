@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RentTrack — Payments and proofs</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="rt.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2563EB}a:hover{color:#1D4ED8}
+.dt{width:100%;border-collapse:separate;border-spacing:0;overflow:clip}
+.dt thead th{text-align:left;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#64748B;padding:12px 16px;background:#F8FAFC;border-bottom:1px solid #E2E8F0;white-space:nowrap}
+.dt tbody td,.dt tbody th{padding:13px 16px;border-bottom:1px solid #F1F5F9;font-size:14px;color:#475569;vertical-align:middle;text-align:left;font-weight:400}
+.dt tbody tr:last-child td,.dt tbody tr:last-child th{border-bottom:0}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid #E2E8F0;border-radius:8px;background:#fff;font-size:13px;color:#334155;cursor:pointer}
+.chk input{width:16px;height:16px;margin-top:1px;accent-color:#16A34A;flex:none}
+.chk b{display:block;color:#1E293B;font-size:13px}
+.lvl{display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:10px;border:1px solid #E2E8F0;background:#fff;font-size:12px;color:#64748B;flex:1;min-width:150px}
+.lvl b{font-size:13px;color:#1E293B}
+.sec-t{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#64748B}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(132px,auto);gap:14px}
+.bt{position:relative;overflow:hidden;border-radius:18px;padding:20px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;color:#fff;text-decoration:none}
+.bt:hover{text-decoration:none;filter:brightness(1.04)}
+.bt .lb{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.bt .big{font-size:46px;font-weight:700;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.bt .mid{font-size:32px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.bt .sub{font-size:13px;line-height:1.4}
+.bt .chip{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600}
+.bt .orb{position:absolute;border-radius:50%;pointer-events:none}
+.bt .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:relative}
+.bt .ico-w{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.span2{grid-column:span 2}.rows2{grid-row:span 2}
+.spark{display:flex;align-items:flex-end;gap:6px;height:64px;position:relative}
+.spark i{display:block;flex:1;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.32)}
+.spark i.hi{background:#fff}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:18px;overflow:hidden}
+.ladder>div{padding:18px 20px;display:flex;flex-direction:column;gap:6px;position:relative}
+.ladder .n{font-size:34px;font-weight:700;line-height:1}
+.ladder b{font-size:15px}
+.ladder span{font-size:12.5px;line-height:1.45}
+@media (max-width:900px){.bento,.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+</style>
+</helmet>
+<div class="app" style="min-height:1240px">
+<aside class="side" aria-label="Main navigation">
+<div class="brand"><div class="logo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-4h4v4"/></svg></div>Rent<span>Track</span></div>
+<nav class="nav"><div class="nav-label">Vendor menu</div>
+<a href="Vendor-Portal.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Dashboard</a>
+<a href="Vendor-Ledger.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 17V7h3a3 3 0 0 1 0 6h-3M8 9.5h8M8 11.5h8"/></svg>My Ledger</a>
+<a class="on" aria-current="page" href="HF-Vendor-Payments.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>Payments &amp; Proofs</a>
+<a href="Permit-Upload.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/></svg>Permit Compliance</a>
+<a href="HF-Vendor-Standing.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>My Standing</a>
+<a href="HF-Vendor-Notifications.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>Notifications<span class="cnt">3</span></a>
+<a href="HF-Vendor-Account.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>My Profile</a>
+</nav>
+<div class="side-foot"><div class="sess"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Signed in securely</div><div class="nav"><a href="Login.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>Log out</a></div></div>
+</aside>
+<div class="main">
+<header class="top"><span class="muted">{{ t.today }}</span>
+<div class="top-r"><a class="iconbtn" href="HF-Vendor-Notifications.dc.html" aria-label="Notifications, 3 unread"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><span class="pip"></span></a><button class="who" type="button"><span class="avatar">SS</span><span><b>Sari-Sari Express</b><small>Vendor · reserving Unit 107</small></span></button></div></header>
+<div class="content">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap"><div><h1>Payments &amp; Proofs</h1><p class="muted" style="margin-top:4px">Pay at the property office or by bank deposit, then upload your receipt here. Staff check it and post it to your ledger.</p></div></div>
+
+<div class="bento">
+<div class="bt span2 rows2" style="background:{{ hold.bg }};color:#FFFFFF"><span class="orb" style="width:220px;height:220px;right:-70px;top:-90px;background:rgba(255,255,255,.09)"></span>
+<div class="row"><span class="lb">Unit 107 reservation</span><span class="ico-w" style="background:rgba(255,255,255,.16)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#FFFFFF"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div>
+<div style="position:relative;display:flex;flex-direction:column;gap:8px"><span class="sub">{{ hold.label }}</span><div class="big">{{ hold.big }}</div><span class="sub">{{ hold.sub }}</span><span class="chip" style="background:rgba(255,255,255,.18)">{{ hold.chip }}</span></div></div>
+<div class="bt span2" style="background:#1E3A8A;color:#FFFFFF"><span class="orb" style="width:200px;height:200px;right:-70px;top:-80px;background:rgba(255,255,255,.09)"></span><span class="orb" style="width:90px;height:90px;right:40px;bottom:-50px;background:rgba(255,255,255,.09)"></span><div class="row"><span class="lb">Reservation fee</span><span class="ico-w" style="background:rgba(255,255,255,.16)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#FFFFFF"><circle cx="12" cy="12" r="9"/><path d="M10 17V7h3a3 3 0 0 1 0 6h-3M8 9.5h8M8 11.5h8"/></svg></span></div><div style="position:relative;display:flex;flex-direction:column;gap:8px"><div class="mid">₱10,000.00</div><span class="sub">One month of rent · credited to your deposit when the lease is signed</span></div></div>
+<div class="bt span2" style="background:#FBBF24;color:#1E293B"><span class="orb" style="width:200px;height:200px;right:-70px;top:-80px;background:rgba(15,23,42,.06)"></span><span class="orb" style="width:90px;height:90px;right:40px;bottom:-50px;background:rgba(15,23,42,.06)"></span><div class="row"><span class="lb">Proofs submitted</span><span class="ico-w" style="background:rgba(15,23,42,.08)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#1E293B"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></span></div><div style="position:relative;display:flex;flex-direction:column;gap:8px"><div class="mid">{{ nProofs }}</div><span class="sub">{{ proofNote }}</span></div></div>
+</div>
+
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start">
+<section class="card card-b" style="display:flex;flex-direction:column;gap:16px">
+<div><h2>Upload proof of payment</h2><p class="small muted" style="margin-top:4px">All fields are required except the note. Type the details exactly as printed on your receipt.</p></div>
+<div class="field"><label for="pp-for">Payment for<span class="req">*</span></label><select id="pp-for" class="input {{ c.purpose }}" value="{{ f.purpose }}" onChange="{{ set.purpose }}"><option value="">Choose…</option><option value="res">Reservation fee · Unit 107 · ₱10,000.00</option><option value="rent">December rent · due Dec 5</option><option value="other">Other charge</option></select><sc-if value="{{ e.purpose }}" hint-placeholder-val="{{ false }}"><span class="err"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>{{ e.purpose }}</span></sc-if></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px">
+<div class="field"><label for="pp-amt">Amount paid (₱)<span class="req">*</span></label><input id="pp-amt" class="input {{ c.amount }}" inputmode="decimal" placeholder="0.00" value="{{ f.amount }}" onChange="{{ set.amount }}"><sc-if value="{{ e.amount }}" hint-placeholder-val="{{ false }}"><span class="err"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>{{ e.amount }}</span></sc-if></div>
+<div class="field"><label for="pp-date">Date paid<span class="req">*</span></label><input id="pp-date" class="input {{ c.date }}" type="date" value="{{ f.date }}" onChange="{{ set.date }}"><sc-if value="{{ e.date }}" hint-placeholder-val="{{ false }}"><span class="err"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>{{ e.date }}</span></sc-if></div>
+</div>
+<div class="field"><label for="pp-ref">Receipt or deposit reference no.<span class="req">*</span></label><input id="pp-ref" class="input {{ c.ref }}" placeholder="e.g. OR-2026-1210" value="{{ f.ref }}" onChange="{{ set.ref }}"><sc-if value="{{ e.ref }}" hint-placeholder-val="{{ false }}"><span class="err"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>{{ e.ref }}</span></sc-if></div>
+<div class="field"><span class="flabel">Photo or scan of the receipt<span class="req">*</span></span>
+<div class="drop {{ dropCls }}" style="padding:20px"><span style="color:#64748B"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></span><b style="color:#334155;font-size:14px">{{ fileLabel }}</b><span class="small muted">PDF, PNG or JPEG · 5 MB max · all corners visible</span><button class="btn btn-secondary btn-sm" type="button" onClick="{{ pick }}">{{ fileBtn }}</button></div><sc-if value="{{ e.file }}" hint-placeholder-val="{{ false }}"><span class="err"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>{{ e.file }}</span></sc-if></div>
+<div class="field"><label for="pp-note">Note to staff</label><textarea id="pp-note" class="input" maxlength="200" value="{{ f.note }}" onChange="{{ set.note }}" placeholder="Optional" style="min-height:64px"></textarea></div>
+<div style="display:flex;justify-content:flex-end;align-items:center;gap:12px;flex-wrap:wrap"><sc-if value="{{ left }}" hint-placeholder-val="{{ true }}"><span class="small" style="color:#854D0E">{{ left }}</span></sc-if><button class="btn btn-primary" type="button" onClick="{{ submit }}" disabled="{{ submitOff }}">Submit for review</button></div>
+</section>
+
+<section class="card" style="overflow:hidden"><div class="card-h"><h2>My submissions</h2><span class="small muted">Newest first</span></div>
+<div style="display:flex;flex-direction:column">
+<sc-for list="{{ proofs }}" as="p" hint-placeholder-count="3">
+<div style="padding:16px 20px;border-bottom:1px solid #F1F5F9;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="ico {{ p.ico }}" style="width:34px;height:34px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span><div style="flex:1;min-width:180px"><b style="color:#1E293B;display:block">{{ p.what }} · {{ p.amount }}</b><span class="small muted">{{ p.ref }} · paid {{ p.paid }} · sent {{ p.sent }}</span></div><span class="badge {{ p.badge }}"><span class="dot"></span>{{ p.status }}</span></div>
+<sc-if value="{{ p.okMsg }}" hint-placeholder-val="{{ false }}"><span class="okmsg"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>{{ p.okMsg }}</span></sc-if>
+<sc-if value="{{ p.reason }}" hint-placeholder-val="{{ false }}"><div class="alert a-error" style="padding:10px 12px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg><div><b>{{ p.reason }}</b>{{ p.note }} Fix it and submit a new proof using the form.</div></div></sc-if>
+</div>
+</sc-for>
+</div></section>
+</div>
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div class="toasts"><div class="toast" role="status"><span class="bar" style="background:#16A34A"></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#16A34A"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><div><b>Proof submitted</b>{{ toast }}</div><button class="x" type="button" aria-label="Dismiss" onClick="{{ dismiss }}"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg></button></div></div></sc-if>
+
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1240}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { touched: {}, tries: 0, file: '', toast: '',
+      f: { purpose: '', amount: '', date: '', ref: '', note: '' },
+      proofs: [ { what: 'Reservation fee', amount: 1000, ref: 'OR-RS-1209', paid: '2026-12-09', sent: '2026-12-09T15:20:00+08:00', status: 'rejected', reason: 'Amount doesn\'t match the receipt', note: 'The receipt shows ₱1,000.00, but the reservation fee is ₱10,000.00.' } ] };
+  }
+  errs() {
+    const f = this.state.f, e = {}, today = this._ymd();
+    if (!f.purpose) e.purpose = 'Choose what this payment is for.';
+    const a = String(f.amount).replace(/,/g, '').trim();
+    if (!a) e.amount = 'Amount is required.';
+    else if (!/^\d+(\.\d{1,2})?$/.test(a)) e.amount = 'Use numbers only, up to 2 decimals.';
+    else if (parseFloat(a) <= 0) e.amount = 'Amount must be more than ₱0.00.';
+    else if (f.purpose === 'res' && parseFloat(a) !== 10000) e.amount = 'The reservation fee is ₱10,000.00. Check the amount on your receipt.';
+    if (!f.date) e.date = 'Date paid is required.';
+    else if (f.date > today) e.date = 'The payment date can\'t be in the future.';
+    else if (f.date < '2026-12-01') e.date = 'This is before your reservation was made.';
+    if (!f.ref.trim()) e.ref = 'Reference number is required.';
+    else if (!/^[A-Za-z0-9-]{4,30}$/.test(f.ref.trim())) e.ref = 'Use 4 to 30 letters, numbers or dashes.';
+    else if (this.state.proofs.some((p) => p.ref.toUpperCase() === f.ref.trim().toUpperCase())) e.ref = 'You already submitted this reference. Use the number on your new receipt.';
+    if (!this.state.file) e.file = this.state.tries ? 'receipt_photo.heic can\'t be used. Upload a PDF, PNG or JPEG.' : 'Attach a photo or scan of your receipt.';
+    return e;
+  }
+  componentDidMount() { this._tick = setInterval(() => this.forceUpdate(), 30000); }
+  componentWillUnmount() { clearInterval(this._tick); if (this.t) clearTimeout(this.t); if (this.t2) clearTimeout(this.t2); }
+  _now() { return new Date(); }
+  _ymd(d) { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Manila', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d || this._now()); }
+  _dn(ymd) { const p = ymd.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000; }
+  _days(from, to) { return this._dn(to || this._ymd()) - this._dn(from); }
+  _pl(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+  _fmt(d, o) { return new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: 'Asia/Manila' }, o)).format(d); }
+  _late(due) { const n = this._days(due); return n > 0 ? this._pl(n, 'day') : (n === 0 ? 'due today' : 'not yet due'); }
+  _lateN(due) { return Math.max(0, this._days(due)); }
+  _lateCls(due) { const n = this._days(due); return n > 15 ? 'b-red' : (n > 0 ? 'b-orange' : 'b-gray'); }
+  _ago(iso) {
+    const d = new Date(iso), m = Math.floor((this._now() - d) / 60000);
+    if (m < 1) return 'just now';
+    if (m < 60) return m + ' min ago';
+    const days = this._days(this._ymd(d));
+    if (days === 0) return Math.floor(m / 60) + ' h ago';
+    if (days === 1) return 'Yesterday';
+    if (days < 7) return days + ' days ago';
+    return this._fmt(d, { month: 'short', day: 'numeric' });
+  }
+  _stamp(iso) {
+    const d = new Date(iso), n = this._days(this._ymd(d)), t = this._fmt(d, { hour: 'numeric', minute: '2-digit' });
+    return (n === 0 ? 'Today ' : n === 1 ? 'Yesterday ' : this._fmt(d, { month: 'short', day: 'numeric' }) + ', ') + t;
+  }
+  _left(ymd) { const n = -this._days(ymd); return n > 1 ? 'in ' + n + ' days' : n === 1 ? 'tomorrow' : n === 0 ? 'today' : this._pl(-n, 'day') + ' ago'; }
+  _ends(ymd) { const n = -this._days(ymd); return n > 0 ? 'Ends in ' + this._pl(n, 'day') : n === 0 ? 'Ends today' : 'Ended ' + this._pl(-n, 'day') + ' ago'; }
+  _endsCls(ymd) { const n = -this._days(ymd); return n <= 0 ? 'b-gray' : n <= 30 ? 'b-orange' : 'b-yellow'; }
+  _exp(ymd) { const n = -this._days(ymd); return n > 0 ? 'Expiring in ' + this._pl(n, 'day') : n === 0 ? 'Expires today' : 'Expired ' + this._pl(-n, 'day') + ' ago'; }
+  _waiting(ymd) { const n = this._days(ymd); return n <= 0 ? 'Submitted today' : 'Waiting ' + this._pl(n, 'day'); }
+  _cd(iso) { const ms = new Date(iso) - this._now(); if (ms <= 0) return ''; const m = Math.floor(ms / 60000), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mm = m % 60; return (d ? d + 'd ' : '') + (d || h ? h + 'h ' : '') + mm + 'm'; }
+  _past(iso) { return this._now() >= new Date(iso); }
+  _today() { return this._fmt(this._now(), { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }); }
+  _todayShort() { return this._fmt(this._now(), { month: 'short', day: 'numeric', year: 'numeric' }); }
+  _dayShort() { return this._fmt(this._now(), { weekday: 'short', month: 'short', day: 'numeric' }); }
+  _live() {
+    return {
+      today: this._today(), todayShort: this._todayShort(), dayShort: this._dayShort()
+    };
+  }
+  renderVals() {
+    const s = this.state, all = this.errs();
+    const shown = {}; Object.keys(all).forEach((k) => { if (s.touched[k]) shown[k] = all[k]; });
+    const n = Object.keys(all).length;
+    const set = {}; ['purpose', 'amount', 'date', 'ref', 'note'].forEach((k) => { set[k] = (ev) => this.setState({ f: Object.assign({}, this.state.f, { [k]: ev.target.value }), touched: Object.assign({}, this.state.touched, { [k]: true }) }); });
+    const cls = (k) => shown[k] ? 'is-err' : (s.touched[k] && !all[k] ? 'is-ok' : '');
+    const pending = s.proofs.some((p) => p.what === 'Reservation fee' && p.status === 'pending');
+    const accepted = s.proofs.some((p) => p.what === 'Reservation fee' && p.status === 'accepted');
+    const deadline = '2026-12-12T18:00:00+08:00', lapsed = this._past(deadline) && !pending && !accepted;
+    const hold = accepted ? { bg: '#15803D', label: 'Reservation confirmed', big: 'Confirmed', sub: 'The leasing office will contact you to sign the lease.', chip: 'Unit 107 is yours' }
+      : pending ? { bg: '#1E3A8A', label: 'Proof under review · hold paused', big: 'In review', sub: 'Your unit stays held until staff decide, even past the deadline.', chip: 'Usually within 1 working day' }
+      : lapsed ? { bg: '#334155', label: 'Hold expired', big: 'Released', sub: 'No accepted payment by ' + this._stamp(deadline) + '. Unit 107 is open to others again. Ask the leasing office for a new reservation.', chip: 'You can still reserve if it is free' }
+      : { bg: '#B91C1C', label: 'Pay and upload proof within', big: this._cd(deadline), sub: 'Hold ends ' + this._stamp(deadline) + '. If no accepted proof by then, Unit 107 opens to other applicants.', chip: 'Last proof was rejected · submit a new one' };
+    const st = { pending: ['Pending review', 'b-yellow', 'ico-yellow'], accepted: ['Accepted', 'b-green', 'ico-green'], rejected: ['Rejected', 'b-red', 'ico-red'] };
+    const proofs = s.proofs.slice().reverse().map((p) => ({ what: p.what, amount: '₱' + p.amount.toLocaleString('en-PH', { minimumFractionDigits: 2 }), ref: p.ref, paid: this._fmt(new Date(p.paid + 'T00:00:00+08:00'), { month: 'short', day: 'numeric' }), sent: this._ago(p.sent).replace(/^Y/, 'y'),
+      status: st[p.status][0], badge: st[p.status][1], ico: st[p.status][2], reason: p.status === 'rejected' ? p.reason : '', note: p.note || '', okMsg: p.status === 'pending' ? 'Received. Staff will check it against your receipt and post it to your ledger.' : '' }));
+    return {
+      t: this._live(),
+      hold, proofs, nProofs: s.proofs.length, proofNote: pending ? '1 waiting for staff review' : '1 rejected · see the reason below',
+      f: s.f, e: shown, set, c: { purpose: cls('purpose'), amount: cls('amount'), date: cls('date'), ref: cls('ref') },
+      fileLabel: s.file || 'Drag your receipt here', fileBtn: s.file ? 'Replace file' : (s.tries ? 'Try again' : 'Choose file'),
+      dropCls: s.file ? 'is-ok' : (s.touched.file && all.file ? 'is-err' : ''),
+      pick: () => { const t = this.state.tries + 1; this.setState({ tries: t, file: t === 1 ? '' : 'receipt_OR-RS-1210.jpg · 1.4 MB', touched: Object.assign({}, this.state.touched, { file: true }) }); },
+      left: n ? (n === 1 ? '1 item left to fix' : n + ' items left to fix') : '', submitOff: n > 0,
+      submit: () => {
+        if (Object.keys(this.errs()).length) return;
+        const f = this.state.f, purpose = { res: 'Reservation fee', rent: 'December rent', other: 'Other charge' }[f.purpose];
+        this.setState({ proofs: this.state.proofs.concat([{ what: purpose, amount: parseFloat(f.amount), ref: f.ref.trim().toUpperCase(), paid: f.date, sent: this._now().toISOString(), status: 'pending' }]),
+          f: { purpose: '', amount: '', date: '', ref: '', note: '' }, touched: {}, file: '', tries: 0, toast: 'Staff will review it. Your Unit 107 hold is paused until they decide.' });
+      },
+      toast: s.toast, dismiss: () => this.setState({ toast: '' })
+    };
+  }
+}
+</script>
+</body>
+</html>

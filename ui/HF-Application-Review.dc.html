@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RentTrack — Review application</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="rt.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2563EB}a:hover{color:#1D4ED8}
+.dt{width:100%;border-collapse:separate;border-spacing:0;overflow:clip}
+.dt thead th{text-align:left;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#64748B;padding:12px 16px;background:#F8FAFC;border-bottom:1px solid #E2E8F0;white-space:nowrap}
+.dt tbody td,.dt tbody th{padding:13px 16px;border-bottom:1px solid #F1F5F9;font-size:14px;color:#475569;vertical-align:middle;text-align:left;font-weight:400}
+.dt tbody tr:last-child td,.dt tbody tr:last-child th{border-bottom:0}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid #E2E8F0;border-radius:8px;background:#fff;font-size:13px;color:#334155;cursor:pointer}
+.chk input{width:16px;height:16px;margin-top:1px;accent-color:#16A34A;flex:none}
+.chk b{display:block;color:#1E293B;font-size:13px}
+.lvl{display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:10px;border:1px solid #E2E8F0;background:#fff;font-size:12px;color:#64748B;flex:1;min-width:150px}
+.lvl b{font-size:13px;color:#1E293B}
+.sec-t{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#64748B}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(132px,auto);gap:14px}
+.bt{position:relative;overflow:hidden;border-radius:18px;padding:20px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;color:#fff;text-decoration:none}
+.bt:hover{text-decoration:none;filter:brightness(1.04)}
+.bt .lb{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.bt .big{font-size:46px;font-weight:700;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.bt .mid{font-size:32px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.bt .sub{font-size:13px;line-height:1.4}
+.bt .chip{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600}
+.bt .orb{position:absolute;border-radius:50%;pointer-events:none}
+.bt .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:relative}
+.bt .ico-w{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.span2{grid-column:span 2}.rows2{grid-row:span 2}
+.spark{display:flex;align-items:flex-end;gap:6px;height:64px;position:relative}
+.spark i{display:block;flex:1;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.32)}
+.spark i.hi{background:#fff}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:18px;overflow:hidden}
+.ladder>div{padding:18px 20px;display:flex;flex-direction:column;gap:6px;position:relative}
+.ladder .n{font-size:34px;font-weight:700;line-height:1}
+.ladder b{font-size:15px}
+.ladder span{font-size:12.5px;line-height:1.45}
+@media (max-width:900px){.bento,.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+</style>
+</helmet>
+<div class="app" style="min-height:1300px">
+<aside class="side" aria-label="Main navigation">
+<div class="brand"><div class="logo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-4h4v4"/></svg></div>Rent<span>Track</span></div>
+<nav class="nav compact"><div class="nav-label">Main menu</div>
+<a href="Admin-Dashboard.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Dashboard</a>
+<a href="Space-Allocation.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Space Allocation</a>
+<a href="HF-Vendors.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-4h4v4"/></svg>Tenants &amp; Vendors</a>
+<a class="on" aria-current="page" href="HF-Applications.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16a3 3 0 0 1 6 0M14 10h4M14 13h3"/></svg>Applications<span class="cnt">4</span></a>
+<a href="HF-Leases.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Leases</a>
+<a href="HF-Rent-Dues.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Rent &amp; Dues</a>
+<a href="HF-Payments.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Payments</a>
+<a href="HF-Payment-Proofs.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>Proofs &amp; Reservations<span class="cnt">3</span></a>
+<a href="Ledger-Billing.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 17V7h3a3 3 0 0 1 0 6h-3M8 9.5h8M8 11.5h8"/></svg>Ledger</a>
+<a href="Compliance-Review.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/></svg>Compliance<span class="cnt">5</span></a>
+<a href="HF-Violations.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Violations<span class="cnt">2</span></a>
+<a href="HF-Reports.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>Reports</a>
+<div class="nav-label">Administration</div>
+<a href="Users-Audit.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Users &amp; Audit</a>
+<a href="HF-System-Health.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>System Health</a>
+<a href="HF-Settings-Violations.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Settings</a>
+</nav>
+<div class="side-foot"><div class="nav compact"><a href="HF-Profile.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>My Profile</a><a href="Login.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>Log out</a></div></div>
+</aside>
+<div class="main">
+<header class="top"><span class="muted">Compliance / Applications / Review</span>
+<div class="top-r"><a class="iconbtn" href="HF-Notifications.dc.html" aria-label="Notifications"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><span class="pip"></span></a><button class="who" type="button"><span class="avatar">CO</span><span><b>C. Ocampo</b><small>Compliance Officer</small></span></button></div></header>
+<div class="content">
+<div class="ph"><div><span class="small muted"><a href="HF-Applications.dc.html">Applications</a> / APP-2026-0147</span><h1 style="margin-top:4px">Kusina ni Rosa</h1><p>Rosa M. Santos · Food and beverage · DTI · wants Unit 103 · submitted Nov 18, 2026, 4:12 PM · {{ t.sub }}</p></div>
+<span class="badge {{ statusBadge }}"><span class="dot"></span>{{ statusText }}</span></div>
+
+<div class="bento" style="grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(110px,auto)">
+<div class="bt " style="background:#15803D;color:#FFFFFF"><span class="orb" style="width:200px;height:200px;right:-70px;top:-80px;background:rgba(255,255,255,.09)"></span><span class="orb" style="width:90px;height:90px;right:40px;bottom:-50px;background:rgba(255,255,255,.09)"></span><div class="row"><span class="lb">Accepted</span><span class="ico-w" style="background:rgba(255,255,255,.16)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#FFFFFF"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span></div><div style="position:relative;display:flex;flex-direction:column;gap:8px"><div class="mid">{{ nAcc }}</div><span class="sub">documents</span></div></div>
+<div class="bt " style="background:#B91C1C;color:#FFFFFF"><span class="orb" style="width:200px;height:200px;right:-70px;top:-80px;background:rgba(255,255,255,.09)"></span><span class="orb" style="width:90px;height:90px;right:40px;bottom:-50px;background:rgba(255,255,255,.09)"></span><div class="row"><span class="lb">Needs fix</span><span class="ico-w" style="background:rgba(255,255,255,.16)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#FFFFFF"><path d="M4 5h16v11H9l-5 4z"/></svg></span></div><div style="position:relative;display:flex;flex-direction:column;gap:8px"><div class="mid">{{ nFix }}</div><span class="sub">will be sent back with reasons</span></div></div>
+<div class="bt " style="background:#FBBF24;color:#1E293B"><span class="orb" style="width:200px;height:200px;right:-70px;top:-80px;background:rgba(15,23,42,.06)"></span><span class="orb" style="width:90px;height:90px;right:40px;bottom:-50px;background:rgba(15,23,42,.06)"></span><div class="row"><span class="lb">To review</span><span class="ico-w" style="background:rgba(15,23,42,.08)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#1E293B"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div><div style="position:relative;display:flex;flex-direction:column;gap:8px"><div class="mid">{{ nPend }}</div><span class="sub">documents left</span></div></div>
+<div class="bt " style="background:#1E3A8A;color:#FFFFFF"><span class="orb" style="width:200px;height:200px;right:-70px;top:-80px;background:rgba(255,255,255,.09)"></span><span class="orb" style="width:90px;height:90px;right:40px;bottom:-50px;background:rgba(255,255,255,.09)"></span><div class="row"><span class="lb">Auto-match</span><span class="ico-w" style="background:rgba(255,255,255,.16)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#FFFFFF"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span></div><div style="position:relative;display:flex;flex-direction:column;gap:8px"><div class="mid">{{ matchScore }}</div><span class="sub">fields matched what the applicant typed</span></div></div>
+</div>
+
+<div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;align-items:center">
+<span class="small muted">{{ actionHint }}</span>
+<button class="btn btn-danger" type="button" onClick="{{ openReject }}" disabled="{{ closed }}">Reject application</button>
+<button class="btn btn-secondary" type="button" onClick="{{ sendBack }}" disabled="{{ sendOff }}"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>{{ sendText }}</button>
+<button class="btn btn-success" type="button" onClick="{{ verify }}" disabled="{{ verifyOff }}"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Verify applicant</button>
+</div>
+
+<div style="display:grid;grid-template-columns:250px minmax(0,1fr);gap:20px;align-items:start">
+<section class="card" style="overflow:hidden"><div class="card-h"><h3>Documents</h3></div>
+<div style="display:flex;flex-direction:column;padding:8px;gap:2px">
+<sc-for list="{{ docs }}" as="d" hint-placeholder-count="7">
+<button type="button" onClick="{{ d.pick }}" style="{{ d.style }}"><span style="flex:1;text-align:left;display:flex;flex-direction:column;gap:3px"><span>{{ d.label }}</span><span class="badge {{ d.badge }}" style="align-self:flex-start;height:20px;font-size:10px">{{ d.status }}</span></span></button>
+</sc-for>
+</div>
+<div style="padding:12px 16px;border-top:1px solid #F1F5F9" class="small muted">Duplicate and ban check: <b style="color:#15803D">no match</b> in 214 vendors and 3 banned records.</div>
+</section>
+
+<div style="display:flex;flex-direction:column;gap:20px;min-width:0">
+<section class="card" style="overflow:hidden"><div class="card-h"><div><h2>{{ cur.label }}</h2><span class="small muted">{{ cur.file }} · opened by C. Ocampo · logged</span></div><span class="badge {{ cur.badge }}"><span class="dot"></span>{{ cur.status }}</span></div>
+<div style="display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);gap:20px;padding:20px">
+<div style="display:flex;flex-direction:column;gap:10px">
+<sc-if value="{{ isSelfie }}" hint-placeholder-val="{{ false }}">
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<div style="display:flex;flex-direction:column;gap:6px"><div data-picture-slot style="width:100%;aspect-ratio:3 / 4;border-radius:12px;background:#E2E8F0;display:flex;align-items:center;justify-content:center;font-size:12px;color:#64748B">ID photo</div><span class="small muted" style="text-align:center">From the uploaded ID</span></div>
+<div style="display:flex;flex-direction:column;gap:6px"><div data-picture-slot style="width:100%;aspect-ratio:3 / 4;border-radius:12px;background:#E2E8F0;display:flex;align-items:center;justify-content:center;font-size:12px;color:#64748B">Selfie with ID</div><span class="small muted" style="text-align:center">Taken by the applicant</span></div>
+</div>
+<span class="small muted">Side by side for the face check. Compare face shape, eyes, nose and ears, and make sure the card in the selfie is the uploaded ID.</span>
+</sc-if>
+<sc-if value="{{ notSelfie }}" hint-placeholder-val="{{ true }}">
+<div style="min-height:300px;border-radius:12px;background:#F1F5F9;border:1px dashed #CBD5E1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#64748B;text-align:center;padding:20px"><svg class="i i-xl" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><b style="color:#334155">Document preview</b><span class="small">{{ cur.preview }}</span><span class="small">Signed link · expires in 5 minutes</span></div>
+</sc-if>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+<div style="display:flex;justify-content:space-between;align-items:center"><span class="sec-t">Auto-match · typed vs read from document</span><span class="small muted">{{ cur.mSummary }}</span></div>
+<sc-if value="{{ cur.hasFields }}" hint-placeholder-val="{{ true }}">
+<table class="dt"><thead><tr><th scope="col" style="width:22%">Field</th><th scope="col" style="width:28%">Applicant typed</th><th scope="col" style="width:30%">Read from document</th><th scope="col" style="width:20%">Result</th></tr></thead><tbody>
+<sc-for list="{{ cur.fields }}" as="m" hint-placeholder-count="4">
+<tr><th scope="row" style="font-weight:600;color:#1E293B">{{ m.f }}</th><td>{{ m.typed }}</td><td style="{{ m.readStyle }}">{{ m.read }}</td><td><span class="badge {{ m.badge }}" style="white-space:normal;height:auto;padding:3px 9px">{{ m.result }}</span></td></tr>
+</sc-for>
+</tbody></table>
+</sc-if>
+<sc-if value="{{ cur.note }}" hint-placeholder-val="{{ false }}"><div class="alert {{ cur.noteCls }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div>{{ cur.note }}</div></div></sc-if>
+<span class="sec-t" style="margin-top:6px">Staff checks · things the system can't confirm</span>
+<sc-for list="{{ cur.checks }}" as="c" hint-placeholder-count="2">
+<label class="chk" style="{{ c.style }}"><input type="checkbox" checked="{{ c.on }}" onChange="{{ c.flip }}" disabled="{{ closed }}"><span><b>{{ c.t }}</b>{{ c.d }}</span></label>
+</sc-for>
+<sc-if value="{{ cur.isFix }}" hint-placeholder-val="{{ false }}"><div class="alert a-error"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><div><b>Will be sent back: {{ cur.reasonText }}</b>{{ cur.noteOut }}</div></div></sc-if>
+<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:4px">
+<button class="btn btn-success" type="button" onClick="{{ accept }}" disabled="{{ acceptOff }}"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Accept document</button>
+<button class="btn btn-secondary" type="button" onClick="{{ openFix }}" disabled="{{ closed }}">Needs fix…</button>
+<sc-if value="{{ isPermit }}" hint-placeholder-val="{{ false }}"><button class="btn btn-ghost btn-sm" type="button" onClick="{{ cityCheck }}" disabled="{{ closed }}"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Mark for city verification</button></sc-if>
+<span class="small muted">{{ acceptHint }}</span>
+</div>
+</div>
+</div></section>
+
+<details class="card" style="padding:14px 18px"><summary style="cursor:pointer;font-weight:600;color:#1E293B">How auto-match works</summary>
+<ul class="small" style="margin:10px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px;color:#475569">
+<li>When a file is uploaded, RentTrack reads its text (OCR) and any QR code, and pulls out names, numbers and dates.</li>
+<li>Numbers (ID number, TIN, registration and permit numbers) must match exactly, ignoring spaces and dashes.</li>
+<li>Names are compared after removing case, punctuation and titles. A middle initial matches the full middle name. 90% or higher similarity is a Match, 75 to 89% is Check, below 75% is a Mismatch.</li>
+<li>Dates must be equal. Expired dates are flagged even when they match.</li>
+<li>Couldn't read means the text was too blurry or cut off. A document with a mismatch or an unreadable field can't be accepted.</li>
+<li>Auto-match only helps. A staff member still decides every document.</li>
+</ul></details>
+</div>
+</div>
+
+<sc-if value="{{ isFixM }}" hint-placeholder-val="{{ false }}">
+<div class="scrim" role="dialog" aria-modal="true" aria-labelledby="fx-t"><div class="modal" style="max-width:560px">
+<div class="modal-h"><span class="ico ico-red"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span><div style="flex:1"><h2 id="fx-t">What needs fixing in {{ cur.label }}?</h2><p class="small muted" style="margin-top:4px">Pick one or more reasons. They are sent to the applicant word for word, so they know exactly what to re-upload.</p></div></div>
+<div class="modal-b">
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+<sc-for list="{{ reasonOpts }}" as="r" hint-placeholder-count="8">
+<label class="chk" style="{{ r.style }}"><input type="checkbox" checked="{{ r.on }}" onChange="{{ r.flip }}"><span>{{ r.t }}</span></label>
+</sc-for>
+</div>
+<div class="field"><label for="fx-n">Note to applicant <span class="muted" style="font-weight:400">(required for Other)</span></label><textarea id="fx-n" class="input" value="{{ note }}" onChange="{{ setNote }}" placeholder="Optional extra detail"></textarea></div>
+<sc-if value="{{ fixErr }}" hint-placeholder-val="{{ false }}"><span class="err"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>{{ fixErr }}</span></sc-if>
+</div>
+<div class="modal-f"><button class="btn btn-secondary" type="button" onClick="{{ closeM }}">Cancel</button><button class="btn btn-danger" type="button" onClick="{{ saveFix }}">Mark as needs fix</button></div>
+</div></div>
+</sc-if>
+
+<sc-if value="{{ isRejM }}" hint-placeholder-val="{{ false }}">
+<div class="scrim" role="dialog" aria-modal="true" aria-labelledby="rj-t"><div class="modal" style="max-width:540px">
+<div class="modal-h"><span class="ico ico-red"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg></span><div style="flex:1"><h2 id="rj-t">Reject the whole application?</h2><p class="small muted" style="margin-top:4px">Use this only when fixing documents won't help. The applicant may apply again unless the reason is a banned match.</p></div></div>
+<div class="modal-b">
+<fieldset style="border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:8px"><legend class="flabel" style="margin-bottom:6px">Reason<span class="req">*</span></legend>
+<sc-for list="{{ rejOpts }}" as="r" hint-placeholder-count="6">
+<label class="chk" style="{{ r.style }}"><input type="radio" name="rj" checked="{{ r.on }}" onChange="{{ r.pick }}" style="accent-color:#DC2626"><span><b>{{ r.t }}</b>{{ r.d }}</span></label>
+</sc-for></fieldset>
+<div class="field"><label for="rj-n">Note to applicant</label><textarea id="rj-n" class="input" value="{{ note }}" onChange="{{ setNote }}"></textarea></div>
+<sc-if value="{{ rejErr }}" hint-placeholder-val="{{ false }}"><span class="err"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>{{ rejErr }}</span></sc-if>
+</div>
+<div class="modal-f"><button class="btn btn-secondary" type="button" onClick="{{ closeM }}">Cancel</button><button class="btn btn-danger" type="button" onClick="{{ saveReject }}">Reject application</button></div>
+</div></div>
+</sc-if>
+
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div class="toasts"><div class="toast" role="status"><span class="bar" style="background:{{ toastColor }}"></span><div><b>{{ toastT }}</b>{{ toast }}</div><button class="x" type="button" aria-label="Dismiss" onClick="{{ dismiss }}"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg></button></div></div></sc-if>
+
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { sel: 'bir', st: 'pending', modal: '', note: '', tried: false, toast: '', toastT: '', toastColor: '#16A34A', rej: '',
+      dec: { id: 'accepted', selfie: 'accepted', reg: 'accepted', bir: 'pending', brgy: 'pending', permit: 'pending', sanitary: 'pending' },
+      on: { id0: 1, id1: 1, selfie0: 1, selfie1: 1, reg0: 1 }, reasons: {}, notes: {}, pickR: {} };
+  }
+  docs() {
+    const M = (f, typed, read, r, sc) => ({ f, typed, read, r, sc });
+    return [
+      { k: 'id', label: 'Government ID', file: 'national_id.jpg', preview: 'PhilSys ID, front and back',
+        fields: [M('Full name', 'Rosa M. Santos', 'ROSA MENDOZA SANTOS', 'match', 94), M('Birthdate', 'Apr 12, 1988', '1988-04-12', 'match', 100), M('ID number', 'PSN-DEMO-4471', 'PSN-DEMO-4471', 'match', 100)],
+        checks: [['Real and unedited', 'No signs of editing, correct ID layout'], ['Photo is clear', 'Face on the ID is visible for the selfie check'], ['Contact details look right', 'Email and mobile were not verified by code. Call 0917 555 0143 if unsure']] },
+      { k: 'selfie', label: 'Selfie with ID', file: 'selfie_with_id.jpg', preview: 'Applicant holding the ID', fields: [],
+        note: 'Faces are compared by staff. RentTrack does not use face recognition.', checks: [['Same ID card', 'Card in the photo is the uploaded ID'], ['Face matches ID photo', 'Same person as on the ID']] },
+      { k: 'reg', label: 'DTI certificate', file: 'dti_certificate.pdf', preview: 'Certificate of Business Name Registration',
+        fields: [M('Business name', 'Kusina ni Rosa', 'KUSINA NI ROSA', 'match', 100), M('Owner', 'Rosa M. Santos', 'ROSA M. SANTOS', 'match', 100), M('Reg. number', 'DTI-DEMO-0103', 'DTI-DEMO-0103', 'match', 100), M('Valid until', 'n/a', 'Mar 1, 2031', 'match', 100)],
+        checks: [['Real and unedited', 'Seal and layout look genuine']] },
+      { k: 'bir', label: 'BIR Form 2303', file: 'bir_2303.pdf', preview: 'Certificate of Registration',
+        fields: [M('TIN', '123-456-789-000', '123-456-789-000', 'match', 100), M('Business name', 'Kusina ni Rosa', 'KUSINA NI ROSA', 'match', 100), M('Address', 'Zone 3, Barangay Tinago, Naga City', 'BRGY. TINAGO, NAGA CITY', 'check', 82)],
+        note: 'Address is a partial match: the form leaves out "Zone 3". This is common. Accept if the barangay and city are the same.', noteCls: 'a-warn',
+        checks: [['Real and unedited', 'BIR layout and RDO code look genuine']] },
+      { k: 'brgy', label: 'Barangay clearance', file: 'barangay_clearance.jpg', preview: 'Barangay Business Clearance',
+        fields: [M('Business name', 'Kusina ni Rosa', 'KUSINA NI ROSA', 'match', 100), M('Year issued', '2026', '2026', 'match', 100)],
+        checks: [['Signed and stamped', 'Barangay captain signature and seal visible']] },
+      { k: 'permit', label: 'Business permit', file: 'mayors_permit.pdf', preview: 'Mayor\'s Permit with city seal and QR code',
+        fields: [M('Permit type', 'New Business Permit', 'NEW', 'match', 100), M('Permit number', 'NC-BP-DEMO-8812', 'NC-BP-DEMO-8812', 'match', 100), M('Business name', 'Kusina ni Rosa', 'KUSINA NI ROSA', 'match', 100), M('Expiration', 'Dec 31, 2027', '2027-12-31', 'match', 100), M('Line of business', 'Food and beverage', 'FOOD SERVICE', 'match', 91), M('Used by another vendor', 'n/a', 'No other vendor', 'match', 100)],
+        checks: [['Right issuer', 'City seal and signature present'], ['QR or number checked with the city', 'Or mark for city verification'], ['Right place', 'Address is the property (unit is assigned later)']] },
+      { k: 'sanitary', label: 'Sanitary permit', file: 'sanitary_permit.jpg', preview: 'Photo is dark and the bottom edge is cut off',
+        fields: [M('Business name', 'Kusina ni Rosa', 'Couldn\'t read', 'unread', 0), M('Expiration', 'n/a', 'Couldn\'t read', 'unread', 0)],
+        note: 'Some fields couldn\'t be read, so this document can\'t be accepted. Mark it as needs fix.', noteCls: 'a-error',
+        checks: [['Readable', 'Name and date can be read']] }
+    ];
+  }
+  reasonList() {
+    return ['Photo is blurry or too dark', 'Part of the document is cut off', 'Document is expired', 'Name doesn\'t match your ID', 'Business name doesn\'t match your registration', 'Number doesn\'t match what you typed', 'Wrong document uploaded', 'Selfie doesn\'t match the ID photo', 'Document appears edited', 'Other (explain in the note)'];
+  }
+  componentDidMount() { this._tick = setInterval(() => this.forceUpdate(), 30000); }
+  componentWillUnmount() { clearInterval(this._tick); if (this.t) clearTimeout(this.t); if (this.t2) clearTimeout(this.t2); }
+  _now() { return new Date(); }
+  _ymd(d) { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Manila', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d || this._now()); }
+  _dn(ymd) { const p = ymd.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000; }
+  _days(from, to) { return this._dn(to || this._ymd()) - this._dn(from); }
+  _pl(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+  _fmt(d, o) { return new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: 'Asia/Manila' }, o)).format(d); }
+  _late(due) { const n = this._days(due); return n > 0 ? this._pl(n, 'day') : (n === 0 ? 'due today' : 'not yet due'); }
+  _lateN(due) { return Math.max(0, this._days(due)); }
+  _lateCls(due) { const n = this._days(due); return n > 15 ? 'b-red' : (n > 0 ? 'b-orange' : 'b-gray'); }
+  _ago(iso) {
+    const d = new Date(iso), m = Math.floor((this._now() - d) / 60000);
+    if (m < 1) return 'just now';
+    if (m < 60) return m + ' min ago';
+    const days = this._days(this._ymd(d));
+    if (days === 0) return Math.floor(m / 60) + ' h ago';
+    if (days === 1) return 'Yesterday';
+    if (days < 7) return days + ' days ago';
+    return this._fmt(d, { month: 'short', day: 'numeric' });
+  }
+  _stamp(iso) {
+    const d = new Date(iso), n = this._days(this._ymd(d)), t = this._fmt(d, { hour: 'numeric', minute: '2-digit' });
+    return (n === 0 ? 'Today ' : n === 1 ? 'Yesterday ' : this._fmt(d, { month: 'short', day: 'numeric' }) + ', ') + t;
+  }
+  _left(ymd) { const n = -this._days(ymd); return n > 1 ? 'in ' + n + ' days' : n === 1 ? 'tomorrow' : n === 0 ? 'today' : this._pl(-n, 'day') + ' ago'; }
+  _ends(ymd) { const n = -this._days(ymd); return n > 0 ? 'Ends in ' + this._pl(n, 'day') : n === 0 ? 'Ends today' : 'Ended ' + this._pl(-n, 'day') + ' ago'; }
+  _endsCls(ymd) { const n = -this._days(ymd); return n <= 0 ? 'b-gray' : n <= 30 ? 'b-orange' : 'b-yellow'; }
+  _exp(ymd) { const n = -this._days(ymd); return n > 0 ? 'Expiring in ' + this._pl(n, 'day') : n === 0 ? 'Expires today' : 'Expired ' + this._pl(-n, 'day') + ' ago'; }
+  _waiting(ymd) { const n = this._days(ymd); return n <= 0 ? 'Submitted today' : 'Waiting ' + this._pl(n, 'day'); }
+  _cd(iso) { const ms = new Date(iso) - this._now(); if (ms <= 0) return ''; const m = Math.floor(ms / 60000), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mm = m % 60; return (d ? d + 'd ' : '') + (d || h ? h + 'h ' : '') + mm + 'm'; }
+  _past(iso) { return this._now() >= new Date(iso); }
+  _today() { return this._fmt(this._now(), { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }); }
+  _todayShort() { return this._fmt(this._now(), { month: 'short', day: 'numeric', year: 'numeric' }); }
+  _dayShort() { return this._fmt(this._now(), { weekday: 'short', month: 'short', day: 'numeric' }); }
+  _live() {
+    return {
+      today: this._today(), todayShort: this._todayShort(), dayShort: this._dayShort(),
+      sub: this._waiting('2026-11-18').toLowerCase()
+    };
+  }
+  renderVals() {
+    const s = this.state, all = this.docs(), closed = s.st === 'verified' || s.st === 'rejected';
+    const cur = all.find((d) => d.k === s.sel);
+    const lab = { pending: ['To review', 'b-yellow'], accepted: ['Accepted', 'b-green'], fix: ['Needs fix', 'b-red'], city: ['City check', 'b-blue'] };
+    const docs = all.map((d) => { const st = lab[s.dec[d.k]], on = d.k === s.sel; return { label: d.label, status: st[0], badge: st[1], pick: () => this.setState({ sel: d.k }),
+      style: 'display:flex;align-items:center;padding:10px 12px;border:0;border-radius:10px;font:500 13px Inter,sans-serif;cursor:pointer;color:' + (on ? '#1D4ED8' : '#334155') + ';background:' + (on ? '#EFF6FF' : 'transparent') }; });
+    let mT = 0, mOk = 0;
+    all.forEach((d) => d.fields.forEach((m) => { mT++; if (m.r === 'match') mOk++; }));
+    const rl = { match: ['Match', 'b-green'], check: ['Check', 'b-yellow'], mismatch: ['Mismatch', 'b-red'], unread: ['Couldn\'t read', 'b-red'] };
+    const fields = cur.fields.map((m) => ({ f: m.f, typed: m.typed, read: m.read, result: rl[m.r][0] + (m.sc ? ' · ' + m.sc + '%' : ''), badge: rl[m.r][1], readStyle: m.r === 'unread' ? 'color:#B91C1C;font-style:italic' : 'color:#1E293B;font-weight:500' }));
+    const bad = cur.fields.some((m) => m.r === 'mismatch' || m.r === 'unread');
+    const checks = cur.checks.map((c, i) => { const key = cur.k + i, on = !!s.on[key]; return { t: c[0], d: c[1], on, style: on ? 'border-color:#86EFAC;background:#F0FDF4' : '',
+      flip: () => this.setState({ on: Object.assign({}, this.state.on, { [key]: !this.state.on[key] }) }) }; });
+    const allChecked = checks.every((c) => c.on);
+    const cnt = (v) => Object.keys(s.dec).filter((k) => s.dec[k] === v).length;
+    const nAcc = cnt('accepted'), nFix = cnt('fix'), nPend = cnt('pending') + cnt('city');
+    const curDec = s.dec[cur.k];
+    const rs = s.reasons[cur.k] || [];
+    const reasonOpts = this.reasonList().map((t) => { const on = !!s.pickR[t]; return { t, on, style: on ? 'border-color:#FCA5A5;background:#FEF2F2' : '', flip: () => this.setState({ pickR: Object.assign({}, this.state.pickR, { [t]: !this.state.pickR[t] }) }) }; });
+    const picked = Object.keys(s.pickR).filter((k) => s.pickR[k]);
+    const fixErr = s.tried && s.modal === 'fix' ? (!picked.length ? 'Choose at least one reason.' : (s.pickR['Other (explain in the note)'] && s.note.trim().length < 10 ? 'Explain "Other" in the note (at least 10 characters).' : '')) : '';
+    const rejList = [['Documents appear fake or edited', 'Identity or business can\'t be trusted'], ['Identity could not be confirmed', 'Selfie or ID doesn\'t match after a re-upload'], ['Business type not allowed in this property', 'For example, a type the property doesn\'t lease to'], ['Applicant withdrew', 'Asked to stop the application'], ['Other', 'Explain in the note']];
+    const rejOpts = rejList.map((r) => ({ t: r[0], d: r[1], on: s.rej === r[0], style: s.rej === r[0] ? 'border-color:#FCA5A5;background:#FEF2F2' : '', pick: () => this.setState({ rej: r[0] }) }));
+    const rejErr = s.tried && s.modal === 'reject' ? (!s.rej ? 'Choose a reason.' : (s.rej === 'Other' && s.note.trim().length < 10 ? 'Explain in the note (at least 10 characters).' : '')) : '';
+    const stl = { pending: ['b-yellow', 'Pending Verification'], sent: ['b-orange', 'More Info Needed · sent back'], verified: ['b-green', 'Verified · vendor V-103'], rejected: ['b-gray', 'Rejected'] }[s.st];
+    const say = (t, m, c) => this.setState({ toastT: t, toast: m, toastColor: c || '#16A34A' });
+    const setDec = (k, v, extra) => this.setState(Object.assign({ dec: Object.assign({}, this.state.dec, { [k]: v }) }, extra || {}));
+    return {
+      t: this._live(),
+      nAcc, nFix, nPend, matchScore: mOk + ' of ' + mT, closed,
+      statusBadge: stl[0], statusText: stl[1], docs, isPermit: cur.k === 'permit', isSelfie: cur.k === 'selfie', notSelfie: cur.k !== 'selfie',
+      cur: { label: cur.label, file: cur.file, preview: cur.preview, fields, hasFields: fields.length > 0, note: cur.note || '', noteCls: cur.noteCls || 'a-info', checks,
+        status: lab[curDec][0], badge: lab[curDec][1], isFix: curDec === 'fix', reasonText: rs.join('; '), noteOut: s.notes[cur.k] || '',
+        mSummary: fields.length ? fields.filter((m) => m.badge === 'b-green').length + ' of ' + fields.length + ' fields match' : 'Staff check only' },
+      acceptOff: closed || bad || !allChecked || curDec === 'accepted',
+      acceptHint: closed ? '' : (bad ? 'Can\'t accept: a field is unreadable or doesn\'t match.' : (!allChecked ? 'Tick the staff checks to accept.' : (curDec === 'accepted' ? 'Accepted.' : ''))),
+      accept: () => { setDec(cur.k, 'accepted'); say('Document accepted', cur.label + ' accepted.'); },
+      cityCheck: () => { setDec(cur.k, 'city'); say('Marked for city verification', 'The permit stays in review until the city confirms it.', '#2563EB'); },
+      openFix: () => this.setState({ modal: 'fix', tried: false, note: '', pickR: cur.k === 'sanitary' ? { 'Photo is blurry or too dark': true, 'Part of the document is cut off': true } : {} }),
+      isFixM: s.modal === 'fix', reasonOpts, fixErr, note: s.note, setNote: (ev) => this.setState({ note: ev.target.value }),
+      saveFix: () => {
+        const p = Object.keys(this.state.pickR).filter((k) => this.state.pickR[k]);
+        if (!p.length || (this.state.pickR['Other (explain in the note)'] && this.state.note.trim().length < 10)) { this.setState({ tried: true }); return; }
+        setDec(cur.k, 'fix', { modal: '', reasons: Object.assign({}, this.state.reasons, { [cur.k]: p }), notes: Object.assign({}, this.state.notes, { [cur.k]: this.state.note }) });
+        say('Marked as needs fix', 'It will be sent when you click Send back.', '#DC2626');
+      },
+      sendText: nFix ? 'Send back for fixes (' + nFix + ')' : 'Send back for fixes',
+      sendOff: closed || !nFix || nPend > 0,
+      verifyOff: closed || nAcc !== all.length,
+      actionHint: closed ? 'Decision made.' : (nPend ? 'Decide every document first (' + nPend + ' left).' : (nFix ? 'Send the fixes back, or accept them all to verify.' : 'All documents accepted.')),
+      sendBack: () => { this.setState({ st: 'sent' }); say('Sent back to the applicant', 'Rosa was notified (in her portal and by email) which ' + (nFix === 1 ? 'document' : nFix + ' documents') + ' to fix and why. Accepted documents stay accepted.'); },
+      verify: () => { this.setState({ st: 'verified' }); say('Applicant verified', 'Vendor V-103 created. Rosa was notified and leasing staff can now assign Unit 103.'); },
+      openReject: () => this.setState({ modal: 'reject', tried: false, note: '', rej: '' }),
+      isRejM: s.modal === 'reject', rejOpts, rejErr,
+      saveReject: () => { if (!this.state.rej || (this.state.rej === 'Other' && this.state.note.trim().length < 10)) { this.setState({ tried: true }); return; } this.setState({ modal: '', st: 'rejected' }); say('Application rejected', 'The applicant was told the reason and that they may apply again.', '#DC2626'); },
+      closeM: () => this.setState({ modal: '' }),
+      toast: s.toast, toastT: s.toastT, toastColor: s.toastColor, dismiss: () => this.setState({ toast: '' })
+    };
+  }
+}
+</script>
+</body>
+</html>

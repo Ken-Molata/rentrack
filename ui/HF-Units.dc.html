@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RentTrack — Available units</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="rt.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2563EB}a:hover{color:#1D4ED8}
+.dt{width:100%;border-collapse:separate;border-spacing:0;overflow:clip}
+.dt thead th{text-align:left;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#64748B;padding:12px 16px;background:#F8FAFC;border-bottom:1px solid #E2E8F0;white-space:nowrap}
+.dt tbody td,.dt tbody th{padding:13px 16px;border-bottom:1px solid #F1F5F9;font-size:14px;color:#475569;vertical-align:middle;text-align:left;font-weight:400}
+.dt tbody tr:last-child td,.dt tbody tr:last-child th{border-bottom:0}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid #E2E8F0;border-radius:8px;background:#fff;font-size:13px;color:#334155;cursor:pointer}
+.chk input{width:16px;height:16px;margin-top:1px;accent-color:#16A34A;flex:none}
+.chk b{display:block;color:#1E293B;font-size:13px}
+.lvl{display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:10px;border:1px solid #E2E8F0;background:#fff;font-size:12px;color:#64748B;flex:1;min-width:150px}
+.lvl b{font-size:13px;color:#1E293B}
+.sec-t{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#64748B}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(132px,auto);gap:14px}
+.bt{position:relative;overflow:hidden;border-radius:18px;padding:20px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;color:#fff;text-decoration:none}
+.bt:hover{text-decoration:none;filter:brightness(1.04)}
+.bt .lb{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.bt .big{font-size:46px;font-weight:700;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.bt .mid{font-size:32px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.bt .sub{font-size:13px;line-height:1.4}
+.bt .chip{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600}
+.bt .orb{position:absolute;border-radius:50%;pointer-events:none}
+.bt .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:relative}
+.bt .ico-w{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.span2{grid-column:span 2}.rows2{grid-row:span 2}
+.spark{display:flex;align-items:flex-end;gap:6px;height:64px;position:relative}
+.spark i{display:block;flex:1;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.32)}
+.spark i.hi{background:#fff}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:18px;overflow:hidden}
+.ladder>div{padding:18px 20px;display:flex;flex-direction:column;gap:6px;position:relative}
+.ladder .n{font-size:34px;font-weight:700;line-height:1}
+.ladder b{font-size:15px}
+.ladder span{font-size:12.5px;line-height:1.45}
+@media (max-width:900px){.bento,.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+</style>
+</helmet>
+<div style="min-height:1100px;background:#F8FAFC;font-family:Inter,system-ui,sans-serif">
+<header style="background:#fff;border-bottom:1px solid #E2E8F0;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+<div class="brand" style="color:#0F172A;padding:0"><div class="logo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-4h4v4"/></svg></div>Rent<span style="color:#2563EB">Track</span></div>
+<nav style="display:flex;gap:18px;align-items:center;font-size:14px"><a href="HF-Units.dc.html">Available units</a><a href="HF-Apply.dc.html">Apply</a><a href="HF-Application-Status.dc.html">Track my application</a><a href="Login.dc.html">Log in</a></nav>
+</header>
+<main style="max-width:1200px;margin:0 auto;padding:32px 20px 64px;display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap"><div><h1 style="font-size:30px">Commercial spaces for rent</h1><p class="muted" style="margin-top:6px;max-width:640px">[Property name], Naga City, managed by its property office. See which units are open, their size and monthly rent, then apply for the one you want. Tenants' names are never shown.</p></div>
+<div class="legend" style="font-size:13px"><span><i style="background:#15803D"></i>Available</span><span><i style="background:#FBBF24"></i>Available soon</span><span><i style="background:#2563EB"></i>Reserved</span><span><i style="background:#94A3B8"></i>Occupied</span></div></div>
+
+<div class="bento" style="grid-auto-rows:minmax(120px,auto)">
+<div class="bt " style="background:#15803D;color:#FFFFFF"><span class="orb" style="width:200px;height:200px;right:-70px;top:-80px;background:rgba(255,255,255,.09)"></span><span class="orb" style="width:90px;height:90px;right:40px;bottom:-50px;background:rgba(255,255,255,.09)"></span><div class="row"><span class="lb">Available now</span><span class="ico-w" style="background:rgba(255,255,255,.16)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#FFFFFF"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span></div><div style="position:relative;display:flex;flex-direction:column;gap:8px"><div class="mid">{{ nAvail }}</div><span class="sub">units you can apply for today</span></div></div>
+<div class="bt " style="background:#FBBF24;color:#1E293B"><span class="orb" style="width:200px;height:200px;right:-70px;top:-80px;background:rgba(15,23,42,.06)"></span><span class="orb" style="width:90px;height:90px;right:40px;bottom:-50px;background:rgba(15,23,42,.06)"></span><div class="row"><span class="lb">Available soon</span><span class="ico-w" style="background:rgba(15,23,42,.08)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#1E293B"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div><div style="position:relative;display:flex;flex-direction:column;gap:8px"><div class="mid">{{ nSoon }}</div><span class="sub">leases ending within 60 days</span></div></div>
+<div class="bt " style="background:#1E3A8A;color:#FFFFFF"><span class="orb" style="width:200px;height:200px;right:-70px;top:-80px;background:rgba(255,255,255,.09)"></span><span class="orb" style="width:90px;height:90px;right:40px;bottom:-50px;background:rgba(255,255,255,.09)"></span><div class="row"><span class="lb">Rent from</span><span class="ico-w" style="background:rgba(255,255,255,.16)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#FFFFFF"><circle cx="12" cy="12" r="9"/><path d="M10 17V7h3a3 3 0 0 1 0 6h-3M8 9.5h8M8 11.5h8"/></svg></span></div><div style="position:relative;display:flex;flex-direction:column;gap:8px"><div class="mid">₱10,000</div><span class="sub">per month · kiosks from 20 m²</span></div></div>
+<div class="bt " style="background:#334155;color:#FFFFFF"><span class="orb" style="width:200px;height:200px;right:-70px;top:-80px;background:rgba(255,255,255,.09)"></span><span class="orb" style="width:90px;height:90px;right:40px;bottom:-50px;background:rgba(255,255,255,.09)"></span><div class="row"><span class="lb">Reserved / occupied</span><span class="ico-w" style="background:rgba(255,255,255,.16)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#FFFFFF"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-4h4v4"/></svg></span></div><div style="position:relative;display:flex;flex-direction:column;gap:8px"><div class="mid">{{ nRes }} / {{ nOcc }}</div><span class="sub">of {{ nAll }} units · holds release if unpaid</span></div></div>
+</div>
+
+<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+<div style="display:flex;gap:4px;padding:4px;background:#E2E8F0;border-radius:10px">
+<sc-for list="{{ floors }}" as="fl" hint-placeholder-count="2"><button type="button" onClick="{{ fl.pick }}" style="{{ fl.style }}">{{ fl.label }}</button></sc-for></div>
+<select class="input" style="width:160px;height:40px" aria-label="Unit type" value="{{ type }}" onChange="{{ setType }}"><option>All types</option><option>Stall</option><option>Kiosk</option><option>Shop</option></select>
+<label class="check"><input type="checkbox" checked="{{ onlyOpen }}" onChange="{{ toggleOpen }}">Show only units I can apply for</label>
+</div>
+
+<div style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px;align-items:start">
+<section class="card card-b" style="display:flex;flex-direction:column;gap:14px"><div style="display:flex;justify-content:space-between;align-items:center"><h2>{{ floorName }} plan</h2><span class="small muted">Select a unit</span></div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:14px;border-radius:14px;background:#F1F5F9;border:1px solid #E2E8F0">
+<sc-for list="{{ cells }}" as="u" hint-placeholder-count="8">
+<button type="button" onClick="{{ u.pick }}" style="{{ u.style }}" aria-label="{{ u.aria }}"><span style="font-size:20px;font-weight:700">{{ u.code }}</span><span style="font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase">{{ u.statusText }}</span><span style="font-size:12px">{{ u.size }}</span></button>
+</sc-for>
+</div>
+<sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><p class="small muted">No units match your filters on this floor.</p></sc-if>
+<div style="display:flex;justify-content:space-between" class="small muted"><span>Entrance ↓</span><span>Food court · East wing · Lobby</span></div>
+</section>
+
+<section class="card" style="overflow:hidden">
+<div style="background:{{ sel.band }};color:{{ sel.fg }};padding:22px;display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden"><span class="orb" style="position:absolute;width:200px;height:200px;border-radius:50%;right:-60px;top:-80px;background:rgba(255,255,255,.1)"></span>
+<span style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase">{{ sel.statusText }}</span><span style="font-size:36px;font-weight:700;line-height:1">Unit {{ sel.code }}</span><span style="font-size:14px">{{ sel.typeText }} · Floor {{ sel.floor }} · {{ sel.loc }}</span></div>
+<div class="card-b" style="display:flex;flex-direction:column;gap:14px">
+<div data-picture-slot style="width:100%;aspect-ratio:16 / 9;border-radius:10px;background:#E2E8F0;display:flex;align-items:center;justify-content:center;font-size:12px;color:#64748B">Unit photo</div>
+<dl class="kv"><dt>Size</dt><dd>{{ sel.size }}</dd><dt>Monthly rent</dt><dd>{{ sel.rent }}</dd><dt>Deposit</dt><dd>{{ sel.deposit }}</dd><dt>Utilities</dt><dd>Water and power, billed monthly</dd><dt>Availability</dt><dd>{{ sel.avail }}</dd></dl>
+<sc-if value="{{ sel.canApply }}" hint-placeholder-val="{{ true }}"><a class="btn btn-primary btn-block" href="HF-Apply.dc.html">Apply for Unit {{ sel.code }}</a></sc-if>
+<sc-if value="{{ sel.isRes }}" hint-placeholder-val="{{ false }}"><div class="alert a-info"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>On hold for another applicant</b>If they don't pay the reservation fee by {{ sel.availDate }}, this unit opens again. Check back then, or apply now for another unit.</div></div></sc-if>
+<sc-if value="{{ sel.isOcc }}" hint-placeholder-val="{{ false }}"><div class="alert a-info"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div>This unit is rented. You can still apply and choose another unit, or check back after {{ sel.availDate }}.</div></div></sc-if>
+<span class="small muted">Rents are set by the property office and may change. Applying does not reserve a unit until you are verified and the lease is signed.</span>
+</div></section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { floor: 1, sel: '106', type: 'All types', onlyOpen: false }; }
+  units() {
+    return [
+      { code: '101', floor: 1, size: 30, rent: 15000, type: 'Stall', loc: 'East wing', ends: '2026-12-31' },
+      { code: '102', floor: 1, size: 24, rent: 12000, type: 'Stall', loc: 'East wing', ends: '2027-11-30' },
+      { code: '103', floor: 1, size: 24, rent: 15000, type: 'Stall', loc: 'Near entrance', ends: '2027-11-30' },
+      { code: '104', floor: 1, size: 24, rent: 15000, type: 'Stall', loc: 'Near entrance', ends: '2027-08-31' },
+      { code: '105', floor: 1, size: 28, rent: 14000, type: 'Stall', loc: 'Food court', ends: '2027-02-14' },
+      { code: '106', floor: 1, size: 20, rent: 10000, type: 'Kiosk', loc: 'Lobby', ends: '' },
+      { code: '107', floor: 1, size: 20, rent: 10000, type: 'Kiosk', loc: 'Lobby', ends: '', hold: '2026-12-12T18:00:00+08:00' },
+      { code: '108', floor: 1, size: 32, rent: 12000, type: 'Shop', loc: 'West wing', ends: '2027-01-31' },
+      { code: '201', floor: 2, size: 40, rent: 18000, type: 'Shop', loc: 'Second floor', ends: '' },
+      { code: '202', floor: 2, size: 40, rent: 18000, type: 'Shop', loc: 'Second floor', ends: '' }
+    ];
+  }
+  componentDidMount() { this._tick = setInterval(() => this.forceUpdate(), 30000); }
+  componentWillUnmount() { clearInterval(this._tick); if (this.t) clearTimeout(this.t); if (this.t2) clearTimeout(this.t2); }
+  _now() { return new Date(); }
+  _ymd(d) { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Manila', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d || this._now()); }
+  _dn(ymd) { const p = ymd.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000; }
+  _days(from, to) { return this._dn(to || this._ymd()) - this._dn(from); }
+  _pl(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+  _fmt(d, o) { return new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: 'Asia/Manila' }, o)).format(d); }
+  _late(due) { const n = this._days(due); return n > 0 ? this._pl(n, 'day') : (n === 0 ? 'due today' : 'not yet due'); }
+  _lateN(due) { return Math.max(0, this._days(due)); }
+  _lateCls(due) { const n = this._days(due); return n > 15 ? 'b-red' : (n > 0 ? 'b-orange' : 'b-gray'); }
+  _ago(iso) {
+    const d = new Date(iso), m = Math.floor((this._now() - d) / 60000);
+    if (m < 1) return 'just now';
+    if (m < 60) return m + ' min ago';
+    const days = this._days(this._ymd(d));
+    if (days === 0) return Math.floor(m / 60) + ' h ago';
+    if (days === 1) return 'Yesterday';
+    if (days < 7) return days + ' days ago';
+    return this._fmt(d, { month: 'short', day: 'numeric' });
+  }
+  _stamp(iso) {
+    const d = new Date(iso), n = this._days(this._ymd(d)), t = this._fmt(d, { hour: 'numeric', minute: '2-digit' });
+    return (n === 0 ? 'Today ' : n === 1 ? 'Yesterday ' : this._fmt(d, { month: 'short', day: 'numeric' }) + ', ') + t;
+  }
+  _left(ymd) { const n = -this._days(ymd); return n > 1 ? 'in ' + n + ' days' : n === 1 ? 'tomorrow' : n === 0 ? 'today' : this._pl(-n, 'day') + ' ago'; }
+  _ends(ymd) { const n = -this._days(ymd); return n > 0 ? 'Ends in ' + this._pl(n, 'day') : n === 0 ? 'Ends today' : 'Ended ' + this._pl(-n, 'day') + ' ago'; }
+  _endsCls(ymd) { const n = -this._days(ymd); return n <= 0 ? 'b-gray' : n <= 30 ? 'b-orange' : 'b-yellow'; }
+  _exp(ymd) { const n = -this._days(ymd); return n > 0 ? 'Expiring in ' + this._pl(n, 'day') : n === 0 ? 'Expires today' : 'Expired ' + this._pl(-n, 'day') + ' ago'; }
+  _waiting(ymd) { const n = this._days(ymd); return n <= 0 ? 'Submitted today' : 'Waiting ' + this._pl(n, 'day'); }
+  _cd(iso) { const ms = new Date(iso) - this._now(); if (ms <= 0) return ''; const m = Math.floor(ms / 60000), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mm = m % 60; return (d ? d + 'd ' : '') + (d || h ? h + 'h ' : '') + mm + 'm'; }
+  _past(iso) { return this._now() >= new Date(iso); }
+  _today() { return this._fmt(this._now(), { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }); }
+  _todayShort() { return this._fmt(this._now(), { month: 'short', day: 'numeric', year: 'numeric' }); }
+  _dayShort() { return this._fmt(this._now(), { weekday: 'short', month: 'short', day: 'numeric' }); }
+  _live() {
+    return {
+      today: this._today(), todayShort: this._todayShort(), dayShort: this._dayShort()
+    };
+  }
+  renderVals() {
+    const s = this.state, peso = (n) => '₱' + n.toLocaleString('en-PH');
+    const all = this.units().map((u) => {
+      if (u.hold && !this._past(u.hold)) return Object.assign({ st: 'res', until: this._stamp(u.hold) + ' (' + this._cd(u.hold) + ' left)' }, u);
+      if (!u.ends) return Object.assign({ st: 'open' }, u);
+      const left = -this._days(u.ends);
+      const free = new Date(Date.UTC(+u.ends.slice(0, 4), +u.ends.slice(5, 7) - 1, +u.ends.slice(8, 10) + 1));
+      return Object.assign({ st: left < 0 ? 'open' : (left <= 60 ? 'soon' : 'occ'), until: this._fmt(free, { month: 'short', day: 'numeric', year: 'numeric' }) + ' (' + this._left(this._ymd(free)) + ')' }, u);
+    });
+    const look = { res: ['Reserved', '#2563EB', '#FFFFFF'], open: ['Available', '#15803D', '#FFFFFF'], soon: ['Available soon', '#FBBF24', '#1E293B'], occ: ['Occupied', '#94A3B8', '#0F172A'] };
+    const vis = all.filter((u) => u.floor === s.floor && (s.type === 'All types' || u.type === s.type) && (!s.onlyOpen || u.st !== 'occ'));
+    const cells = vis.map((u) => { const L = look[u.st], on = u.code === s.sel; return { code: u.code, size: u.size + ' m²', statusText: L[0], aria: 'Unit ' + u.code + ', ' + L[0],
+      pick: () => this.setState({ sel: u.code }),
+      style: 'display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:96px;padding:12px;border-radius:12px;cursor:pointer;font-family:Inter,sans-serif;text-align:left;background:' + L[1] + ';color:' + L[2] + ';border:3px solid ' + (on ? '#1E3A8A' : 'transparent') + ';box-shadow:' + (on ? '0 0 0 3px #fff inset' : 'none') }; });
+    const u = all.find((x) => x.code === s.sel) || all[0], L = look[u.st];
+    const floors = [1, 2].map((f) => ({ label: 'Floor ' + f, pick: () => this.setState({ floor: f }), style: 'border:0;padding:8px 16px;border-radius:8px;font:600 14px Inter,sans-serif;cursor:pointer;background:' + (s.floor === f ? '#fff' : 'transparent') + ';color:' + (s.floor === f ? '#1D4ED8' : '#475569') }));
+    return {
+      t: this._live(),
+      nAvail: all.filter((x) => x.st === 'open').length, nSoon: all.filter((x) => x.st === 'soon').length, nOcc: all.filter((x) => x.st === 'occ' || x.st === 'soon').length, nRes: all.filter((x) => x.st === 'res').length, nAll: all.length,
+      floors, floorName: 'Floor ' + s.floor, cells, empty: cells.length === 0,
+      type: s.type, setType: (ev) => this.setState({ type: ev.target.value }),
+      onlyOpen: s.onlyOpen, toggleOpen: () => this.setState({ onlyOpen: !this.state.onlyOpen }),
+      sel: { code: u.code, floor: u.floor, loc: u.loc, typeText: u.type, size: u.size + ' m²', rent: peso(u.rent) + ' / month', deposit: peso(u.rent * 2) + ' (2 months)',
+        statusText: L[0], band: L[1], fg: L[2], avail: u.st === 'open' ? 'Now' : (u.st === 'res' ? 'Held until ' + u.until : 'From ' + u.until), availDate: u.until || '', canApply: u.st === 'open' || u.st === 'soon', isOcc: u.st === 'occ', isRes: u.st === 'res' }
+    };
+  }
+}
+</script>
+</body>
+</html>

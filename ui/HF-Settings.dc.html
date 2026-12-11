@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RentTrack — System settings</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="rt.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2563EB}a:hover{color:#1D4ED8}
+</style>
+</helmet>
+<div class="app" style="min-height:1100px">
+<aside class="side" aria-label="Main navigation">
+<div class="brand"><div class="logo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-4h4v4"/></svg></div>Rent<span>Track</span></div>
+<nav class="nav compact"><div class="nav-label">Main menu</div>
+<a href="Admin-Dashboard.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Dashboard</a>
+<a href="Space-Allocation.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Space Allocation</a>
+<a href="HF-Vendors.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-4h4v4"/></svg>Tenants &amp; Vendors</a>
+<a href="HF-Leases.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Leases</a>
+<a href="HF-Rent-Dues.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Rent &amp; Dues</a>
+<a href="HF-Payments.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Payments</a>
+<a href="Ledger-Billing.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 17V7h3a3 3 0 0 1 0 6h-3M8 9.5h8M8 11.5h8"/></svg>Ledger</a>
+<a href="Compliance-Review.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/></svg>Compliance<span class="cnt">5</span></a>
+<a href="HF-Reports.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>Reports</a>
+<div class="nav-label">Administration</div>
+<a href="Users-Audit.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Users &amp; Audit</a>
+<a class="on" href="HF-Settings.dc.html" aria-current="page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Settings</a>
+</nav>
+<div class="side-foot"><div class="nav compact"><a href="HF-Profile.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>My Profile</a><a href="Login.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>Log out</a></div></div>
+</aside>
+<div class="main">
+<header class="top"><span class="muted">Wednesday, December 2, 2026</span>
+<div class="top-r"><a class="iconbtn" href="HF-Notifications.dc.html" aria-label="Notifications"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><span class="pip"></span></a><button class="who" type="button"><span class="avatar">AR</span><span><b>A. Reyes</b><small>System Administrator</small></span></button></div></header>
+<div class="content">
+<div class="ph"><div><h1>System Settings</h1><p>Only System Administrators can open this page. Every change is written to the audit log.</p></div><button class="btn btn-primary" type="button">Save changes</button></div>
+<div style="display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap">
+<nav class="setnav card" style="padding:8px" aria-label="Settings sections"><a href="#">General</a><a href="#">Billing</a><a class="on" href="#">Security</a><a href="#">Notifications</a><a href="#">Backups</a></nav>
+<div style="flex:1;min-width:480px;display:flex;flex-direction:column;gap:20px">
+<div class="alert a-error" role="alert"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg><div><b>1 setting is out of range</b>Changes weren't saved.</div></div>
+<section class="card"><div class="card-h"><h2>Login &amp; rate limits</h2></div><div class="card-b" style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+<div class="field"><label for="s1">Max failed login attempts<span class="req">*</span></label><input id="s1" class="input" value="5"><span class="help">Allowed: 3–10</span></div>
+<div class="field"><label for="s2">Lockout duration (minutes)<span class="req">*</span></label><input id="s2" class="input" value="15"><span class="help">Allowed: 5–60</span></div>
+<div class="field"><label for="s3">API requests per user / minute<span class="req">*</span></label><input id="s3" class="input" value="100"></div>
+<div class="field"><label for="s4">Permit uploads per vendor / hour<span class="req">*</span></label><input id="s4" class="input" value="10"></div>
+</div></section>
+<section class="card"><div class="card-h"><h2>Sessions &amp; passwords</h2></div><div class="card-b" style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+<div class="field"><label for="s5">Idle timeout (minutes)<span class="req">*</span></label><input id="s5" class="input is-err" value="240" aria-invalid="true"><span class="err"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>Must be between 5 and 60 minutes.</span></div>
+<div class="field"><label for="s6">Password minimum length<span class="req">*</span></label><input id="s6" class="input" value="10"><span class="help">Allowed: 8–64</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;grid-column:span 2"><div><b style="color:#1E293B">Require symbol in passwords</b><p class="small muted">Applies at the next password change.</p></div><span class="toggle" role="img" aria-label="On"></span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;grid-column:span 2"><div><b style="color:#1E293B">Log out all users now</b><p class="small muted">Revokes every active session, including yours.</p></div><button class="btn btn-secondary btn-sm" type="button" style="color:#B91C1C">Revoke all sessions</button></div>
+</div></section>
+<div class="alert a-info"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/></svg><div><b>You'll be asked for your password</b>Saving security settings requires re-entering your password.</div></div>
+</div></div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RentTrack — Staff and vendor views side by side</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="rt.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2563EB}a:hover{color:#1D4ED8}
+.dt{width:100%;border-collapse:separate;border-spacing:0;overflow:clip}
+.dt thead th{text-align:left;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#64748B;padding:12px 16px;background:#F8FAFC;border-bottom:1px solid #E2E8F0;white-space:nowrap}
+.dt tbody td,.dt tbody th{padding:13px 16px;border-bottom:1px solid #F1F5F9;font-size:14px;color:#475569;vertical-align:middle;text-align:left;font-weight:400}
+.dt tbody tr:last-child td,.dt tbody tr:last-child th{border-bottom:0}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid #E2E8F0;border-radius:8px;background:#fff;font-size:13px;color:#334155;cursor:pointer}
+.chk input{width:16px;height:16px;margin-top:1px;accent-color:#16A34A;flex:none}
+.chk b{display:block;color:#1E293B;font-size:13px}
+.lvl{display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:10px;border:1px solid #E2E8F0;background:#fff;font-size:12px;color:#64748B;flex:1;min-width:150px}
+.lvl b{font-size:13px;color:#1E293B}
+.sec-t{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#64748B}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(132px,auto);gap:14px}
+.bt{position:relative;overflow:hidden;border-radius:18px;padding:20px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;color:#fff;text-decoration:none}
+.bt:hover{text-decoration:none;filter:brightness(1.04)}
+.bt .lb{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.bt .big{font-size:46px;font-weight:700;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.bt .mid{font-size:32px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.bt .sub{font-size:13px;line-height:1.4}
+.bt .chip{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600}
+.bt .orb{position:absolute;border-radius:50%;pointer-events:none}
+.bt .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:relative}
+.bt .ico-w{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.span2{grid-column:span 2}.rows2{grid-row:span 2}
+.spark{display:flex;align-items:flex-end;gap:6px;height:64px;position:relative}
+.spark i{display:block;flex:1;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.32)}
+.spark i.hi{background:#fff}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:18px;overflow:hidden}
+.ladder>div{padding:18px 20px;display:flex;flex-direction:column;gap:6px;position:relative}
+.ladder .n{font-size:34px;font-weight:700;line-height:1}
+.ladder b{font-size:15px}
+.ladder span{font-size:12.5px;line-height:1.45}
+@media (max-width:900px){.bento,.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+</style>
+</helmet>
+<div style="width:1440px;min-height:4700px;box-sizing:border-box;padding:64px 80px;background:#F8FAFC;display:flex;flex-direction:column;gap:18px;font-family:Inter,system-ui,sans-serif">
+<header style="display:flex;flex-direction:column;gap:10px;margin-bottom:10px"><span class="sec-t">Hi-fi · cross-check</span><h1 style="font-size:36px">What staff see, and what the vendor sees</h1><p class="muted" style="max-width:900px">Every status change, shown from both sides at the same moment. Staff always see the reason and who acted. Vendors see what happened, what they can still do, and the next step. Bans and banned matches are never named to the vendor or applicant.</p>
+<div style="display:grid;grid-template-columns:260px minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:12px"><span class="sec-t">Event</span><span class="sec-t" style="color:#1D4ED8">Staff side</span><span class="sec-t" style="color:#15803D">Vendor or applicant side</span></div></header>
+<div style="display:flex;align-items:center;gap:12px;margin-top:8px"><span style="width:14px;height:14px;border-radius:4px;background:#1E3A8A"></span><h2 style="font-size:22px">Joining</h2></div><div style="display:grid;grid-template-columns:260px minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch">
+<div style="background:#1E3A8A;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;color:#FFFFFF"><span style="font-size:12px;font-weight:700;letter-spacing:.08em;opacity:.9">01</span><b style="font-size:16px;line-height:1.3">Application submitted</b><span style="font-size:12.5px;line-height:1.45;opacity:.95">Automatic checks run on submit: field rules, document reading, registry check.</span></div>
+<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#F8FAFC;border-bottom:1px solid #E2E8F0"><span class="sec-t" style="color:#1D4ED8">Staff · Compliance Officer</span><span class="badge b-yellow" style="height:22px;font-size:10px">Pending Verification</span></div>
+<div style="padding:14px;display:flex;flex-direction:column;gap:8px"><b style="color:#1E293B;font-size:14px">APP-2026-0147 · Kusina ni Rosa</b><span style="font-size:13px;line-height:1.5;color:#475569">New in the Applications queue. Registry check: <b>New · no match</b>. Waiting {{ t.w0 }}.</span><button class="btn btn-secondary btn-sm" type="button" style="align-self:flex-start">Review</button></div></div>
+<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#F8FAFC;border-bottom:1px solid #E2E8F0"><span class="sec-t" style="color:#15803D">Applicant · Track my application</span><span class="badge b-yellow" style="height:22px;font-size:10px">In review</span></div>
+<div style="padding:14px;display:flex;flex-direction:column;gap:8px"><b style="color:#1E293B;font-size:14px">Application submitted</b><span style="font-size:13px;line-height:1.5;color:#475569">Reference APP-2026-0147. Staff usually decide in 1 to 3 working days. No action needed.</span></div></div>
+</div><div style="display:grid;grid-template-columns:260px minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch">
+<div style="background:#1E3A8A;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;color:#FFFFFF"><span style="font-size:12px;font-weight:700;letter-spacing:.08em;opacity:.9">02</span><b style="font-size:16px;line-height:1.3">Already registered</b><span style="font-size:12.5px;line-height:1.45;opacity:.95">One registration per business, TIN, ID number and DTI/SEC/CDA number.</span></div>
+<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#F8FAFC;border-bottom:1px solid #E2E8F0"><span class="sec-t" style="color:#1D4ED8">Staff · Applications</span><span class="badge b-orange" style="height:22px;font-size:10px">Already registered</span></div>
+<div style="padding:14px;display:flex;flex-direction:column;gap:8px"><b style="color:#1E293B;font-size:14px">Walk-in entry blocked</b><span style="font-size:13px;line-height:1.5;color:#475569">TIN 100-200-304-000 belongs to <b>John's Coffee · V-104</b> (Registered). Staff are offered "Open V-104" instead of a new record.</span><button class="btn btn-secondary btn-sm" type="button" style="align-self:flex-start">Open V-104</button></div></div>
+<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#F8FAFC;border-bottom:1px solid #E2E8F0"><span class="sec-t" style="color:#15803D">Applicant · Apply form</span><span class="badge b-red" style="height:22px;font-size:10px">Field error</span></div>
+<div style="padding:14px;display:flex;flex-direction:column;gap:8px"><b style="color:#1E293B;font-size:14px">TIN field, step 2</b><span style="font-size:13px;line-height:1.5;color:#475569">"This TIN is already registered to a vendor account. Log in instead, or visit the property office if you think this is a mistake." Continue stays locked.</span></div></div>
+</div><div style="display:grid;grid-template-columns:260px minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch">
+<div style="background:#1E3A8A;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;color:#FFFFFF"><span style="font-size:12px;font-weight:700;letter-spacing:.08em;opacity:.9">03</span><b style="font-size:16px;line-height:1.3">Matches a banned vendor</b><span style="font-size:12.5px;line-height:1.45;opacity:.95">Exact match on TIN, ID number or registration number with a banned record.</span></div>
+<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#F8FAFC;border-bottom:1px solid #E2E8F0"><span class="sec-t" style="color:#1D4ED8">Staff · Applications</span><span class="badge b-red" style="height:22px;font-size:10px">Banned · V-066</span></div>
+<div style="padding:14px;display:flex;flex-direction:column;gap:8px"><b style="color:#1E293B;font-size:14px">APP-2026-0145 blocked</b><span style="font-size:13px;line-height:1.5;color:#475569">Matched V-066 (terminated Mar 14) on TIN and ID number. Only the System Administrator can override, with a reason.</span><button class="btn btn-secondary btn-sm" type="button" style="align-self:flex-start">Review match</button></div></div>
+<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#F8FAFC;border-bottom:1px solid #E2E8F0"><span class="sec-t" style="color:#15803D">Applicant · Apply form</span><span class="badge b-gray" style="height:22px;font-size:10px">Can't continue</span></div>
+<div style="padding:14px;display:flex;flex-direction:column;gap:8px"><b style="color:#1E293B;font-size:14px">We can't continue online</b><span style="font-size:13px;line-height:1.5;color:#475569">"Please visit the property office with your valid ID to complete your application." The word banned and the reason are never shown.</span></div></div>
+</div><div style="display:grid;grid-template-columns:260px minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch">
+<div style="background:#1E3A8A;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;color:#FFFFFF"><span style="font-size:12px;font-weight:700;letter-spacing:.08em;opacity:.9">04</span><b style="font-size:16px;line-height:1.3">Documents sent back</b><span style="font-size:12.5px;line-height:1.45;opacity:.95">Per-document decisions with preset reasons.</span></div>
+<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#F8FAFC;border-bottom:1px solid #E2E8F0"><span class="sec-t" style="color:#1D4ED8">Staff · Application review</span><span class="badge b-orange" style="height:22px;font-size:10px">More Info Needed</span></div>
+<div style="padding:14px;display:flex;flex-direction:column;gap:8px"><b style="color:#1E293B;font-size:14px">Sent back · 1 document</b><span style="font-size:13px;line-height:1.5;color:#475569">Sanitary permit: Photo is blurry or too dark; Part of the document is cut off. 6 other documents stay accepted.</span></div></div>
+<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#F8FAFC;border-bottom:1px solid #E2E8F0"><span class="sec-t" style="color:#15803D">Applicant · Track my application</span><span class="badge b-red" style="height:22px;font-size:10px">Action needed</span></div>
+<div style="padding:14px;display:flex;flex-direction:column;gap:8px"><b style="color:#1E293B;font-size:14px">1 document to fix</b><span style="font-size:13px;line-height:1.5;color:#475569">Sanitary permit · reasons listed word for word with the staff note. Upload a new file, then Resubmit unlocks.</span><button class="btn btn-primary btn-sm" type="button" style="align-self:flex-start">Upload a new file</button></div></div>
+</div><div style="display:grid;grid-template-columns:260px minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch">
+<div style="background:#1E3A8A;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;color:#FFFFFF"><span style="font-size:12px;font-weight:700;letter-spacing:.08em;opacity:.9">05</span><b style="font-size:16px;line-height:1.3">Verified</b><span style="font-size:12.5px;line-height:1.45;opacity:.95">Creates the vendor record and the Registered label.</span></div>
+<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#F8FAFC;border-bottom:1px solid #E2E8F0"><span class="sec-t" style="color:#1D4ED8">Staff · Application review</span><span class="badge b-green" style="height:22px;font-size:10px">Verified</span></div>
+<div style="padding:14px;display:flex;flex-direction:column;gap:8px"><b style="color:#1E293B;font-size:14px">Vendor V-103 created</b><span style="font-size:13px;line-height:1.5;color:#475569">Label on the record changes to <b>Registered · V-103</b>. Leasing is notified that a verified vendor can be given a unit.</span></div></div>
+<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#F8FAFC;border-bottom:1px solid #E2E8F0"><span class="sec-t" style="color:#15803D">Vendor · Track my application</span><span class="badge b-green" style="height:22px;font-size:10px">Verified</span></div>
+<div style="padding:14px;display:flex;flex-direction:column;gap:8px"><b style="color:#1E293B;font-size:14px">You're verified</b><span style="font-size:13px;line-height:1.5;color:#475569">Your vendor ID is V-103 and your login is now a vendor account. The leasing office will contact you about your unit.</span><button class="btn btn-primary btn-sm" type="button" style="align-self:flex-start">Go to vendor portal</button></div></div>
+</div><div style="display:grid;grid-template-columns:260px minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch">
+<div style="background:#1E3A8A;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;color:#FFFFFF"><span style="font-size:12px;font-weight:700;letter-spacing:.08em;opacity:.9">06</span><b style="font-size:16px;line-height:1.3">Application rejected</b><span style="font-size:12.5px;line-height:1.45;opacity:.95">Used only when fixing documents won't help.</span></div>
+<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#F8FAFC;border-bottom:1px solid #E2E8F0"><span class="sec-t" style="color:#1D4ED8">Staff · Application review</span><span class="badge b-gray" style="height:22px;font-size:10px">Rejected</span></div>
+<div style="padding:14px;display:flex;flex-direction:column;gap:8px"><b style="color:#1E293B;font-size:14px">Identity could not be confirmed</b><span style="font-size:13px;line-height:1.5;color:#475569">Reason and note saved. Documents deleted after 90 days. Registry label: <b>Rejected · may reapply</b>.</span></div></div>
+<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#F8FAFC;border-bottom:1px solid #E2E8F0"><span class="sec-t" style="color:#15803D">Applicant · Track my application</span><span class="badge b-gray" style="height:22px;font-size:10px">Not approved</span></div>
+<div style="padding:14px;display:flex;flex-direction:column;gap:8px"><b style="color:#1E293B;font-size:14px">Identity could not be confirmed</b><span style="font-size:13px;line-height:1.5;color:#475569">Reason and staff note shown. "You can apply again." Login, email and mobile are kept.</span><button class="btn btn-secondary btn-sm" type="button" style="align-self:flex-start">Start a new application</button></div></div>
+</div><div style="display:flex;align-items:center;gap:12px;margin-top:8px"><span style="width:14px;height:14px;border-radius:4px;background:#0F766E"></span><h2 style="font-size:22px">Permits</h2></div><div style="display:grid;grid-template-columns:260px minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch">
+<div style="background:#0F766E;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;color:#FFFFFF"><span style="font-size:12px;font-weight:700;letter-spacing:.08em;opacity:.9">07</span><b style="font-size:16px;line-height:1.3">Permit approved</b><span style="font-size:12.5px;line-height:1.45;opacity:.95">Approve works only when the 8-point checklist is complete.</span></div>
+<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#F8FAFC;border-bottom:1px solid #E2E8F0"><span class="sec-t" style="color:#1D4ED8">Staff · Compliance Review</span><span class="badge b-green" style="height:22px;font-size:10px">Approved</span></div>
+<div style="padding:14px;display:flex;flex-direction:column;gap:8px"><b style="color:#1E293B;font-size:14px">NC-BP-DEMO-8812 · 8 of 8 checks</b><span style="font-size:13px;line-height:1.5;color:#475569">Owner and business on the permit match the verified ID and registration. Expiry Dec 31, 2027 saved.</span></div></div>
+<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#F8FAFC;border-bottom:1px solid #E2E8F0"><span class="sec-t" style="color:#15803D">Vendor · Permit Compliance</span><span class="badge b-green" style="height:22px;font-size:10px">Approved</span></div>
+<div style="padding:14px;display:flex;flex-direction:column;gap:8px"><b style="color:#1E293B;font-size:14px">Your permit is approved</b><span style="font-size:13px;line-height:1.5;color:#475569">Valid until Dec 31, 2027. You'll be reminded 30, 7 and 1 days before it expires.</span></div></div>
+</div><div style="display:grid;grid-template-columns:260px minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch">
+<div style="background:#0F766E;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;color:#FFFFFF"><span style="font-size:12px;font-weight:700;letter-spacing:.08em;opacity:.9">08</span><b style="font-size:16px;line-height:1.3">Permit rejected (wrong owner)</b><span style="font-size:12.5px;line-height:1.45;opacity:.95">Permits are accepted only if issued to the verified owner and registered business.</span></div>
+<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#F8FAFC;border-bottom:1px solid #E2E8F0"><span class="sec-t" style="color:#1D4ED8">Staff · Compliance Review</span><span class="badge b-red" style="height:22px;font-size:10px">Rejected</span></div>
+<div style="padding:14px;display:flex;flex-direction:column;gap:8px"><b style="color:#1E293B;font-size:14px">Check 3 failed: Right business</b><span style="font-size:13px;line-height:1.5;color:#475569">Permit is issued to "Rosa's Eatery / Rosario Cruz". Account owner is Rosa M. Santos for Kusina ni Rosa.</span></div></div>
+<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#F8FAFC;border-bottom:1px solid #E2E8F0"><span class="sec-t" style="color:#15803D">Vendor · Permit Compliance</span><span class="badge b-red" style="height:22px;font-size:10px">Rejected</span></div>
+<div style="padding:14px;display:flex;flex-direction:column;gap:8px"><b style="color:#1E293B;font-size:14px">Permit not accepted</b><span style="font-size:13px;line-height:1.5;color:#475569">"We only accept a permit issued to your verified business and owner: <b>Kusina ni Rosa · Rosa M. Santos</b>. Upload the permit in that name."</span><button class="btn btn-primary btn-sm" type="button" style="align-self:flex-start">Upload again</button></div></div>
+</div><div style="display:grid;grid-template-columns:260px minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch">
+<div style="background:#0F766E;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;color:#FFFFFF"><span style="font-size:12px;font-weight:700;letter-spacing:.08em;opacity:.9">09</span><b style="font-size:16px;line-height:1.3">Permit expiring, then expired</b><span style="font-size:12.5px;line-height:1.45;opacity:.95">Live countdown; violation after 7 days expired.</span></div>
+<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#F8FAFC;border-bottom:1px solid #E2E8F0"><span class="sec-t" style="color:#1D4ED8">Staff · Compliance dashboard</span><span class="badge b-orange" style="height:22px;font-size:10px">{{ t.expS }}</span></div>
+<div style="padding:14px;display:flex;flex-direction:column;gap:8px"><b style="color:#1E293B;font-size:14px">Print Hub · V-852</b><span style="font-size:13px;line-height:1.5;color:#475569">Shown in Expiring list and expiry calendar. When it passes: auto-flagged Expired by the 2:00 AM job.</span></div></div>
+<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#F8FAFC;border-bottom:1px solid #E2E8F0"><span class="sec-t" style="color:#15803D">Vendor · Dashboard banner</span><span class="badge b-orange" style="height:22px;font-size:10px">{{ t.expS }}</span></div>
+<div style="padding:14px;display:flex;flex-direction:column;gap:8px"><b style="color:#1E293B;font-size:14px">Renew your permit</b><span style="font-size:13px;line-height:1.5;color:#475569">Yellow banner with Upload. After expiry: "Your permit expired. Upload a renewal within 7 days to avoid a violation."</span><button class="btn btn-primary btn-sm" type="button" style="align-self:flex-start">Upload renewal</button></div></div>
+</div><div style="display:flex;align-items:center;gap:12px;margin-top:8px"><span style="width:14px;height:14px;border-radius:4px;background:#B91C1C"></span><h2 style="font-size:22px">Payments and standing</h2></div><div style="display:grid;grid-template-columns:260px minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch">
+<div style="background:#B91C1C;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;color:#FFFFFF"><span style="font-size:12px;font-weight:700;letter-spacing:.08em;opacity:.9">10</span><b style="font-size:16px;line-height:1.3">Late payment · violation 1</b><span style="font-size:12.5px;line-height:1.45;opacity:.95">Penalty and warning are automatic.</span></div>
+<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#F8FAFC;border-bottom:1px solid #E2E8F0"><span class="sec-t" style="color:#1D4ED8">Staff · Violations</span><span class="badge b-yellow" style="height:22px;font-size:10px">Warning</span></div>
+<div style="padding:14px;display:flex;flex-direction:column;gap:8px"><b style="color:#1E293B;font-size:14px">Kusina ni Rosa · 1 of 4</b><span style="font-size:13px;line-height:1.5;color:#475569">Late payment recorded by System. 3% penalty ₱450.00 posted. Written warning sent.</span></div></div>
+<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#F8FAFC;border-bottom:1px solid #E2E8F0"><span class="sec-t" style="color:#15803D">Vendor · Notifications and My Standing</span><span class="badge b-yellow" style="height:22px;font-size:10px">Warning</span></div>
+<div style="padding:14px;display:flex;flex-direction:column;gap:8px"><b style="color:#1E293B;font-size:14px">Late payment warning</b><span style="font-size:13px;line-height:1.5;color:#475569">December rent is {{ t.lateR }} late. A ₱450.00 penalty was added. You have 1 of 4 violations.</span><button class="btn btn-secondary btn-sm" type="button" style="align-self:flex-start">See my standing</button></div></div>
+</div><div style="display:grid;grid-template-columns:260px minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch">
+<div style="background:#B91C1C;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;color:#FFFFFF"><span style="font-size:12px;font-weight:700;letter-spacing:.08em;opacity:.9">11</span><b style="font-size:16px;line-height:1.3">Final warning · violation 2</b><span style="font-size:12.5px;line-height:1.45;opacity:.95">Vendor must acknowledge before using the portal.</span></div>
+<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#F8FAFC;border-bottom:1px solid #E2E8F0"><span class="sec-t" style="color:#1D4ED8">Staff · Violations</span><span class="badge b-orange" style="height:22px;font-size:10px">Final warning</span></div>
+<div style="padding:14px;display:flex;flex-direction:column;gap:8px"><b style="color:#1E293B;font-size:14px">Boutique 7 · 2 of 4</b><span style="font-size:13px;line-height:1.5;color:#475569">Acknowledged by vendor Dec 10, 10:21 AM. Time of acknowledgment is logged.</span></div></div>
+<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#F8FAFC;border-bottom:1px solid #E2E8F0"><span class="sec-t" style="color:#15803D">Vendor · Login</span><span class="badge b-orange" style="height:22px;font-size:10px">Final warning</span></div>
+<div style="padding:14px;display:flex;flex-direction:column;gap:8px"><b style="color:#1E293B;font-size:14px">Full-screen notice</b><span style="font-size:13px;line-height:1.5;color:#475569">"One more violation leads to suspension." The portal opens only after I acknowledge.</span><button class="btn btn-primary btn-sm" type="button" style="align-self:flex-start">I acknowledge</button></div></div>
+</div><div style="display:grid;grid-template-columns:260px minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch">
+<div style="background:#B91C1C;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;color:#FFFFFF"><span style="font-size:12px;font-weight:700;letter-spacing:.08em;opacity:.9">12</span><b style="font-size:16px;line-height:1.3">Suspension recommended · violation 3</b><span style="font-size:12.5px;line-height:1.45;opacity:.95">Nothing changes for the vendor until staff confirm.</span></div>
+<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#F8FAFC;border-bottom:1px solid #E2E8F0"><span class="sec-t" style="color:#1D4ED8">Staff · Violations</span><span class="badge b-red" style="height:22px;font-size:10px">Action needed</span></div>
+<div style="padding:14px;display:flex;flex-direction:column;gap:8px"><b style="color:#1E293B;font-size:14px">John's Coffee · 3 of 4</b><span style="font-size:13px;line-height:1.5;color:#475569">Red alert: Suspension recommended. Property Manager clicks Suspend vendor and gives a reason.</span><button class="btn btn-danger btn-sm" type="button" style="align-self:flex-start">Suspend vendor</button></div></div>
+<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#F8FAFC;border-bottom:1px solid #E2E8F0"><span class="sec-t" style="color:#15803D">Vendor · My Standing</span><span class="badge b-orange" style="height:22px;font-size:10px">Final warning</span></div>
+<div style="padding:14px;display:flex;flex-direction:column;gap:8px"><b style="color:#1E293B;font-size:14px">3 of 4 violations</b><span style="font-size:13px;line-height:1.5;color:#475569">The vendor sees the count and how to get back to good standing. The internal recommendation itself is not shown.</span></div></div>
+</div><div style="display:grid;grid-template-columns:260px minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch">
+<div style="background:#B91C1C;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;color:#FFFFFF"><span style="font-size:12px;font-weight:700;letter-spacing:.08em;opacity:.9">13</span><b style="font-size:16px;line-height:1.3">Suspended</b><span style="font-size:12.5px;line-height:1.45;opacity:.95">Limited access, not locked out.</span></div>
+<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#F8FAFC;border-bottom:1px solid #E2E8F0"><span class="sec-t" style="color:#1D4ED8">Staff · Vendor profile and Front desk</span><span class="badge b-red" style="height:22px;font-size:10px">Suspended</span></div>
+<div style="padding:14px;display:flex;flex-direction:column;gap:8px"><b style="color:#1E293B;font-size:14px">Suspended by M. Perez</b><span style="font-size:13px;line-height:1.5;color:#475569">Front Desk Vendor Lookup shows <b>Access: suspended</b>. Lift suspension appears once the balance is ₱0.00 or a permit is approved.</span></div></div>
+<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#F8FAFC;border-bottom:1px solid #E2E8F0"><span class="sec-t" style="color:#15803D">Vendor · Every page</span><span class="badge b-red" style="height:22px;font-size:10px">Suspended</span></div>
+<div style="padding:14px;display:flex;flex-direction:column;gap:8px"><b style="color:#1E293B;font-size:14px">Your account is suspended</b><span style="font-size:13px;line-height:1.5;color:#475569">Red banner on every page. You can view your ledger, upload payment proof and permits. Everything else is disabled. Reason is shown.</span></div></div>
+</div><div style="display:grid;grid-template-columns:260px minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch">
+<div style="background:#B91C1C;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;color:#FFFFFF"><span style="font-size:12px;font-weight:700;letter-spacing:.08em;opacity:.9">14</span><b style="font-size:16px;line-height:1.3">Suspension lifted</b><span style="font-size:12.5px;line-height:1.45;opacity:.95">Count does not reset.</span></div>
+<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#F8FAFC;border-bottom:1px solid #E2E8F0"><span class="sec-t" style="color:#1D4ED8">Staff · Violations</span><span class="badge b-green" style="height:22px;font-size:10px">Active</span></div>
+<div style="padding:14px;display:flex;flex-direction:column;gap:8px"><b style="color:#1E293B;font-size:14px">Lifted by M. Perez</b><span style="font-size:13px;line-height:1.5;color:#475569">Standing back to active. Violations stay 3 of 4 until they age out after 12 months.</span></div></div>
+<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#F8FAFC;border-bottom:1px solid #E2E8F0"><span class="sec-t" style="color:#15803D">Vendor · Notifications</span><span class="badge b-green" style="height:22px;font-size:10px">Active</span></div>
+<div style="padding:14px;display:flex;flex-direction:column;gap:8px"><b style="color:#1E293B;font-size:14px">Your suspension was lifted</b><span style="font-size:13px;line-height:1.5;color:#475569">Full access restored. One more violation within 12 months leads to termination.</span></div></div>
+</div><div style="display:grid;grid-template-columns:260px minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch">
+<div style="background:#B91C1C;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;color:#FFFFFF"><span style="font-size:12px;font-weight:700;letter-spacing:.08em;opacity:.9">15</span><b style="font-size:16px;line-height:1.3">Terminated and banned · violation 4 or 90 days unpaid</b><span style="font-size:12.5px;line-height:1.45;opacity:.95">System Administrator types TERMINATE.</span></div>
+<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#F8FAFC;border-bottom:1px solid #E2E8F0"><span class="sec-t" style="color:#1D4ED8">Staff · Violations and Tenants list</span><span class="badge b-gray" style="height:22px;font-size:10px">Banned</span></div>
+<div style="padding:14px;display:flex;flex-direction:column;gap:8px"><b style="color:#1E293B;font-size:14px">Old Kiosk · V-090</b><span style="font-size:13px;line-height:1.5;color:#475569">Lease ended, unit set to Available, login deactivated. Registry label <b>Banned</b>: TIN, ID and registration number blocked from new applications.</span></div></div>
+<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#F8FAFC;border-bottom:1px solid #E2E8F0"><span class="sec-t" style="color:#15803D">Vendor · Login page</span><span class="badge b-gray" style="height:22px;font-size:10px">No access</span></div>
+<div style="padding:14px;display:flex;flex-direction:column;gap:8px"><b style="color:#1E293B;font-size:14px">This account is no longer active</b><span style="font-size:13px;line-height:1.5;color:#475569">Shown at every login attempt. Contact the property office. The termination notice with the reason was sent once, by email and letter, on the day of termination.</span></div></div>
+</div><div style="display:grid;grid-template-columns:260px minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch">
+<div style="background:#B91C1C;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;color:#FFFFFF"><span style="font-size:12px;font-weight:700;letter-spacing:.08em;opacity:.9">16</span><b style="font-size:16px;line-height:1.3">Dispute filed</b><span style="font-size:12.5px;line-height:1.45;opacity:.95">Within 7 days of the violation.</span></div>
+<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#F8FAFC;border-bottom:1px solid #E2E8F0"><span class="sec-t" style="color:#1D4ED8">Staff · Violations</span><span class="badge b-blue" style="height:22px;font-size:10px">Under dispute</span></div>
+<div style="padding:14px;display:flex;flex-direction:column;gap:8px"><b style="color:#1E293B;font-size:14px">Boutique 7 · expired permit</b><span style="font-size:13px;line-height:1.5;color:#475569">Not counted while reviewed. {{ t.disp }}. Uphold or Remove, with a reason.</span><button class="btn btn-secondary btn-sm" type="button" style="align-self:flex-start">Decide</button></div></div>
+<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#F8FAFC;border-bottom:1px solid #E2E8F0"><span class="sec-t" style="color:#15803D">Vendor · My Standing</span><span class="badge b-blue" style="height:22px;font-size:10px">Under dispute</span></div>
+<div style="padding:14px;display:flex;flex-direction:column;gap:8px"><b style="color:#1E293B;font-size:14px">Dispute sent</b><span style="font-size:13px;line-height:1.5;color:#475569">Waiting for the Property Manager. This violation doesn't count toward suspension until decided.</span></div></div>
+</div><div style="display:flex;align-items:center;gap:12px;margin-top:8px"><span style="width:14px;height:14px;border-radius:4px;background:#334155"></span><h2 style="font-size:22px">Payment proofs and reservations</h2></div><div style="display:grid;grid-template-columns:260px minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch">
+<div style="background:#334155;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;color:#FFFFFF"><span style="font-size:12px;font-weight:700;letter-spacing:.08em;opacity:.9">17</span><b style="font-size:16px;line-height:1.3">Proof of payment accepted</b><span style="font-size:12.5px;line-height:1.45;opacity:.95">Posting updates the balance at once.</span></div>
+<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#F8FAFC;border-bottom:1px solid #E2E8F0"><span class="sec-t" style="color:#1D4ED8">Staff · Proofs and Reservations</span><span class="badge b-green" style="height:22px;font-size:10px">Accepted</span></div>
+<div style="padding:14px;display:flex;flex-direction:column;gap:8px"><b style="color:#1E293B;font-size:14px">OR-RS-1210 · ₱10,000.00</b><span style="font-size:13px;line-height:1.5;color:#475569">Posted to the ledger. Reservation for Unit 107 confirmed. Leasing notified to schedule signing.</span></div></div>
+<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#F8FAFC;border-bottom:1px solid #E2E8F0"><span class="sec-t" style="color:#15803D">Vendor · Payments and Proofs</span><span class="badge b-green" style="height:22px;font-size:10px">Accepted</span></div>
+<div style="padding:14px;display:flex;flex-direction:column;gap:8px"><b style="color:#1E293B;font-size:14px">Payment accepted</b><span style="font-size:13px;line-height:1.5;color:#475569">Balance ₱0.00. Unit 107 is yours. The leasing office will contact you to sign the lease.</span></div></div>
+</div><div style="display:grid;grid-template-columns:260px minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch">
+<div style="background:#334155;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;color:#FFFFFF"><span style="font-size:12px;font-weight:700;letter-spacing:.08em;opacity:.9">18</span><b style="font-size:16px;line-height:1.3">Proof rejected</b><span style="font-size:12.5px;line-height:1.45;opacity:.95">Preset reason; vendor can submit again.</span></div>
+<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#F8FAFC;border-bottom:1px solid #E2E8F0"><span class="sec-t" style="color:#1D4ED8">Staff · Proofs and Reservations</span><span class="badge b-gray" style="height:22px;font-size:10px">Rejected</span></div>
+<div style="padding:14px;display:flex;flex-direction:column;gap:8px"><b style="color:#1E293B;font-size:14px">OR-RS-1209 · ₱1,000.00</b><span style="font-size:13px;line-height:1.5;color:#475569">Reason: Amount doesn't match the receipt. Hold keeps its original deadline.</span></div></div>
+<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#F8FAFC;border-bottom:1px solid #E2E8F0"><span class="sec-t" style="color:#15803D">Vendor · Payments and Proofs</span><span class="badge b-red" style="height:22px;font-size:10px">Rejected</span></div>
+<div style="padding:14px;display:flex;flex-direction:column;gap:8px"><b style="color:#1E293B;font-size:14px">Amount doesn't match the receipt</b><span style="font-size:13px;line-height:1.5;color:#475569">"The receipt shows ₱1,000.00, but the reservation fee is ₱10,000.00." Countdown keeps running: {{ t.hold }}.</span><button class="btn btn-primary btn-sm" type="button" style="align-self:flex-start">Submit new proof</button></div></div>
+</div><div style="display:grid;grid-template-columns:260px minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch">
+<div style="background:#334155;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;color:#FFFFFF"><span style="font-size:12px;font-weight:700;letter-spacing:.08em;opacity:.9">19</span><b style="font-size:16px;line-height:1.3">Reservation lapsed</b><span style="font-size:12.5px;line-height:1.45;opacity:.95">No accepted proof by the deadline.</span></div>
+<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#F8FAFC;border-bottom:1px solid #E2E8F0"><span class="sec-t" style="color:#1D4ED8">Staff · Unit holds</span><span class="badge b-gray" style="height:22px;font-size:10px">Released</span></div>
+<div style="padding:14px;display:flex;flex-direction:column;gap:8px"><b style="color:#1E293B;font-size:14px">Unit 201 · Bicol Brew</b><span style="font-size:13px;line-height:1.5;color:#475569">Released {{ t.lapsed }}. Unit back to Available on the plan and in assignment lists.</span></div></div>
+<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#F8FAFC;border-bottom:1px solid #E2E8F0"><span class="sec-t" style="color:#15803D">Vendor · Payments and Proofs</span><span class="badge b-gray" style="height:22px;font-size:10px">Hold expired</span></div>
+<div style="padding:14px;display:flex;flex-direction:column;gap:8px"><b style="color:#1E293B;font-size:14px">Unit 201 released</b><span style="font-size:13px;line-height:1.5;color:#475569">"No accepted payment by the deadline. The unit is open to others again. Ask the leasing office for a new reservation."</span></div></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4700}}'>
+class Component extends DCLogic {
+    componentDidMount() { this._tick = setInterval(() => this.forceUpdate(), 30000); }
+  componentWillUnmount() { clearInterval(this._tick); if (this.t) clearTimeout(this.t); if (this.t2) clearTimeout(this.t2); }
+  _now() { return new Date(); }
+  _ymd(d) { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Manila', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d || this._now()); }
+  _dn(ymd) { const p = ymd.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000; }
+  _days(from, to) { return this._dn(to || this._ymd()) - this._dn(from); }
+  _pl(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+  _fmt(d, o) { return new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: 'Asia/Manila' }, o)).format(d); }
+  _late(due) { const n = this._days(due); return n > 0 ? this._pl(n, 'day') : (n === 0 ? 'due today' : 'not yet due'); }
+  _lateN(due) { return Math.max(0, this._days(due)); }
+  _lateCls(due) { const n = this._days(due); return n > 15 ? 'b-red' : (n > 0 ? 'b-orange' : 'b-gray'); }
+  _ago(iso) {
+    const d = new Date(iso), m = Math.floor((this._now() - d) / 60000);
+    if (m < 1) return 'just now';
+    if (m < 60) return m + ' min ago';
+    const days = this._days(this._ymd(d));
+    if (days === 0) return Math.floor(m / 60) + ' h ago';
+    if (days === 1) return 'Yesterday';
+    if (days < 7) return days + ' days ago';
+    return this._fmt(d, { month: 'short', day: 'numeric' });
+  }
+  _stamp(iso) {
+    const d = new Date(iso), n = this._days(this._ymd(d)), t = this._fmt(d, { hour: 'numeric', minute: '2-digit' });
+    return (n === 0 ? 'Today ' : n === 1 ? 'Yesterday ' : this._fmt(d, { month: 'short', day: 'numeric' }) + ', ') + t;
+  }
+  _left(ymd) { const n = -this._days(ymd); return n > 1 ? 'in ' + n + ' days' : n === 1 ? 'tomorrow' : n === 0 ? 'today' : this._pl(-n, 'day') + ' ago'; }
+  _ends(ymd) { const n = -this._days(ymd); return n > 0 ? 'Ends in ' + this._pl(n, 'day') : n === 0 ? 'Ends today' : 'Ended ' + this._pl(-n, 'day') + ' ago'; }
+  _endsCls(ymd) { const n = -this._days(ymd); return n <= 0 ? 'b-gray' : n <= 30 ? 'b-orange' : 'b-yellow'; }
+  _exp(ymd) { const n = -this._days(ymd); return n > 0 ? 'Expiring in ' + this._pl(n, 'day') : n === 0 ? 'Expires today' : 'Expired ' + this._pl(-n, 'day') + ' ago'; }
+  _waiting(ymd) { const n = this._days(ymd); return n <= 0 ? 'Submitted today' : 'Waiting ' + this._pl(n, 'day'); }
+  _cd(iso) { const ms = new Date(iso) - this._now(); if (ms <= 0) return ''; const m = Math.floor(ms / 60000), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mm = m % 60; return (d ? d + 'd ' : '') + (d || h ? h + 'h ' : '') + mm + 'm'; }
+  _past(iso) { return this._now() >= new Date(iso); }
+  _today() { return this._fmt(this._now(), { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }); }
+  _todayShort() { return this._fmt(this._now(), { month: 'short', day: 'numeric', year: 'numeric' }); }
+  _dayShort() { return this._fmt(this._now(), { weekday: 'short', month: 'short', day: 'numeric' }); }
+  _live() {
+    return {
+      today: this._today(), todayShort: this._todayShort(), dayShort: this._dayShort(),
+      w0: this._pl(Math.max(0, this._days('2026-11-18')), 'day'), expS: this._exp('2026-12-15'), lateR: this._late('2026-12-05'),
+      disp: (() => { const n = -this._days('2026-12-15'); return n > 0 ? 'Decide within ' + this._pl(n, 'day') : 'Decision overdue'; })(),
+      hold: this._past('2026-12-12T18:00:00+08:00') ? 'expired' : this._cd('2026-12-12T18:00:00+08:00') + ' left',
+      lapsed: this._ago('2026-12-08T18:00:00+08:00').toLowerCase()
+    };
+  }
+  renderVals() { return { t: this._live() }; }
+}
+</script>
+</body>
+</html>

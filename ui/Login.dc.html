@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RentTrack — Log in</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="rt.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2563EB}a:hover{color:#1D4ED8}
+</style>
+</helmet>
+<div style="min-height:900px;display:flex;flex-wrap:wrap;background:#F8FAFC;font-family:Inter,system-ui,sans-serif">
+
+<aside style="flex:1 1 420px;background:#0F172A;color:#CBD5E1;padding:48px clamp(24px,5vw,72px);display:flex;flex-direction:column;gap:40px;justify-content:space-between">
+<div class="brand" style="padding:0"><div class="logo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-4h4v4"/></svg></div>Rent<span>Track</span></div>
+<div style="display:flex;flex-direction:column;gap:20px;max-width:460px">
+<h1 style="color:#fff;font-size:36px;line-height:1.15">Every unit, permit and peso — in one traceable workflow.</h1>
+<p style="font-size:16px;line-height:1.6;color:#94A3B8">Commercial space allocation, ledger and compliance management for property teams and their vendors.</p>
+<div style="display:flex;flex-direction:column;gap:14px;margin-top:8px">
+<div style="display:flex;gap:12px;align-items:center"><span class="ico" style="background:rgba(37,99,235,.2);color:#93C5FD"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span><span>Live occupancy with conflict-free assignment</span></div>
+<div style="display:flex;gap:12px;align-items:center"><span class="ico" style="background:rgba(22,163,74,.2);color:#86EFAC"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/></svg></span><span>Permit review with automatic expiry flags</span></div>
+<div style="display:flex;gap:12px;align-items:center"><span class="ico" style="background:rgba(234,179,8,.18);color:#FDE68A"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 17V7h3a3 3 0 0 1 0 6h-3M8 9.5h8M8 11.5h8"/></svg></span><span>Append-only ledger: Balance = Σ Charges − Σ Payments</span></div>
+</div>
+</div>
+<p style="font-size:12px;color:#94A3B8">Naga College Foundation · CSFE4 · Group 4</p>
+</aside>
+
+<main style="flex:999 1 520px;display:flex;align-items:center;justify-content:center;padding:48px 24px">
+<div style="width:100%;max-width:440px;display:flex;flex-direction:column;gap:24px">
+
+<sc-if value="{{ success }}" hint-placeholder-val="{{ false }}">
+<div class="card" style="padding:40px 32px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">
+<span class="ico ico-green" style="width:64px;height:64px;border-radius:50%"><svg class="i i-xl" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>
+<h1>Login successful</h1>
+<p class="muted">Welcome back, {{ who }}. Redirecting you to the {{ dest }}…</p>
+<div style="width:100%;height:6px;background:#E2E8F0;border-radius:6px;overflow:hidden"><div style="width:70%;height:100%;background:#2563EB"></div></div>
+<a class="btn btn-primary btn-block" href="{{ destHref }}">Continue to {{ dest }}</a>
+<button class="btn btn-ghost" type="button" onClick="{{ reset }}">Back to login (demo)</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ showForm }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:6px">
+<h1 style="font-size:28px">Log in to RentTrack</h1>
+<p class="muted">Use the account issued by your property administrator.</p>
+</div>
+
+<sc-if value="{{ locked }}" hint-placeholder-val="{{ false }}">
+<div class="alert a-error" role="alert"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><b>Too many login attempts</b>For your security, sign-in is paused. Try again in <b style="display:inline;font-variant-numeric:tabular-nums">{{ lockText }}</b> or <a href="#">reset your password</a>. <span style="display:block;margin-top:4px;font-size:12px">Error 429 · this attempt was logged with your IP address.</span></div></div>
+</sc-if>
+
+<sc-if value="{{ showFormError }}" hint-placeholder-val="{{ false }}">
+<div class="alert a-error" role="alert"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg><div><b>Invalid email or password</b>{{ attemptsText }}</div></div>
+</sc-if>
+
+<sc-if value="{{ showWarnAttempts }}" hint-placeholder-val="{{ false }}">
+<div class="alert a-warn" role="status"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><div><b>Last attempt before lockout</b>One more failed attempt locks sign-in for 15 minutes.</div></div>
+</sc-if>
+
+<form class="card" style="padding:28px;display:flex;flex-direction:column;gap:18px" onSubmit="{{ submit }}" novalidate="novalidate">
+<div class="field">
+<label for="email">Email address<span class="req" aria-hidden="true">*</span></label>
+<div class="inwrap"><span class="lead"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+<input id="email" class="input has-lead {{ emailCls }}" type="email" autocomplete="username" placeholder="name@company.com" value="{{ email }}" onChange="{{ onEmail }}" onBlur="{{ blurEmail }}" disabled="{{ locked }}" aria-invalid="{{ emailInvalid }}" aria-describedby="email-msg" required="required"></div>
+<sc-if value="{{ emailErr }}" hint-placeholder-val="{{ false }}"><span class="err" id="email-msg"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>{{ emailErr }}</span></sc-if>
+</div>
+
+<div class="field">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><label for="pw" class="flabel">Password<span class="req" aria-hidden="true">*</span></label><a href="#" class="small">Forgot password?</a></div>
+<div class="inwrap"><span class="lead"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+<input id="pw" class="input has-lead {{ pwCls }}" type="{{ pwType }}" autocomplete="current-password" placeholder="Enter your password" value="{{ pw }}" onChange="{{ onPw }}" onBlur="{{ blurPw }}" onKeyUp="{{ caps }}" disabled="{{ locked }}" aria-invalid="{{ pwInvalid }}" required="required" style="padding-right:44px">
+<button class="trail" type="button" onClick="{{ togglePw }}" aria-label="{{ pwToggleLabel }}"><sc-if value="{{ showPw }}" hint-placeholder-val="{{ false }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg></sc-if><sc-if value="{{ hidePw }}" hint-placeholder-val="{{ true }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12"/><circle cx="12" cy="12" r="3"/></svg></sc-if></button></div>
+<sc-if value="{{ pwErr }}" hint-placeholder-val="{{ false }}"><span class="err"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>{{ pwErr }}</span></sc-if>
+<sc-if value="{{ capsOn }}" hint-placeholder-val="{{ false }}"><span class="err" style="color:#854D0E"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg>Caps Lock is on</span></sc-if>
+</div>
+
+<label class="check"><input type="checkbox" checked="{{ remember }}" onChange="{{ toggleRemember }}">Keep me signed in on this device (7 days)</label>
+
+<button class="btn btn-primary btn-block" type="submit" disabled="{{ btnDisabled }}"><sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}"><span class="spin"></span></sc-if>{{ btnText }}</button>
+
+<div style="display:flex;align-items:center;gap:8px;justify-content:center" class="small muted"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/></svg>HTTPS · 5 attempts per 15 min · sessions expire after 15 min idle</div>
+</form>
+
+<div class="alert a-info" style="font-size:12px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div><b style="font-size:13px">Prototype demo accounts</b>admin@renttrack.demo or juan@johnscoffee.demo, password Demo@2026!. Any other password counts as a failed attempt. <button class="btn btn-ghost btn-sm" type="button" onClick="{{ reset }}" style="height:24px;padding:0 6px">Reset demo</button></div></div>
+</sc-if>
+
+<p class="small muted" style="text-align:center">No account? Accounts are created by your System Administrator. <a href="#">Contact support</a></p>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { email: '', pw: '', showPw: false, remember: true, emailErr: '', pwErr: '', formErr: false, fails: 0, lockLeft: 0, loading: false, success: false, who: '', capsOn: false };
+  }
+  componentWillUnmount() { clearInterval(this.t); clearTimeout(this.s); }
+  vEmail(v) {
+    if (!v.trim()) return 'Email is required.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())) return 'Enter a valid email address, e.g. name@company.com';
+    if (v.length > 254) return 'Email must be 254 characters or fewer.';
+    return '';
+  }
+  vPw(v) {
+    if (!v) return 'Password is required.';
+    return '';
+  }
+  lock() {
+    this.setState({ lockLeft: 900, formErr: false });
+    clearInterval(this.t);
+    this.t = setInterval(() => {
+      const n = this.state.lockLeft - 1;
+      if (n <= 0) { clearInterval(this.t); this.setState({ lockLeft: 0, fails: 0 }); }
+      else this.setState({ lockLeft: n });
+    }, 1000);
+  }
+  renderVals() {
+    const s = this.state;
+    const locked = s.lockLeft > 0;
+    const left = 5 - s.fails;
+    const mm = Math.floor(s.lockLeft / 60), ss = String(s.lockLeft % 60).padStart(2, '0');
+    const isAdmin = s.who === 'Admin';
+    return {
+      email: s.email, pw: s.pw, remember: s.remember,
+      showPw: s.showPw, hidePw: !s.showPw, pwType: s.showPw ? 'text' : 'password',
+      pwToggleLabel: s.showPw ? 'Hide password' : 'Show password',
+      emailErr: s.emailErr, pwErr: s.pwErr, capsOn: s.capsOn && !s.pwErr,
+      emailInvalid: s.emailErr ? 'true' : 'false', pwInvalid: s.pwErr ? 'true' : 'false',
+      emailCls: s.emailErr ? 'is-err' : (s.email && !this.vEmail(s.email) ? 'is-ok' : ''),
+      pwCls: s.pwErr ? 'is-err' : '',
+      locked, lockText: mm + ':' + ss + ' min',
+      showFormError: s.formErr && !locked,
+      showWarnAttempts: !locked && left === 1,
+      attemptsText: 'Check your details and try again. ' + left + (left === 1 ? ' attempt' : ' attempts') + ' remaining before a 15-minute lockout.',
+      loading: s.loading, btnDisabled: locked || s.loading,
+      btnText: locked ? 'Locked — try again later' : (s.loading ? 'Verifying…' : 'Log in'),
+      success: s.success, showForm: !s.success,
+      who: isAdmin ? 'Admin' : "John's Coffee",
+      dest: isAdmin ? 'Admin Dashboard' : 'Vendor Portal',
+      destHref: isAdmin ? 'Admin-Dashboard.dc.html' : 'Vendor-Portal.dc.html',
+      onEmail: (e) => this.setState({ email: e.target.value, emailErr: this.state.emailErr ? this.vEmail(e.target.value) : '' }),
+      onPw: (e) => this.setState({ pw: e.target.value, pwErr: this.state.pwErr ? this.vPw(e.target.value) : '' }),
+      blurEmail: () => { if (this.state.email) this.setState({ emailErr: this.vEmail(this.state.email) }); },
+      blurPw: () => { if (this.state.pw) this.setState({ pwErr: this.vPw(this.state.pw) }); },
+      caps: (e) => this.setState({ capsOn: !!(e.getModifierState && e.getModifierState('CapsLock')) }),
+      togglePw: () => this.setState({ showPw: !this.state.showPw }),
+      toggleRemember: () => this.setState({ remember: !this.state.remember }),
+      reset: () => { clearInterval(this.t); this.setState({ email: '', pw: '', emailErr: '', pwErr: '', formErr: false, fails: 0, lockLeft: 0, loading: false, success: false }); },
+      submit: (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        if (this.state.lockLeft > 0 || this.state.loading) return;
+        const ee = this.vEmail(this.state.email), pe = this.vPw(this.state.pw);
+        this.setState({ emailErr: ee, pwErr: pe, formErr: false });
+        if (ee || pe) return;
+        this.setState({ loading: true });
+        clearTimeout(this.s);
+        this.s = setTimeout(() => {
+          const em = this.state.email.trim().toLowerCase(), pw = this.state.pw;
+          if (em === 'admin@renttrack.demo' && pw === 'Demo@2026!') { this.setState({ loading: false, success: true, who: 'Admin', fails: 0 }); return; }
+          if (em === 'juan@johnscoffee.demo' && pw === 'Demo@2026!') { this.setState({ loading: false, success: true, who: 'Vendor', fails: 0 }); return; }
+          const f = this.state.fails + 1;
+          this.setState({ loading: false, fails: f, formErr: true, pw: '' });
+          if (f >= 5) this.lock();
+        }, 700);
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

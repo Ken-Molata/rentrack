@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RentTrack — Front desk vendor lookup</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="rt.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2563EB}a:hover{color:#1D4ED8}
+.photo{width:96px;height:112px;border-radius:10px;background:#F1F5F9;border:1px solid #E2E8F0;display:flex;align-items:center;justify-content:center;color:#94A3B8;flex:none}
+</style>
+</helmet>
+<div class="app" style="min-height:1000px">
+<aside class="side" aria-label="Main navigation">
+<div class="brand"><div class="logo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-4h4v4"/></svg></div>Rent<span>Track</span></div>
+<nav class="nav"><div class="nav-label">Front desk · read-only</div>
+<a class="on" href="HF-FrontDesk.dc.html" aria-current="page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Vendor Lookup</a>
+</nav>
+<div class="side-foot"><div class="nav"><a href="Login.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>Log out</a></div></div>
+</aside>
+<div class="main">
+<header class="top"><span class="muted">Wednesday, December 2, 2026</span>
+<div class="top-r"><button class="who" type="button"><span class="avatar">SG</span><span><b>Security Officer</b><small>Front desk · read-only</small></span></button></div></header>
+<div class="content" style="max-width:900px">
+<div class="ro"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><b>Read-only · Phase 2.</b> Verify identity and permit status only. Every lookup is logged · limit 30 per minute.</div>
+<div class="ph"><div><h1>Vendor Lookup</h1><p>Scan the vendor's ID card or type their vendor ID or unit number.</p></div></div>
+<div class="card card-b" style="display:flex;gap:10px"><div class="inwrap" style="flex:1"><span class="lead"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><input class="input has-lead" value="V-104" aria-label="Vendor ID or unit"></div><button class="btn btn-primary" type="button">Verify</button></div>
+<section class="card card-b" style="display:flex;gap:20px;align-items:flex-start;border-color:#86EFAC;background:#F0FDF4">
+<div class="photo"><svg class="i i-xl" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h2>John's Coffee · V-104</h2><span class="badge b-green" style="height:28px;font-size:12px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Access allowed</span></div>
+<span>Unit 104 · Floor 1 · contact: Juan D.</span>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="badge b-green"><span class="dot"></span>Permit valid to Dec 31, 2027</span><span class="badge b-blue">Lease active</span></div>
+<span class="small muted">Checked 9:41 AM by Security Officer · logged</span></div>
+</section>
+<section class="card card-b" style="display:flex;gap:14px;align-items:center;border-color:#FECACA;background:#FEF2F2">
+<span class="ico ico-red"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg></span>
+<div style="flex:1"><b style="color:#991B1B;font-size:15px">Not authorized — V-107 Flower Stall</b><p class="small" style="color:#991B1B">Business permit expired Nov 30, 2026. Ask the vendor to contact the property office.</p></div>
+<span class="badge b-red">Example</span></section>
+<p class="small muted">Balances, payments and lease amounts are never shown on this screen.</p>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

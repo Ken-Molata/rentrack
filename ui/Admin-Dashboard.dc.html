@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RentTrack — Admin Dashboard</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="rt.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2563EB}a:hover{color:#1D4ED8}
+.menu{position:absolute;right:24px;top:64px;width:260px;z-index:7;padding:8px;display:flex;flex-direction:column;gap:2px}
+.menu a,.menu button{display:flex;align-items:center;gap:10px;height:38px;padding:0 10px;border-radius:8px;color:#334155;font:500 14px Inter,sans-serif;background:none;border:0;cursor:pointer;text-decoration:none;width:100%}
+.menu a:hover,.menu button:hover{background:#F1F5F9;text-decoration:none}
+.unit{border-radius:8px;padding:10px;text-align:center;font-size:12px;font-weight:600}
+.feed{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #F1F5F9}
+</style>
+</helmet>
+<div class="app" style="min-height:1180px">
+
+<aside class="side" aria-label="Main navigation">
+<div class="brand"><div class="logo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-4h4v4"/></svg></div>Rent<span>Track</span></div>
+<nav class="nav"><div class="nav-label">Main menu</div>
+<a class="on" href="Admin-Dashboard.dc.html" aria-current="page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Dashboard</a>
+<a href="Space-Allocation.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Space Allocation</a>
+<a href="Ledger-Billing.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 17V7h3a3 3 0 0 1 0 6h-3M8 9.5h8M8 11.5h8"/></svg>Ledger &amp; Billing</a>
+<a href="Compliance-Review.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/></svg>Compliance Review<span class="cnt">5</span></a>
+<a href="#"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-4h4v4"/></svg>Tenants &amp; Vendors</a>
+<a href="#"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>Reports</a>
+<div class="nav-label" style="margin-top:10px">Administration</div>
+<a href="Users-Audit.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg>Users &amp; Roles</a>
+<a href="Users-Audit.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Audit Logs</a>
+</nav>
+<div class="side-foot">
+<div class="sess"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Session active · idle logout 15 min</div>
+<div class="nav"><a href="#" onClick="{{ askLogout }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>Log out</a></div>
+</div>
+</aside>
+
+<div class="main">
+<header class="top">
+<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap"><span class="muted">{{ t.today }}</span><div class="inwrap search"><span class="lead"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><input class="input has-lead" style="height:38px" placeholder="Search units, vendors, permits…" aria-label="Search"></div></div>
+<div class="top-r">
+<button class="iconbtn" type="button" aria-label="Notifications, 4 unread" onClick="{{ toggleBell }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><span class="pip"></span></button>
+<button class="who" type="button" onClick="{{ toggleMenu }}" aria-haspopup="menu" aria-expanded="{{ menuOpenStr }}"><span class="avatar">AR</span><span><b>A. Reyes</b><small>System Administrator</small></span><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+</div>
+</header>
+
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+<div class="card menu" role="menu">
+<div style="padding:8px 10px 10px;border-bottom:1px solid #F1F5F9;margin-bottom:4px"><b style="color:#1E293B;display:block">A. Reyes</b><span class="small muted">admin@renttrack.demo</span><div style="margin-top:6px"><span class="badge b-blue">System Admin</span></div></div>
+<a href="#" role="menuitem"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>My profile</a>
+<a href="#" role="menuitem"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/></svg>Change password</a>
+<button type="button" role="menuitem" onClick="{{ askLogout }}" style="color:#B91C1C"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>Log out</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ bellOpen }}" hint-placeholder-val="{{ false }}">
+<div class="card menu" style="width:360px;right:200px;padding:0" role="dialog" aria-label="Notifications">
+<div class="card-h"><h3>Notifications</h3><a href="#" class="small">Mark all read</a></div>
+<div style="padding:4px 16px">
+<div class="feed"><span class="ico ico-red" style="width:32px;height:32px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg></span><div><b style="color:#1E293B;font-size:13px">Permit expired · V-107</b><p class="small muted">Auto-flagged by nightly check · {{ t.a3 }}</p></div></div>
+<div class="feed"><span class="ico ico-yellow" style="width:32px;height:32px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/></svg></span><div><b style="color:#1E293B;font-size:13px">New permit submitted · V-853</b><p class="small muted">Awaiting review · {{ t.a1 }}</p></div></div>
+<div class="feed" style="border:0"><span class="ico ico-green" style="width:32px;height:32px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><div><b style="color:#1E293B;font-size:13px">Payment logged · Tech Haven</b><p class="small muted">₱15,000.00 · {{ t.a2 }}</p></div></div>
+</div></div>
+</sc-if>
+
+<div class="content">
+<div class="ph"><div><h1>Admin Dashboard</h1><p>Occupancy, compliance and collections at a glance.</p></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-secondary" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add Unit</button><button class="btn btn-primary" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Generate Invoices</button></div></div>
+
+<div class="kpis">
+<a class="card kpi" href="Space-Allocation.dc.html" style="text-decoration:none"><div class="kpi-top"><span class="label">Total units</span><span class="ico ico-blue"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span></div><div class="kpi-val">48</div><span class="small muted">36 occupied · 75% occupancy</span></a>
+<a class="card kpi" href="Space-Allocation.dc.html" style="text-decoration:none"><div class="kpi-top"><span class="label">Available spaces</span><span class="ico ico-green"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="m9 14 2 2 4-4"/></svg></span></div><div class="kpi-val" style="color:#15803D">12</div><span class="small muted">Ready to assign</span></a>
+<a class="card kpi" href="Compliance-Review.dc.html" style="text-decoration:none"><div class="kpi-top"><span class="label">Pending permits</span><span class="ico ico-yellow"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/><path d="M12 12v3l2 1"/></svg></span></div><div class="kpi-val" style="color:#A16207">5</div><span class="small muted">Oldest {{ t.oldest }}</span></a>
+<a class="card kpi" href="Ledger-Billing.dc.html" style="text-decoration:none"><div class="kpi-top"><span class="label">Delinquent accounts</span><span class="ico ico-red"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg></span></div><div class="kpi-val" style="color:#DC2626">3</div><span class="small" style="color:#B91C1C">₱42,350.00 overdue</span></a>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:24px">
+<section class="card">
+<div class="card-h"><h2>Commercial Space Allocation</h2><a href="Space-Allocation.dc.html" class="small">Open full map →</a></div>
+<div class="card-b" style="display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;justify-content:space-between" class="small"><span><b style="color:#1E293B">Floor 1</b> · 8 units</span><span class="muted">6 occupied · 2 available</span></div>
+<div style="height:10px;border-radius:6px;background:#DCFCE7;overflow:hidden;display:flex"><div style="width:75%;background:#DC2626"></div></div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px">
+<div class="unit" style="background:#FEF2F2;color:#991B1B;border:1px solid #FECACA">101<br><span style="font-weight:500">Occupied</span></div>
+<div class="unit" style="background:#FEF2F2;color:#991B1B;border:1px solid #FECACA">102<br><span style="font-weight:500">Occupied</span></div>
+<div class="unit" style="background:#F0FDF4;color:#166534;border:1px solid #86EFAC">103<br><span style="font-weight:500">Available</span></div>
+<div class="unit" style="background:#FEF2F2;color:#991B1B;border:1px solid #FECACA">104<br><span style="font-weight:500">Occupied</span></div>
+<div class="unit" style="background:#FEF2F2;color:#991B1B;border:1px solid #FECACA">105<br><span style="font-weight:500">Occupied</span></div>
+<div class="unit" style="background:#F0FDF4;color:#166534;border:1px solid #86EFAC">106<br><span style="font-weight:500">Available</span></div>
+<div class="unit" style="background:#FEF2F2;color:#991B1B;border:1px solid #FECACA">107<br><span style="font-weight:500">Occupied</span></div>
+<div class="unit" style="background:#FEF2F2;color:#991B1B;border:1px solid #FECACA">108<br><span style="font-weight:500">Occupied</span></div>
+</div>
+<div style="display:flex;gap:16px" class="small muted"><span style="display:flex;align-items:center;gap:6px"><i style="width:10px;height:10px;border-radius:3px;background:#16A34A"></i>Available</span><span style="display:flex;align-items:center;gap:6px"><i style="width:10px;height:10px;border-radius:3px;background:#DC2626"></i>Occupied</span></div>
+</div></section>
+
+<section class="card">
+<div class="card-h"><h2>Pending Compliance</h2><span class="badge b-yellow">5 waiting</span></div>
+<div class="card-b" style="display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #F1F5F9;border-radius:10px"><span class="ico ico-blue"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/></svg></span><div style="flex:1;min-width:0"><b style="color:#1E293B;display:block">Vendor V-851 · Bakery Co.</b><span class="small muted">Submitted Nov 28 · exp Dec 31, 2027</span></div><a class="btn btn-secondary btn-sm" href="Compliance-Review.dc.html">Review</a></div>
+<div style="display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #F1F5F9;border-radius:10px"><span class="ico ico-blue"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/></svg></span><div style="flex:1;min-width:0"><b style="color:#1E293B;display:block">Vendor V-852 · Print Hub</b><span class="small muted">Submitted Nov 29 · exp Nov 30, 2027</span></div><a class="btn btn-secondary btn-sm" href="Compliance-Review.dc.html">Review</a></div>
+<div style="display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #FECACA;background:#FEF2F2;border-radius:10px"><span class="ico ico-red"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg></span><div style="flex:1;min-width:0"><b style="color:#1E293B;display:block">Vendor V-107 · Flagged – Expired</b><span class="small" style="color:#991B1B">Expired Nov 30, 2026 · notice sent</span></div><a class="btn btn-secondary btn-sm" href="Compliance-Review.dc.html">Open</a></div>
+</div></section>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:24px">
+<section class="card">
+<div class="card-h"><h2>Delinquent Accounts</h2><a href="Ledger-Billing.dc.html" class="small">View ledger →</a></div>
+<div class="tw"><table class="t" style="min-width:440px"><thead><tr><th>Vendor</th><th>Unit</th><th class="r">Balance</th><th>Days late</th></tr></thead><tbody>
+<tr><td><b>John's Coffee</b></td><td>104</td><td class="r" style="color:#B91C1C;font-weight:600">₱15,450.00</td><td><span class="badge {{ t.c1 }}">{{ t.l1 }}</span></td></tr>
+<tr><td><b>Boutique 7</b></td><td>108</td><td class="r" style="color:#B91C1C;font-weight:600">₱12,000.00</td><td><span class="badge {{ t.c2 }}">{{ t.l2 }}</span></td></tr>
+<tr><td><b>Kusina Express</b></td><td>205</td><td class="r" style="color:#B91C1C;font-weight:600">₱14,900.00</td><td><span class="badge {{ t.c3 }}">{{ t.l3 }}</span></td></tr>
+</tbody></table></div></section>
+
+<section class="card">
+<div class="card-h"><h2>Recent Activity</h2><a href="Users-Audit.dc.html" class="small">Audit log →</a></div>
+<div class="card-b" style="padding-top:4px;padding-bottom:4px">
+<div class="feed"><span class="ico ico-green" style="width:32px;height:32px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><div style="flex:1"><p style="color:#1E293B"><b>J. Cruz</b> approved permit for V-850</p><span class="small muted">Compliance Officer · 10:42 AM</span></div></div>
+<div class="feed"><span class="ico ico-blue" style="width:32px;height:32px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 17V7h3a3 3 0 0 1 0 6h-3"/></svg></span><div style="flex:1"><p style="color:#1E293B"><b>L. Garcia</b> recorded ₱15,000.00 · Tech Haven</p><span class="small muted">Finance Officer · 9:15 AM</span></div></div>
+<div class="feed" style="border:0"><span class="ico ico-red" style="width:32px;height:32px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div style="flex:1"><p style="color:#1E293B">5 failed logins · <b>vendor V-112</b> locked</p><span class="small muted">System · 8:03 AM · IP 112.198.x.x</span></div></div>
+</div></section>
+</div>
+</div>
+</div>
+
+<sc-if value="{{ confirmLogout }}" hint-placeholder-val="{{ false }}">
+<div class="scrim" role="dialog" aria-modal="true" aria-labelledby="lo-t">
+<div class="modal">
+<div class="modal-h"><span class="ico ico-blue"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg></span><div><h2 id="lo-t">Log out of RentTrack?</h2><p class="small muted" style="margin-top:4px">Your session token will be revoked on this device. This action is recorded in the audit log.</p></div></div>
+<div class="modal-b"><label class="check"><input type="checkbox">Also log out of all other devices</label></div>
+<div class="modal-f"><button class="btn btn-secondary" type="button" onClick="{{ cancelLogout }}">Cancel</button><a class="btn btn-primary" href="Login.dc.html">Log out</a></div>
+</div></div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { menu: false, bell: false, logout: false }; }
+  componentDidMount() { this._tick = setInterval(() => this.forceUpdate(), 30000); }
+  componentWillUnmount() { clearInterval(this._tick); if (this.t) clearTimeout(this.t); if (this.t2) clearTimeout(this.t2); }
+  _now() { return new Date(); }
+  _ymd(d) { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Manila', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d || this._now()); }
+  _dn(ymd) { const p = ymd.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000; }
+  _days(from, to) { return this._dn(to || this._ymd()) - this._dn(from); }
+  _pl(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+  _fmt(d, o) { return new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: 'Asia/Manila' }, o)).format(d); }
+  _late(due) { const n = this._days(due); return n > 0 ? this._pl(n, 'day') : (n === 0 ? 'due today' : 'not yet due'); }
+  _lateN(due) { return Math.max(0, this._days(due)); }
+  _lateCls(due) { const n = this._days(due); return n > 15 ? 'b-red' : (n > 0 ? 'b-orange' : 'b-gray'); }
+  _ago(iso) {
+    const d = new Date(iso), m = Math.floor((this._now() - d) / 60000);
+    if (m < 1) return 'just now';
+    if (m < 60) return m + ' min ago';
+    const days = this._days(this._ymd(d));
+    if (days === 0) return Math.floor(m / 60) + ' h ago';
+    if (days === 1) return 'Yesterday';
+    if (days < 7) return days + ' days ago';
+    return this._fmt(d, { month: 'short', day: 'numeric' });
+  }
+  _stamp(iso) {
+    const d = new Date(iso), n = this._days(this._ymd(d)), t = this._fmt(d, { hour: 'numeric', minute: '2-digit' });
+    return (n === 0 ? 'Today ' : n === 1 ? 'Yesterday ' : this._fmt(d, { month: 'short', day: 'numeric' }) + ', ') + t;
+  }
+  _left(ymd) { const n = -this._days(ymd); return n > 1 ? 'in ' + n + ' days' : n === 1 ? 'tomorrow' : n === 0 ? 'today' : this._pl(-n, 'day') + ' ago'; }
+  _ends(ymd) { const n = -this._days(ymd); return n > 0 ? 'Ends in ' + this._pl(n, 'day') : n === 0 ? 'Ends today' : 'Ended ' + this._pl(-n, 'day') + ' ago'; }
+  _endsCls(ymd) { const n = -this._days(ymd); return n <= 0 ? 'b-gray' : n <= 30 ? 'b-orange' : 'b-yellow'; }
+  _exp(ymd) { const n = -this._days(ymd); return n > 0 ? 'Expiring in ' + this._pl(n, 'day') : n === 0 ? 'Expires today' : 'Expired ' + this._pl(-n, 'day') + ' ago'; }
+  _waiting(ymd) { const n = this._days(ymd); return n <= 0 ? 'Submitted today' : 'Waiting ' + this._pl(n, 'day'); }
+  _today() { return this._fmt(this._now(), { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }); }
+  _todayShort() { return this._fmt(this._now(), { month: 'short', day: 'numeric', year: 'numeric' }); }
+  _dayShort() { return this._fmt(this._now(), { weekday: 'short', month: 'short', day: 'numeric' }); }
+  _live() {
+    return {
+      today: this._today(), todayShort: this._todayShort(), dayShort: this._dayShort(),
+      a1: this._ago('2026-12-02T09:10:00+08:00'), a2: this._ago('2026-12-01T09:15:00+08:00'), a3: this._ago('2026-12-02T02:00:00+08:00'),
+      oldest: this._waiting('2026-11-29').toLowerCase(),
+      l1: this._late('2026-11-01'), c1: this._lateCls('2026-11-01'), l2: this._late('2026-11-15'), c2: this._lateCls('2026-11-15'), l3: this._late('2026-11-30'), c3: this._lateCls('2026-11-30')
+    };
+  }
+  renderVals() {
+    const s = this.state;
+    return {
+      t: this._live(),
+      menuOpen: s.menu, menuOpenStr: s.menu ? 'true' : 'false', bellOpen: s.bell, confirmLogout: s.logout,
+      toggleMenu: () => this.setState({ menu: !s.menu, bell: false }),
+      toggleBell: () => this.setState({ bell: !s.bell, menu: false }),
+      askLogout: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ logout: true, menu: false, bell: false }); },
+      cancelLogout: () => this.setState({ logout: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

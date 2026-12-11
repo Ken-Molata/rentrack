@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RentTrack messages, errors and states</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="rt.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2563EB}a:hover{color:#1D4ED8}
+.g{display:flex;flex-direction:column;gap:14px}
+.g>h2{font-size:20px}
+.ep{background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:36px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;min-height:300px;justify-content:center}
+.code{font-size:44px;font-weight:700;letter-spacing:-.02em;line-height:1}
+.cap{font-size:12px;font-weight:600;color:#64748B;letter-spacing:.04em;text-transform:uppercase}
+</style>
+</helmet>
+<div style="width:1440px;min-height:1640px;background:#F8FAFC;padding:56px 80px;display:flex;flex-direction:column;gap:44px;font-family:Inter,system-ui,sans-serif">
+<header style="display:flex;flex-direction:column;gap:8px">
+<span style="font-size:13px;font-weight:600;color:#2563EB;letter-spacing:.08em;text-transform:uppercase">Hi-fi · feedback patterns</span>
+<h1 style="font-size:32px">Success &amp; error messages, empty, loading and error pages</h1>
+<p class="muted" style="font-size:15px;max-width:860px">Copy rule: say what happened, why, and what to do next. Never blame the user, never expose stack traces or whether an account exists.</p>
+</header>
+
+<section class="g"><h2>Toast notifications — one per outcome</h2>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
+<div class="toast" style="width:auto"><span class="bar" style="background:#16A34A"></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#16A34A"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><div><b>Logged in</b>Welcome back, A. Reyes.</div></div>
+<div class="toast" style="width:auto"><span class="bar" style="background:#16A34A"></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#16A34A"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><div><b>Charge added</b>Base rent ₱15,000.00 posted to V-104 for Dec 2026.</div></div>
+<div class="toast" style="width:auto"><span class="bar" style="background:#16A34A"></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#16A34A"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><div><b>User created</b>Setup link sent to leasing@renttrack.demo.</div></div>
+<div class="toast" style="width:auto"><span class="bar" style="background:#DC2626"></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#DC2626"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg><div><b>Upload failed</b>Connection lost at 60%. <a href="#">Retry upload</a></div></div>
+<div class="toast" style="width:auto"><span class="bar" style="background:#DC2626"></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#DC2626"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg><div><b>Duplicate payment blocked</b>Reference BT-2026-0915 was already recorded.</div></div>
+<div class="toast" style="width:auto"><span class="bar" style="background:#EAB308"></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#A16207"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><div><b>Slow down a little</b>Too many requests. Try again in 30 seconds. (429)</div></div>
+<div class="toast" style="width:auto"><span class="bar" style="background:#EAB308"></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#A16207"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><div><b>Unsaved changes</b>Leave this page? Your entries will be lost.</div></div>
+<div class="toast" style="width:auto"><span class="bar" style="background:#2563EB"></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#2563EB"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div><b>Nightly check complete</b>2 permits flagged as expired.</div></div>
+<div class="toast" style="width:auto"><span class="bar" style="background:#2563EB"></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#2563EB"><path d="M9 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg><div><b>Logged out</b>Your session ended securely.</div></div>
+</div></section>
+
+<section class="g"><h2>Error pages</h2>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px">
+<div class="ep"><span class="ico ico-red" style="width:56px;height:56px;border-radius:50%"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9.5 9.5 5 5M14.5 9.5l-5 5"/></svg></span><div class="code" style="color:#DC2626">403</div><h3>You don't have access</h3><p class="small muted">Your role (Vendor) can't open User Management. The attempt was logged.</p><button class="btn btn-primary btn-sm" type="button">Go to my dashboard</button></div>
+<div class="ep"><span class="ico ico-slate" style="width:56px;height:56px;border-radius:50%"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8.5 11h5"/></svg></span><div class="code" style="color:#1E293B">404</div><h3>Page not found</h3><p class="small muted">The unit, vendor or page may have been moved or archived.</p><button class="btn btn-secondary btn-sm" type="button">Back to dashboard</button></div>
+<div class="ep"><span class="ico ico-yellow" style="width:56px;height:56px;border-radius:50%"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div class="code" style="color:#A16207">429</div><h3>Too many requests</h3><p class="small muted">You've hit the limit of 100 actions per minute. Wait <b>0:42</b> and try again.</p><button class="btn btn-secondary btn-sm" type="button" disabled>Retry in 0:42</button></div>
+<div class="ep"><span class="ico ico-red" style="width:56px;height:56px;border-radius:50%"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg></span><div class="code" style="color:#DC2626">500</div><h3>Something went wrong</h3><p class="small muted">It's on our side. Your data is safe. Reference ID: RT-8F2A-91C4.</p><button class="btn btn-primary btn-sm" type="button">Try again</button></div>
+</div></section>
+
+<section class="g"><h2>Empty states</h2>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
+<div class="ep" style="min-height:240px"><span class="ico ico-green" style="width:52px;height:52px;border-radius:50%"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><h3>All caught up</h3><p class="small muted">No permits waiting for review.</p></div>
+<div class="ep" style="min-height:240px"><span class="ico ico-slate" style="width:52px;height:52px;border-radius:50%"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><h3>No results for "Unit 999"</h3><p class="small muted">Check the unit number or clear filters.</p><button class="btn btn-secondary btn-sm" type="button">Clear filters</button></div>
+<div class="ep" style="min-height:240px"><span class="ico ico-blue" style="width:52px;height:52px;border-radius:50%"><svg class="i i-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M17.5 14v7M14 17.5h7"/></svg></span><h3>No units yet</h3><p class="small muted">Add your first commercial space to start assigning vendors.</p><button class="btn btn-primary btn-sm" type="button">Add Unit</button></div>
+</div></section>
+
+<section class="g"><h2>Loading, offline &amp; confirmation</h2>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start">
+<div class="card card-b" style="display:flex;flex-direction:column;gap:14px"><span class="cap">Skeleton · table loading</span>
+<div style="display:flex;gap:12px"><div class="sk" style="width:40%;height:14px"></div><div class="sk" style="width:20%;height:14px"></div><div class="sk" style="width:25%;height:14px"></div></div>
+<div style="display:flex;gap:12px"><div class="sk" style="width:35%;height:14px"></div><div class="sk" style="width:25%;height:14px"></div><div class="sk" style="width:20%;height:14px"></div></div>
+<div style="display:flex;gap:12px"><div class="sk" style="width:45%;height:14px"></div><div class="sk" style="width:15%;height:14px"></div><div class="sk" style="width:25%;height:14px"></div></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="sk" style="height:72px;border-radius:10px"></div><div class="sk" style="height:72px;border-radius:10px"></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<span class="cap">Banners</span>
+<div class="alert a-warn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0M12 19h.01"/><path d="M3 3l18 18"/></svg><div><b>You're offline</b>Changes can't be saved until you reconnect.</div></div>
+<div class="alert a-info"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div><b>Read-only view</b>Your role can view ledgers but not edit them.</div></div>
+<div class="alert a-error"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M10 12l4 4M14 12l-4 4"/></svg><div><b>Missing permit</b>3 vendors have no permit on file.</div></div>
+</div>
+<div class="modal" style="max-width:none;box-shadow:0 12px 32px rgba(15,23,42,.14);border:1px solid #E2E8F0">
+<div class="modal-h"><span class="ico ico-red"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 13-6.2M16 17l5 5M21 17l-5 5"/></svg></span><div><h2>Deactivate J. Cruz?</h2><p class="small muted" style="margin-top:4px">They'll be logged out everywhere and can't sign in. Their history stays in the audit log. You can reactivate later.</p></div></div>
+<div class="modal-b" style="padding-bottom:12px"><div class="field"><label for="cf">Type <b>DEACTIVATE</b> to confirm<span class="req">*</span></label><input id="cf" class="input" placeholder="DEACTIVATE"></div></div>
+<div class="modal-f"><button class="btn btn-secondary" type="button">Cancel</button><button class="btn btn-danger" type="button" disabled>Deactivate user</button></div>
+</div>
+</div></section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1640}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

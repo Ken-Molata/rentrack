@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RentTrack lo-fi wireframes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+a{color:#333}a:hover{color:#000}
+.wf{display:flex;flex-direction:column;gap:10px}
+.wf-t{display:flex;justify-content:space-between;align-items:baseline;font:600 15px Inter,sans-serif;color:#222}
+.wf-t span{font:400 12px Inter,sans-serif;color:#666}
+.scr{height:400px;border:2px solid #444;border-radius:6px;background:#fff;display:flex;overflow:hidden;font:500 11px Inter,sans-serif;color:#555}
+.sb{width:118px;background:#E4E4E4;border-right:2px solid #444;padding:12px 10px;display:flex;flex-direction:column;gap:8px}
+.sb i{display:block;height:14px;border-radius:3px;background:#BDBDBD}
+.sb i.on{background:#7A7A7A}
+.sb b{font:700 12px Inter;color:#333;margin-bottom:6px}
+.mn{flex:1;display:flex;flex-direction:column;min-width:0}
+.tb{height:34px;border-bottom:2px solid #444;display:flex;align-items:center;justify-content:space-between;padding:0 12px;gap:8px}
+.ct{flex:1;padding:12px;display:flex;flex-direction:column;gap:10px}
+.box{border:1.5px solid #888;border-radius:4px;background:#F4F4F4;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;color:#555}
+.x{border:1.5px solid #888;border-radius:4px;background:linear-gradient(to top right,transparent calc(50% - 1px),#AAA,transparent calc(50% + 1px)),linear-gradient(to bottom right,transparent calc(50% - 1px),#AAA,transparent calc(50% + 1px)),#F4F4F4}
+.ln{height:8px;background:#CFCFCF;border-radius:3px}
+.bt{height:24px;border:1.5px solid #444;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;padding:0 10px;font:600 10px Inter;color:#222;background:#DADADA}
+.bt.o{background:#fff}
+.in{height:26px;border:1.5px solid #888;border-radius:4px;background:#fff;display:flex;align-items:center;padding:0 8px;color:#999;font-size:10px}
+.row{display:flex;gap:8px;align-items:center}
+.col{display:flex;flex-direction:column;gap:6px}
+.cir{width:20px;height:20px;border-radius:50%;border:1.5px solid #666;background:#E4E4E4;flex:none}
+.note{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#2563EB;color:#fff;font:700 10px Inter;flex:none}
+.tr{display:grid;grid-template-columns:1.4fr .8fr 1fr .9fr .8fr;gap:8px;align-items:center;padding:6px 4px;border-bottom:1px solid #CCC}
+.legend{font:400 12px Inter;color:#444;line-height:1.6}
+.legend b{color:#111}
+</style>
+</helmet>
+<div style="width:1440px;min-height:2140px;background:#FAFAFA;padding:60px 80px;display:flex;flex-direction:column;gap:40px;font-family:Inter,sans-serif">
+<header style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px">
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font:600 13px Inter;color:#2563EB;letter-spacing:.08em;text-transform:uppercase">Low fidelity · grayscale</span><h1 style="margin:0;font:700 36px Inter;color:#111">RentTrack Wireframes</h1><p style="margin:0;font:400 15px Inter;color:#555;max-width:760px">Structure, hierarchy and flow only — no color or final copy. Blue numbered dots mark the validation, security or feedback point detailed in the hi-fi pages.</p></div>
+<div class="legend"><b>Flow:</b> Login → role check (RBAC) → Admin Dashboard or Vendor Portal → modules → Log out</div>
+</header>
+
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 48px">
+
+<div class="wf"><div class="wf-t">A · Login <span>/login · public</span></div>
+<div class="scr" style="align-items:center;justify-content:center;background:#EFEFEF">
+<div style="width:300px;border:2px solid #444;border-radius:6px;background:#fff;padding:18px;display:flex;flex-direction:column;gap:9px">
+<div class="row" style="justify-content:center"><div class="x" style="width:28px;height:28px"></div><b style="font:700 14px Inter;color:#222">RentTrack</b></div>
+<div class="ln" style="width:70%;align-self:center"></div>
+<div class="col"><span>Email *</span><div class="in">name@company.com</div></div>
+<div class="col"><span>Password *</span><div class="in" style="justify-content:space-between">•••••••• <span class="cir" style="width:14px;height:14px"></span></div></div>
+<div class="row" style="justify-content:space-between"><span>☐ Remember me</span><span style="text-decoration:underline">Forgot password?</span></div>
+<div class="bt" style="height:30px">LOG IN</div>
+<div class="row" style="gap:6px"><span class="note">1</span><span>Inline errors · 5 tries → 15-min lock</span></div>
+</div></div></div>
+
+<div class="wf"><div class="wf-t">B · Admin Dashboard <span>/admin · Admin roles</span></div>
+<div class="scr"><div class="sb"><b>RentTrack</b><i class="on"></i><i></i><i></i><i></i><i></i><i></i><div style="flex:1"></div><i></i></div>
+<div class="mn"><div class="tb"><span>Date</span><div class="row"><span class="cir"></span><span class="cir"></span><span class="note">2</span></div></div>
+<div class="ct"><div class="row" style="justify-content:space-between"><b style="font:700 13px Inter;color:#222">Admin Dashboard</b><div class="row"><span class="bt">+ Generate Invoice</span><span class="bt o">Add Unit</span></div></div>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px"><div class="box" style="height:58px">TOTAL UNITS<br>48</div><div class="box" style="height:58px">AVAILABLE<br>12</div><div class="box" style="height:58px">PENDING PERMITS<br>5</div><div class="box" style="height:58px">DELINQUENT<br>3</div></div>
+<div style="display:grid;grid-template-columns:2fr 1fr;gap:8px;flex:1"><div class="box">Space allocation grid<br>(Available / Occupied)</div><div class="col"><div class="box" style="flex:1">Pending compliance list</div><div class="box" style="flex:1">Delinquent accounts</div></div></div>
+<div class="box" style="height:52px">Recent activity (audit)</div></div></div></div></div>
+
+<div class="wf"><div class="wf-t">C · Space Allocation <span>/admin/spaces</span></div>
+<div class="scr"><div class="sb"><b>RentTrack</b><i></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+<div class="mn"><div class="tb"><span>Date</span><div class="row"><span class="cir"></span><span class="cir"></span></div></div>
+<div class="ct"><div class="row" style="justify-content:space-between"><b style="font:700 13px Inter;color:#222">Space Allocation</b><div class="row"><div class="in" style="width:120px">Search unit</div><span class="bt o">Floor 1 ▾</span></div></div>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;flex:1"><div class="box">Unit 101<br>Occupied</div><div class="box">Unit 102<br>Occupied</div><div class="box" style="border-style:dashed">Unit 103<br>Available<br>[Assign]</div><div class="box">Unit 104<br>Occupied</div><div class="box">Unit 105<br>Occupied</div><div class="box" style="border-style:dashed">Unit 106<br>Available<br>[Assign]</div><div class="box">Unit 107<br>Occupied</div><div class="box">Unit 108<br>Occupied</div></div>
+<div class="row"><span class="note">3</span><span>Assign modal: vendor required · conflict check prevents double assignment</span></div></div></div></div></div>
+
+<div class="wf"><div class="wf-t">D · Ledger &amp; Billing <span>/admin/ledger · Finance</span></div>
+<div class="scr"><div class="sb"><b>RentTrack</b><i></i><i></i><i class="on"></i><i></i><i></i><i></i></div>
+<div class="mn"><div class="tb"><span>Date</span><div class="row"><span class="cir"></span><span class="cir"></span></div></div>
+<div class="ct"><div class="row" style="justify-content:space-between"><b style="font:700 13px Inter;color:#222">Ledger &amp; Billing</b><div class="row"><span class="bt o">+ Add Charge</span><span class="bt">Record Payment</span></div></div>
+<div class="row"><div class="in" style="flex:1">Search vendor</div><span class="bt o">Status ▾</span></div>
+<div class="tr" style="font-weight:700;color:#222"><span>VENDOR</span><span>UNIT</span><span>BALANCE</span><span>STATUS</span><span>ACTION</span></div>
+<div class="tr"><div class="ln"></div><div class="ln"></div><div class="ln"></div><span class="bt o" style="height:18px">DELINQ.</span><div class="ln"></div></div>
+<div class="tr"><div class="ln"></div><div class="ln"></div><div class="ln"></div><span class="bt o" style="height:18px">UP TO DATE</span><div class="ln"></div></div>
+<div class="tr"><div class="ln"></div><div class="ln"></div><div class="ln"></div><span class="bt o" style="height:18px">PENDING</span><div class="ln"></div></div>
+<div class="row" style="margin-top:auto"><span class="note">4</span><span>Payment form: amount &gt; 0, unique reference, date ≤ today · ledger is append-only</span></div></div></div></div></div>
+
+<div class="wf"><div class="wf-t">E · Compliance Review <span>/admin/compliance</span></div>
+<div class="scr"><div class="sb"><b>RentTrack</b><i></i><i></i><i></i><i class="on"></i><i></i><i></i></div>
+<div class="mn"><div class="tb"><span>Date</span><div class="row"><span class="cir"></span><span class="cir"></span></div></div>
+<div class="ct"><div class="row" style="justify-content:space-between"><b style="font:700 13px Inter;color:#222">Compliance Review</b><div class="row"><span class="bt">Pending (5)</span><span class="bt o">Expired</span><span class="bt o">All</span></div></div>
+<div style="display:grid;grid-template-columns:1.2fr 1fr;gap:8px;flex:1">
+<div class="col"><div class="box" style="height:50px;justify-content:space-between"><span>▢ Vendor V-851 · exp Dec 2027</span><span class="row"><span class="bt" style="height:20px">✓</span><span class="bt o" style="height:20px">✕</span></span></div><div class="box" style="height:50px;justify-content:space-between"><span>▢ Vendor V-852</span><span class="row"><span class="bt" style="height:20px">✓</span><span class="bt o" style="height:20px">✕</span></span></div><div class="box" style="height:50px;justify-content:space-between"><span>▢ Vendor V-853</span><span class="row"><span class="bt" style="height:20px">✓</span><span class="bt o" style="height:20px">✕</span></span></div></div>
+<div class="x" style="display:flex;align-items:flex-end;justify-content:center;padding:8px">Document preview</div></div>
+<div class="row"><span class="note">5</span><span>Reject requires reason (min 10 chars) · confirmation dialog</span></div></div></div></div></div>
+
+<div class="wf"><div class="wf-t">F · Users &amp; Audit Logs <span>/admin/users · System Admin only</span></div>
+<div class="scr"><div class="sb"><b>RentTrack</b><i></i><i></i><i></i><i></i><i class="on"></i><i></i></div>
+<div class="mn"><div class="tb"><span>Date</span><div class="row"><span class="cir"></span><span class="cir"></span></div></div>
+<div class="ct"><div class="row" style="justify-content:space-between"><b style="font:700 13px Inter;color:#222">User Management</b><span class="bt">+ Add User</span></div>
+<div class="tr" style="font-weight:700;color:#222"><span>NAME</span><span>ROLE</span><span>LAST LOGIN</span><span>STATUS</span><span>…</span></div>
+<div class="tr"><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+<div class="tr"><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+<b style="font:700 12px Inter;color:#222;margin-top:6px">Audit log</b>
+<div class="box" style="flex:1">Timestamp · Actor · Action · Entity · IP · Result</div>
+<div class="row"><span class="note">6</span><span>Deactivate = confirm dialog · every action logged with actor + time</span></div></div></div></div></div>
+
+<div class="wf"><div class="wf-t">G · Vendor Portal <span>/portal · Vendor role</span></div>
+<div class="scr"><div class="sb"><b>RentTrack</b><i class="on"></i><i></i><i></i><div style="flex:1"></div><i></i></div>
+<div class="mn"><div class="tb"><span>Date</span><div class="row"><span class="cir"></span><span class="cir"></span></div></div>
+<div class="ct"><b style="font:700 13px Inter;color:#222">Vendor Portal · Welcome back, John's Coffee (Unit 104)</b>
+<div class="box" style="height:40px;justify-content:space-between;border-width:2px"><span>⚠ Delinquent account warning</span><span class="bt">View balance</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="box" style="height:90px">NET OUTSTANDING<br>₱15,450.00<br>View full ledger →</div><div class="box" style="height:90px">PERMIT STATUS<br>● Pending Review<br>Manage compliance →</div></div>
+<div class="box" style="flex:1">Notifications (permit reminders, payment notices)</div>
+<div class="row"><span class="note">7</span><span>Banner only when balance &gt; 0 past due date</span></div></div></div></div></div>
+
+<div class="wf"><div class="wf-t">H · Permit Upload <span>/portal/compliance</span></div>
+<div class="scr"><div class="sb"><b>RentTrack</b><i></i><i></i><i class="on"></i></div>
+<div class="mn"><div class="tb"><span>Date</span><div class="row"><span class="cir"></span><span class="cir"></span></div></div>
+<div class="ct"><b style="font:700 13px Inter;color:#222">Permit Compliance</b>
+<div style="display:grid;grid-template-columns:1.5fr 1fr;gap:8px;flex:1">
+<div class="col" style="border:1.5px dashed #666;border-radius:4px;padding:12px;align-items:center;justify-content:center;gap:8px"><span class="cir" style="width:30px;height:30px"></span><span>Click to upload or drag &amp; drop</span><span>PDF, PNG, JPEG · max 5 MB</span><div class="col" style="width:80%"><span>Expiration date *</span><div class="in">mm/dd/yyyy</div></div><div class="bt" style="width:80%">SUBMIT FOR REVIEW</div></div>
+<div class="col"><div class="box" style="height:70px">Current status<br>Pending Review</div><b style="font:700 11px Inter;color:#222">Document history</b><div class="box" style="height:30px">Permit_2026.pdf · Pending</div><div class="box" style="height:30px">Permit_2025.pdf · Expired</div></div></div>
+<div class="row"><span class="note">8</span><span>Type/size check client + server · date must be future · success toast</span></div></div></div></div></div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px" class="legend">
+<div><span class="note">1</span> <b>Auth:</b> required fields, generic "invalid email or password", 5 attempts/15 min then lock (HTTP 429).</div>
+<div><span class="note">2</span> <b>Session:</b> profile menu → Log out with confirm; 15-min idle warning; JWT revoked on logout.</div>
+<div><span class="note">3–5</span> <b>Admin actions:</b> confirm before destructive steps; success / error toasts; all logged.</div>
+<div><span class="note">6–8</span> <b>RBAC:</b> vendors see only their own unit, ledger and permits; admin screens return 403 for vendors.</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2140}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

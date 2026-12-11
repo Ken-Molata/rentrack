@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RentTrack lo-fi wireframes: admin modules I–U</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+a{color:#333}a:hover{color:#000}
+.wf{display:flex;flex-direction:column;gap:10px}
+.wf-t{display:flex;justify-content:space-between;align-items:baseline;font:600 15px Inter,sans-serif;color:#222}
+.wf-t span{font:400 12px Inter,sans-serif;color:#666}
+.scr{height:440px;border:2px solid #444;border-radius:6px;background:#fff;display:flex;overflow:hidden;font:500 11px Inter,sans-serif;color:#555}
+.sb{width:118px;background:#E4E4E4;border-right:2px solid #444;padding:12px 10px;display:flex;flex-direction:column;gap:8px}
+.sb i{display:block;height:14px;border-radius:3px;background:#BDBDBD}
+.sb i.on{background:#7A7A7A}
+.sb b{font:700 12px Inter;color:#333;margin-bottom:6px}
+.mn{flex:1;display:flex;flex-direction:column;min-width:0}
+.tb{height:34px;border-bottom:2px solid #444;display:flex;align-items:center;justify-content:space-between;padding:0 12px;gap:8px}
+.ct{flex:1;padding:12px;display:flex;flex-direction:column;gap:9px;min-height:0}
+.box{border:1.5px solid #888;border-radius:4px;background:#F4F4F4;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;color:#555;white-space:pre-line}
+.ln{height:8px;background:#CFCFCF;border-radius:3px}
+.bt{height:24px;border:1.5px solid #444;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;padding:0 10px;font:600 10px Inter;color:#222;background:#DADADA;white-space:nowrap}
+.bt.o{background:#fff}
+.in{height:26px;border:1.5px solid #888;border-radius:4px;background:#fff;display:flex;align-items:center;padding:0 8px;color:#999;font-size:10px}
+.row{display:flex;gap:8px;align-items:center}
+.col{display:flex;flex-direction:column;gap:4px}
+.grow{flex:1;min-width:0}
+.cir{width:20px;height:20px;border-radius:50%;border:1.5px solid #666;background:#E4E4E4;flex:none}
+.note{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#2563EB;color:#fff;font:700 9px Inter;flex:none}
+.h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.h b{font:700 13px Inter;color:#222}
+.tr{display:grid;gap:8px;align-items:center;padding:6px 4px;border-bottom:1px solid #CCC;font-size:10px;color:#444}
+.tr.th{font-weight:700;color:#222}
+.pill{display:inline-flex;height:18px;align-items:center;padding:0 6px;border:1.5px solid #444;border-radius:9px;font:600 9px Inter;color:#222;background:#fff;white-space:nowrap}
+.it{display:flex;gap:8px;align-items:center;padding:6px 4px;border-bottom:1px solid #CCC}
+.it .col b{font:600 10px Inter;color:#222}.it .col span{font:400 9px Inter;color:#666}
+.bars{flex:1;display:flex;align-items:flex-end;gap:6px}
+.bars i{flex:1;background:#BDBDBD;display:block}
+.chart{border:1.5px solid #888;border-radius:4px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.chart>span{font:600 10px Inter;color:#333}
+.kv{border:1.5px solid #888;border-radius:4px;padding:8px;display:grid;grid-template-columns:78px 1fr;gap:6px 8px;font-size:10px;color:#444}
+.kv b{font:600 10px Inter;color:#333}
+.panel{border:1.5px solid #444;border-radius:4px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.panel>b{font:700 11px Inter;color:#222}
+.legend{font:400 12px Inter;color:#444;line-height:1.6}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 48px}
+</style>
+</helmet>
+<div style="width:1440px;min-height:3900px;background:#FAFAFA;padding:60px 80px;display:flex;flex-direction:column;gap:36px;font-family:Inter,sans-serif">
+<header style="display:flex;flex-direction:column;gap:8px">
+<span style="font:600 13px Inter;color:#2563EB;letter-spacing:.08em;text-transform:uppercase">Low fidelity · grayscale · admin modules</span>
+<h1 style="margin:0;font:700 36px Inter;color:#111">Admin modules — remaining screens (I–U)</h1>
+<p style="margin:0;font:400 15px Inter;color:#555;max-width:900px">Every MVP module not shown on board A–H: vendor records, units, leases, rent &amp; dues, payments, reports, notifications, settings and account. Blue dots continue the validation and security numbering (9–21).</p>
+</header>
+<div class="g2">
+
+<div class="wf"><div class="wf-t">I · Tenants &amp; Vendors <span>/admin/vendors</span></div>
+<div class="scr"><div class="sb"><b>RentTrack</b><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i></div>
+<div class="mn"><div class="tb"><span>Date</span><div class="row"><span class="cir"></span><span class="cir"></span></div></div>
+<div class="ct"><div class="h"><b>Tenants &amp; Vendors</b><div class="row"><span class="bt">+ Add Vendor</span><span class="bt o">Export</span></div></div>
+<div class="row"><div class="in grow">Search name, ID or unit</div><span class="bt o">Status ▾</span><span class="bt o">Permit ▾</span></div>
+<div class="tr th" style="grid-template-columns:1.6fr .5fr .9fr .9fr 1fr"><span>VENDOR</span><span>UNIT</span><span>PERMIT</span><span>BALANCE</span><span>STATUS</span></div>
+<div class="tr" style="grid-template-columns:1.6fr .5fr .9fr .9fr 1fr"><span>John's Coffee · V-104</span><span>104</span><span><span class="pill">Pending</span></span><span>₱15,450</span><span><span class="pill">Delinquent</span></span></div>
+<div class="tr" style="grid-template-columns:1.6fr .5fr .9fr .9fr 1fr"><span>Tech Haven · V-101</span><span>101</span><span><span class="pill">Approved</span></span><span>₱0.00</span><span><span class="pill">Active</span></span></div>
+<div class="tr" style="grid-template-columns:1.6fr .5fr .9fr .9fr 1fr"><span>Flower Stall · V-107</span><span>107</span><span><span class="pill">Expired</span></span><span>₱0.00</span><span><span class="pill">Flagged</span></span></div>
+<div class="tr" style="grid-template-columns:1.6fr .5fr .9fr .9fr 1fr"><span>Old Kiosk · V-090</span><span>—</span><span><span class="pill">—</span></span><span>₱0.00</span><span><span class="pill">Deactivated</span></span></div>
+<div class="row" style="margin-top:auto"><span class="note">9</span><span>Row opens vendor profile · deactivate needs confirm · search debounced 300 ms</span></div></div></div></div></div>
+
+<div class="wf"><div class="wf-t">J · Vendor Profile <span>/admin/vendors/:id</span></div>
+<div class="scr"><div class="sb"><b>RentTrack</b><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i></div>
+<div class="mn"><div class="tb"><span>Date</span><div class="row"><span class="cir"></span><span class="cir"></span></div></div>
+<div class="ct"><div class="h"><b>John's Coffee (V-104)</b><div class="row"><span class="bt o">Edit</span><span class="bt o">Deactivate</span></div></div>
+<div class="row"><span class="bt">Overview</span><span class="bt o">Lease</span><span class="bt o">Permits</span><span class="bt o">Ledger</span><span class="bt o">Activity</span></div>
+<div class="row" style="align-items:stretch;flex:1;min-height:0">
+<div class="kv grow" style="align-content:start"><b>Contact</b><span>Juan D. · Owner</span><b>Email</b><span>juan@…shop.ph</span><b>Phone</b><span>0917 ••• 4421</span><b>Unit</b><span>104 · Floor 1</span><b>Lease</b><span>Sep 1 2026 – Aug 31 2027</span><b>Since</b><span>Sep 2026</span></div>
+<div class="col grow" style="gap:8px"><div class="box" style="height:58px">BALANCE
+₱15,450.00 · Delinquent</div><div class="box" style="height:58px">PERMIT
+Pending Review</div><div class="box" style="height:58px">LEASE ENDS
+Aug 31, 2027</div></div></div>
+<div class="row"><span class="note">10</span><span>Contact data masked for non-admin roles · every edit audited</span></div></div></div></div></div>
+
+<div class="wf"><div class="wf-t">K · Unit Detail <span>/admin/spaces/:id</span></div>
+<div class="scr"><div class="sb"><b>RentTrack</b><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="mn"><div class="tb"><span>Date</span><div class="row"><span class="cir"></span><span class="cir"></span></div></div>
+<div class="ct"><div class="h"><b>Unit 104 · Floor 1</b><div class="row"><span class="bt o">Edit Unit</span><span class="bt o">Archive</span></div></div>
+<div class="row" style="align-items:stretch"><div class="box grow" style="height:120px">Floor plan / photo</div>
+<div class="kv grow"><b>Size</b><span>24 m²</span><b>Base rent</b><span>₱15,000 / month</span><b>Status</b><span>Occupied</span><b>Tenant</b><span>John's Coffee</span><b>Location</b><span>East wing, near entrance</span></div></div>
+<b style="font:700 11px Inter;color:#222">Occupancy history</b>
+<div class="tr th" style="grid-template-columns:1.4fr 1fr 1fr 1.2fr"><span>VENDOR</span><span>FROM</span><span>TO</span><span>REASON</span></div>
+<div class="tr" style="grid-template-columns:1.4fr 1fr 1fr 1.2fr"><span>John's Coffee</span><span>Sep 2026</span><span>—</span><span>Current</span></div>
+<div class="tr" style="grid-template-columns:1.4fr 1fr 1fr 1.2fr"><span>Snack Hub</span><span>Jan 2025</span><span>Aug 2026</span><span>Lease ended</span></div>
+<div class="tr" style="grid-template-columns:1.4fr 1fr 1fr 1.2fr"><span>Phone Repair</span><span>Mar 2024</span><span>Dec 2024</span><span>Non-payment</span></div>
+<div class="row" style="margin-top:auto"><span class="note">11</span><span>History is never overwritten · archive blocked while occupied</span></div></div></div></div></div>
+
+<div class="wf"><div class="wf-t">L · Add / Edit Unit <span>/admin/spaces/new</span></div>
+<div class="scr"><div class="sb"><b>RentTrack</b><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="mn"><div class="tb"><span>Date</span><div class="row"><span class="cir"></span><span class="cir"></span></div></div>
+<div class="ct"><div class="h"><b>Add Unit</b></div>
+<div class="panel" style="border-width:2px">
+<div class="row"><div class="col grow"><span>Unit code *</span><div class="in">e.g. 109</div></div><div class="col grow"><span>Floor *</span><div class="in">Floor 1 ▾</div></div></div>
+<div class="row"><div class="col grow"><span>Size (m²) *</span><div class="in">0</div></div><div class="col grow"><span>Base rent (₱/month) *</span><div class="in">0.00</div></div></div>
+<div class="col"><span>Location / description</span><div class="in">Optional</div></div>
+<div class="row"><div class="col grow"><span>Status</span><div class="in">Available ▾</div></div><div class="col grow"><span>Unit type</span><div class="in">Stall ▾</div></div></div>
+<div style="border:1.5px solid #444;border-radius:4px;padding:4px 8px;font:600 10px Inter;color:#222">⚠ Unit code "104" already exists · Size must be greater than 0</div>
+<div class="row"><span class="bt o">Cancel</span><span class="bt">Save Unit</span></div></div>
+<div class="row" style="margin-top:auto"><span class="note">12</span><span>Unit code unique · size &amp; rent &gt; 0 · max 2 decimals · success toast</span></div></div></div></div></div>
+
+<div class="wf"><div class="wf-t">M · Leases &amp; Assignments <span>/admin/leases</span></div>
+<div class="scr"><div class="sb"><b>RentTrack</b><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="mn"><div class="tb"><span>Date</span><div class="row"><span class="cir"></span><span class="cir"></span></div></div>
+<div class="ct"><div class="h"><b>Leases &amp; Assignments</b><span class="bt">+ New Assignment</span></div>
+<div class="row"><span class="bt">Active (36)</span><span class="bt o">Ending ≤ 60 days (4)</span><span class="bt o">Ended</span></div>
+<div class="row"><div class="in grow">Search vendor or unit</div><span class="bt o">Floor ▾</span></div>
+<div class="tr th" style="grid-template-columns:1.3fr .5fr 1fr 1fr .9fr"><span>VENDOR</span><span>UNIT</span><span>START</span><span>END</span><span>STATUS</span></div>
+<div class="tr" style="grid-template-columns:1.3fr .5fr 1fr 1fr .9fr"><span>John's Coffee</span><span>104</span><span>Sep 1 2026</span><span>Aug 31 2027</span><span><span class="pill">Active</span></span></div>
+<div class="tr" style="grid-template-columns:1.3fr .5fr 1fr 1fr .9fr"><span>Boutique 7</span><span>108</span><span>Feb 1 2026</span><span>Jan 31 2027</span><span><span class="pill">Ending</span></span></div>
+<div class="tr" style="grid-template-columns:1.3fr .5fr 1fr 1fr .9fr"><span>Print Hub</span><span>102</span><span>Jan 1 2026</span><span>Dec 31 2026</span><span><span class="pill">Ending</span></span></div>
+<div class="row" style="margin-top:auto"><span class="note">13</span><span>One active lease per unit · overlap check on dates · renew or end from detail</span></div></div></div></div></div>
+
+<div class="wf"><div class="wf-t">N · Lease Detail <span>/admin/leases/:id</span></div>
+<div class="scr"><div class="sb"><b>RentTrack</b><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="mn"><div class="tb"><span>Date</span><div class="row"><span class="cir"></span><span class="cir"></span></div></div>
+<div class="ct"><div class="h"><b>Lease · Unit 108 · Boutique 7</b><div class="row"><span class="bt o">Renew</span><span class="bt o">End Assignment</span></div></div>
+<div class="row" style="align-items:stretch">
+<div class="kv grow"><b>Vendor</b><span>Boutique 7 (V-108)</span><b>Unit</b><span>108 · Floor 1</span><b>Start</b><span>Feb 1, 2026</span><b>End</b><span>Jan 31, 2027</span><b>Rent</b><span>₱16,000 / month</span><b>Deposit</b><span>₱32,000</span></div>
+<div class="col grow" style="border:1.5px solid #888;border-radius:4px;padding:8px;gap:6px;font-size:10px"><b style="color:#222">Lease timeline</b><span>● Assigned · Feb 1 2026</span><span>● Rent changed · Jun 1 2026</span><span>○ Ends · Jan 31 2027</span></div></div>
+<div class="box" style="flex:1">Charges &amp; payments for this lease (links to ledger)</div>
+<div class="row"><span class="note">14</span><span>End lease → confirm with date + reason · frees unit · final charge posted</span></div></div></div></div></div>
+
+<div class="wf"><div class="wf-t">N2 · End Assignment (confirm) <span>/admin/leases/:id · modal</span></div>
+<div class="scr"><div class="sb"><b>RentTrack</b><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="mn"><div class="tb"><span>Date</span><div class="row"><span class="cir"></span><span class="cir"></span></div></div>
+<div class="ct" style="background:#C8C8C8;align-items:center;justify-content:center">
+<div style="width:320px;background:#fff;border:2px solid #444;border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:8px">
+<b style="font:700 12px Inter;color:#222">End assignment for Unit 108?</b>
+<span style="font-size:10px">Unit becomes Available on the effective date. Outstanding balance stays on the ledger.</span>
+<div class="col"><span>Effective date *</span><div class="in">mm/dd/yyyy</div></div>
+<div class="col"><span>Reason *</span><div class="in">Lease ended ▾</div></div>
+<span style="font:600 10px Inter;color:#222">⚠ Balance ₱12,000.00 unpaid — vendor stays Delinquent</span>
+<div class="row" style="justify-content:flex-end"><span class="bt o">Cancel</span><span class="bt">End Assignment</span></div></div></div></div></div></div>
+
+<div class="wf"><div class="wf-t">O · Rent &amp; Dues <span>/admin/billing · Finance</span></div>
+<div class="scr"><div class="sb"><b>RentTrack</b><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="mn"><div class="tb"><span>Date</span><div class="row"><span class="cir"></span><span class="cir"></span></div></div>
+<div class="ct"><div class="h"><b>Rent &amp; Dues</b><div class="row"><span class="bt o">+ Add Charge</span><span class="bt">Generate Invoices</span></div></div>
+<div class="row"><span class="bt o">◀</span><b style="font:600 11px Inter;color:#222">Billing period: December 2026</b><span class="bt o">▶</span></div>
+<div class="row"><div class="box grow" style="height:50px">BILLED
+₱540,000</div><div class="box grow" style="height:50px">COLLECTED
+₱497,650</div><div class="box grow" style="height:50px">OUTSTANDING
+₱42,350</div></div>
+<div class="tr th" style="grid-template-columns:1.3fr 1fr .9fr .6fr .8fr"><span>VENDOR</span><span>CHARGE</span><span>PERIOD</span><span>DUE</span><span>AMOUNT</span></div>
+<div class="tr" style="grid-template-columns:1.3fr 1fr .9fr .6fr .8fr"><span>John's Coffee</span><span>Base rent</span><span>Dec 2026</span><span>Dec 5</span><span>₱15,000</span></div>
+<div class="tr" style="grid-template-columns:1.3fr 1fr .9fr .6fr .8fr"><span>John's Coffee</span><span>Late penalty</span><span>Nov 2026</span><span>—</span><span>₱450</span></div>
+<div class="tr" style="grid-template-columns:1.3fr 1fr .9fr .6fr .8fr"><span>Tech Haven</span><span>Utilities</span><span>Dec 2026</span><span>Dec 5</span><span>₱1,200</span></div>
+<div class="row" style="margin-top:auto"><span class="note">15</span><span>Add Charge: type*, amount &gt; 0, period*, due date* · same charge twice per period blocked</span></div></div></div></div></div>
+
+<div class="wf"><div class="wf-t">P · Generate Invoices <span>/admin/billing/generate</span></div>
+<div class="scr"><div class="sb"><b>RentTrack</b><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="mn"><div class="tb"><span>Date</span><div class="row"><span class="cir"></span><span class="cir"></span></div></div>
+<div class="ct"><div class="h"><b>Generate Invoices</b></div>
+<div class="row"><span class="bt">1 Period</span><span>—</span><span class="bt">2 Review</span><span>—</span><span class="bt o">3 Confirm</span></div>
+<div class="tr th" style="grid-template-columns:.5fr 1.4fr .6fr 1fr 1fr"><span>☑</span><span>VENDOR</span><span>UNIT</span><span>BASE RENT</span><span>TOTAL</span></div>
+<div class="tr" style="grid-template-columns:.5fr 1.4fr .6fr 1fr 1fr"><span>☑</span><span>Tech Haven</span><span>101</span><span>₱15,000</span><span>₱16,200</span></div>
+<div class="tr" style="grid-template-columns:.5fr 1.4fr .6fr 1fr 1fr"><span>☑</span><span>John's Coffee</span><span>104</span><span>₱15,000</span><span>₱15,000</span></div>
+<div class="tr" style="grid-template-columns:.5fr 1.4fr .6fr 1fr 1fr"><span>☐ skip</span><span>Boutique 7 (ended)</span><span>108</span><span>—</span><span>—</span></div>
+<div class="h" style="border:1.5px solid #444;border-radius:4px;padding:8px"><b style="font:700 11px Inter">36 invoices · ₱540,000.00 total</b><div class="row"><span class="bt o">Back</span><span class="bt">Generate 36 invoices</span></div></div>
+<div class="row" style="margin-top:auto"><span class="note">16</span><span>Idempotent: re-running a period skips charges already posted · confirm before posting</span></div></div></div></div></div>
+
+<div class="wf"><div class="wf-t">Q · Payments <span>/admin/payments · Finance</span></div>
+<div class="scr"><div class="sb"><b>RentTrack</b><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="mn"><div class="tb"><span>Date</span><div class="row"><span class="cir"></span><span class="cir"></span></div></div>
+<div class="ct"><div class="h"><b>Payments</b><div class="row"><span class="bt o">Export</span><span class="bt">Record Payment</span></div></div>
+<div class="row"><div class="in grow">Search vendor or reference</div><span class="bt o">Date range ▾</span><span class="bt o">Method ▾</span></div>
+<div class="tr th" style="grid-template-columns:.6fr 1.1fr 1.2fr .8fr .8fr"><span>DATE</span><span>VENDOR</span><span>REFERENCE</span><span>METHOD</span><span>AMOUNT</span></div>
+<div class="tr" style="grid-template-columns:.6fr 1.1fr 1.2fr .8fr .8fr"><span>Dec 1</span><span>Tech Haven</span><span>BT-2026-1201</span><span>Bank</span><span>₱15,000</span></div>
+<div class="tr" style="grid-template-columns:.6fr 1.1fr 1.2fr .8fr .8fr"><span>Nov 28</span><span>Print Hub</span><span>CASH-1128</span><span>Cash</span><span>₱12,000</span></div>
+<div class="tr" style="grid-template-columns:.6fr 1.1fr 1.2fr .8fr .8fr"><span>Nov 20</span><span>Kusina Exp.</span><span>GC-88213</span><span>GCash</span><span>₱14,000</span></div>
+<div class="tr" style="grid-template-columns:.6fr 1.1fr 1.2fr .8fr .8fr"><span>Nov 18</span><span>Adjustment</span><span>ADJ-0007</span><span>Reversal</span><span>−₱500</span></div>
+<div class="row" style="margin-top:auto"><span class="note">17</span><span>Append-only: no edit/delete · mistakes fixed with a reversal adjustment (reason required)</span></div></div></div></div></div>
+
+<div class="wf"><div class="wf-t">R · Reports <span>/admin/reports</span></div>
+<div class="scr"><div class="sb"><b>RentTrack</b><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i></div>
+<div class="mn"><div class="tb"><span>Date</span><div class="row"><span class="cir"></span><span class="cir"></span></div></div>
+<div class="ct"><div class="h"><b>Reports</b><div class="row"><span class="bt o">Export PDF</span><span class="bt o">Export CSV</span></div></div>
+<div class="row" style="align-items:stretch;flex:1;min-height:0">
+<div class="col" style="width:130px;gap:6px"><span class="bt">Occupancy</span><span class="bt o">Compliance</span><span class="bt o">Outstanding balances</span><span class="bt o">Transactions</span><span class="bt o">Lease expiries</span></div>
+<div class="col grow" style="gap:8px"><div class="row"><div class="in grow">Jan – Dec 2026</div><span class="bt o">Floor ▾</span><span class="bt">Run</span></div>
+<div class="chart" style="height:130px"><span>Occupancy % by month</span><div class="bars"><i style="height:60%"></i><i style="height:65%"></i><i style="height:70%"></i><i style="height:68%"></i><i style="height:75%"></i><i style="height:75%"></i></div></div>
+<div class="tr th" style="grid-template-columns:1fr .7fr .8fr .6fr"><span>FLOOR</span><span>UNITS</span><span>OCCUPIED</span><span>RATE</span></div>
+<div class="tr" style="grid-template-columns:1fr .7fr .8fr .6fr"><span>Floor 1</span><span>8</span><span>6</span><span>75%</span></div>
+<div class="tr" style="grid-template-columns:1fr .7fr .8fr .6fr"><span>Floor 2</span><span>16</span><span>12</span><span>75%</span></div></div></div>
+<div class="row"><span class="note">18</span><span>Data filtered by role · exports limited to 10 / hour · every export logged</span></div></div></div></div></div>
+
+<div class="wf"><div class="wf-t">S · Notifications <span>/admin/notifications</span></div>
+<div class="scr"><div class="sb"><b>RentTrack</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="mn"><div class="tb"><span>Date</span><div class="row"><span class="cir"></span><span class="cir"></span></div></div>
+<div class="ct"><div class="h"><b>Notifications</b><span class="bt o">Mark all read</span></div>
+<div class="row"><span class="bt">All</span><span class="bt o">Unread (4)</span><span class="bt o">Permits</span><span class="bt o">Payments</span><span class="bt o">Security</span></div>
+<div class="row" style="align-items:stretch;flex:1;min-height:0"><div class="col grow" style="gap:0">
+<div class="it"><span class="cir"></span><div class="col grow"><b>Permit expired · V-107</b><span>Auto-flagged by nightly check · 2:00 AM</span></div></div>
+<div class="it"><span class="cir"></span><div class="col grow"><b>New permit submitted · V-853</b><span>Awaiting review · 1 h ago</span></div></div>
+<div class="it"><span class="cir"></span><div class="col grow"><b>Account locked · V-112</b><span>5 failed logins · 8:03 AM</span></div></div>
+<div class="it"><span class="cir"></span><div class="col grow"><b>Payment logged · Tech Haven</b><span>₱15,000.00 · yesterday</span></div></div>
+<div class="it"><span class="cir"></span><div class="col grow"><b>Lease ending · Unit 108</b><span>In 60 days · Jan 31 2027</span></div></div></div>
+<div class="box" style="width:150px">Reminder rules
+Permit expiry: 30 / 7 / 1 days
+Payment due: 3 days before
+Overdue: day 1, 7, 15</div></div>
+<div class="row"><span class="note">19</span><span>Each item links to its record · security alerts can't be muted</span></div></div></div></div></div>
+
+<div class="wf"><div class="wf-t">T · System Settings <span>/admin/settings · Sys Admin only</span></div>
+<div class="scr"><div class="sb"><b>RentTrack</b><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i></div>
+<div class="mn"><div class="tb"><span>Date</span><div class="row"><span class="cir"></span><span class="cir"></span></div></div>
+<div class="ct"><div class="h"><b>Settings</b><span class="bt">Save changes</span></div>
+<div class="row" style="align-items:stretch;flex:1;min-height:0">
+<div class="col" style="width:110px;gap:6px"><span class="bt o">General</span><span class="bt o">Billing</span><span class="bt">Security</span><span class="bt o">Notifications</span><span class="bt o">Backups</span></div>
+<div class="col grow" style="gap:8px"><b style="font:700 11px Inter;color:#222">Security</b>
+<div class="row"><div class="col grow"><span>Max login attempts *</span><div class="in">5</div></div><div class="col grow"><span>Lockout (minutes) *</span><div class="in">15</div></div></div>
+<div class="row"><div class="col grow"><span>Session idle timeout (min) *</span><div class="in">15</div></div><div class="col grow"><span>Password min length *</span><div class="in">10</div></div></div>
+<b style="font:700 11px Inter;color:#222">Billing</b>
+<div class="row"><div class="col grow"><span>Rent due day *</span><div class="in">5</div></div><div class="col grow"><span>Late penalty (%)</span><div class="in">3</div></div><div class="col grow"><span>Grace days</span><div class="in">5</div></div></div></div></div>
+<div class="row"><span class="note">20</span><span>Saving asks for your password again · values range-checked · every change audited</span></div></div></div></div></div>
+
+<div class="wf"><div class="wf-t">U · My Profile &amp; Password <span>/account · all roles</span></div>
+<div class="scr"><div class="sb"><b>RentTrack</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="mn"><div class="tb"><span>Date</span><div class="row"><span class="cir"></span><span class="cir"></span></div></div>
+<div class="ct"><div class="h"><b>My Profile</b></div>
+<div class="row" style="align-items:stretch">
+<div class="panel grow"><b>Profile</b><div class="col"><span>Full name *</span><div class="in">A. Reyes</div></div><div class="col"><span>Email (read-only)</span><div class="in">admin@renttrack.ph</div></div><div class="col"><span>Phone</span><div class="in">0917 000 0000</div></div><span class="bt" style="align-self:flex-start">Save</span></div>
+<div class="panel grow"><b>Change password</b><div class="col"><span>Current password *</span><div class="in">••••••••</div></div><div class="col"><span>New password *</span><div class="in">••••••••</div></div><div class="col"><span>Confirm new password *</span><div class="in">••••••••</div></div><div class="ln"></div><span class="bt" style="align-self:flex-start">Update password</span></div></div>
+<div class="h" style="border:1.5px solid #888;border-radius:4px;padding:8px;font-size:10px"><span>Active sessions: this device · Chrome on Android (2 h ago)</span><span class="bt o">Log out all</span></div>
+<div class="row" style="margin-top:auto"><span class="note">21</span><span>New ≠ current · confirm must match · strength rules · all sessions revoked after change</span></div></div></div></div></div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px" class="legend">
+<div><span class="note">9–14</span> <b>Records:</b> vendors, units and leases keep full history; destructive actions need a confirmation and are audited.</div>
+<div><span class="note">15–17</span> <b>Money:</b> charges and payments are append-only; duplicates are blocked and corrections are adjustments with a reason.</div>
+<div><span class="note">18–21</span> <b>Admin &amp; account:</b> role-filtered reports, rate-limited exports, re-auth for settings, sessions revoked on password change.</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

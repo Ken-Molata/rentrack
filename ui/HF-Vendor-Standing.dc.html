@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RentTrack — My standing</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="rt.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2563EB}a:hover{color:#1D4ED8}
+.dt{width:100%;border-collapse:separate;border-spacing:0;overflow:clip}
+.dt thead th{text-align:left;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#64748B;padding:12px 16px;background:#F8FAFC;border-bottom:1px solid #E2E8F0;white-space:nowrap}
+.dt tbody td,.dt tbody th{padding:13px 16px;border-bottom:1px solid #F1F5F9;font-size:14px;color:#475569;vertical-align:middle;text-align:left;font-weight:400}
+.dt tbody tr:last-child td,.dt tbody tr:last-child th{border-bottom:0}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid #E2E8F0;border-radius:8px;background:#fff;font-size:13px;color:#334155;cursor:pointer}
+.chk input{width:16px;height:16px;margin-top:1px;accent-color:#16A34A;flex:none}
+.chk b{display:block;color:#1E293B;font-size:13px}
+.lvl{display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:10px;border:1px solid #E2E8F0;background:#fff;font-size:12px;color:#64748B;flex:1;min-width:150px}
+.lvl b{font-size:13px;color:#1E293B}
+.sec-t{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#64748B}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(132px,auto);gap:14px}
+.bt{position:relative;overflow:hidden;border-radius:18px;padding:20px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;color:#fff;text-decoration:none}
+.bt:hover{text-decoration:none;filter:brightness(1.04)}
+.bt .lb{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.bt .big{font-size:46px;font-weight:700;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.bt .mid{font-size:32px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.bt .sub{font-size:13px;line-height:1.4}
+.bt .chip{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600}
+.bt .orb{position:absolute;border-radius:50%;pointer-events:none}
+.bt .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:relative}
+.bt .ico-w{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.span2{grid-column:span 2}.rows2{grid-row:span 2}
+.spark{display:flex;align-items:flex-end;gap:6px;height:64px;position:relative}
+.spark i{display:block;flex:1;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.32)}
+.spark i.hi{background:#fff}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:18px;overflow:hidden}
+.ladder>div{padding:18px 20px;display:flex;flex-direction:column;gap:6px;position:relative}
+.ladder .n{font-size:34px;font-weight:700;line-height:1}
+.ladder b{font-size:15px}
+.ladder span{font-size:12.5px;line-height:1.45}
+@media (max-width:900px){.bento,.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+</style>
+</helmet>
+<div class="app" style="min-height:1560px">
+<aside class="side" aria-label="Main navigation">
+<div class="brand"><div class="logo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-4h4v4"/></svg></div>Rent<span>Track</span></div>
+<nav class="nav"><div class="nav-label">Vendor menu</div>
+<a href="Vendor-Portal.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Dashboard</a>
+<a href="Vendor-Ledger.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 17V7h3a3 3 0 0 1 0 6h-3M8 9.5h8M8 11.5h8"/></svg>My Ledger</a>
+<a href="HF-Vendor-Payments.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>Payments &amp; Proofs</a>
+<a href="Permit-Upload.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/></svg>Permit Compliance</a>
+<a class="on" aria-current="page" href="HF-Vendor-Standing.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>My Standing</a>
+<a href="HF-Vendor-Notifications.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>Notifications<span class="cnt">3</span></a>
+<a href="HF-Vendor-Account.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>My Profile</a>
+</nav>
+<div class="side-foot"><div class="sess"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Signed in securely</div><div class="nav"><a href="Login.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>Log out</a></div></div>
+</aside>
+<div class="main">
+<header class="top"><span class="muted">{{ t.today }}</span>
+<div class="top-r"><a class="iconbtn" href="HF-Vendor-Notifications.dc.html" aria-label="Notifications, 3 unread"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><span class="pip"></span></a><button class="who" type="button"><span class="avatar">B7</span><span><b>Boutique 7</b><small>Vendor · Unit 108</small></span></button></div></header>
+<div class="content">
+<div><h1>My Standing</h1><p class="muted" style="margin-top:4px">Violations on your account in the last 12 months, and what happens next.</p></div>
+<div class="bento">
+<div class="bt span2 rows2" style="background:#C2410C;color:#FFFFFF"><span class="orb" style="width:200px;height:200px;right:-70px;top:-80px;background:rgba(255,255,255,.09)"></span><span class="orb" style="width:90px;height:90px;right:40px;bottom:-50px;background:rgba(255,255,255,.09)"></span><div class="row"><span class="lb">Violations</span><span class="ico-w" style="background:rgba(255,255,255,.16)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#FFFFFF"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></span></div><div style="display:flex;gap:6px;position:relative"><span style="flex:1;height:10px;border-radius:5px;background:#FFFFFF"></span><span style="flex:1;height:10px;border-radius:5px;background:#FFFFFF"></span><span style="flex:1;height:10px;border-radius:5px;background:rgba(255,255,255,.3)"></span><span style="flex:1;height:10px;border-radius:5px;background:rgba(255,255,255,.3)"></span></div><div style="position:relative;display:flex;flex-direction:column;gap:8px"><div class="big">{{ count }} of 4</div><span class="sub">3 leads to suspension, 4 to termination</span></div></div>
+<div class="bt span2" style="background:#FBBF24;color:#1E293B"><span class="orb" style="width:200px;height:200px;right:-70px;top:-80px;background:rgba(15,23,42,.06)"></span><span class="orb" style="width:90px;height:90px;right:40px;bottom:-50px;background:rgba(15,23,42,.06)"></span><div class="row"><span class="lb">Current standing</span><span class="ico-w" style="background:rgba(15,23,42,.08)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#1E293B"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg></span></div><div style="position:relative;display:flex;flex-direction:column;gap:8px"><div class="mid">{{ standing }}</div><span class="sub">{{ standingNote }}</span></div></div>
+<a class="bt span2" href="Vendor-Ledger.dc.html" style="background:#1E3A8A;color:#FFFFFF"><span class="orb" style="width:200px;height:200px;right:-70px;top:-80px;background:rgba(255,255,255,.09)"></span><span class="orb" style="width:90px;height:90px;right:40px;bottom:-50px;background:rgba(255,255,255,.09)"></span><div class="row"><span class="lb">Outstanding balance</span><span class="ico-w" style="background:rgba(255,255,255,.16)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#FFFFFF"><circle cx="12" cy="12" r="9"/><path d="M10 17V7h3a3 3 0 0 1 0 6h-3M8 9.5h8M8 11.5h8"/></svg></span></div><div style="position:relative;display:flex;flex-direction:column;gap:8px"><div class="mid">₱12,360.00</div><span class="sub">Includes a ₱360.00 late penalty · pay at the property office</span></div></a>
+</div>
+<sc-if value="{{ showNext }}" hint-placeholder-val="{{ false }}"><div class="alert a-info" role="status"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div style="flex:1"><b>Final warning acknowledged {{ ackText }}</b>Think a violation is wrong? Press <b>Dispute</b> next to it below. You have 7 days from the day it was recorded. While a dispute is reviewed, that violation does not count.</div><button class="btn btn-ghost btn-sm" type="button" onClick="{{ hideNext }}">Got it</button></div></sc-if>
+
+<section class="card" style="overflow:hidden"><div class="card-h"><h2>Violations</h2><span class="small muted">You can dispute a violation within 7 days of the day it was recorded</span></div>
+<div class="card-b" style="padding-top:4px;padding-bottom:4px">
+<sc-for list="{{ items }}" as="it" hint-placeholder-count="2">
+<div style="border-bottom:1px solid #F1F5F9;padding:14px 0">
+<div class="feed-i" style="border:0;padding:0"><span class="ico {{ it.ico }}" style="width:32px;height:32px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></span><div class="tx" style="flex:1"><b>{{ it.type }}</b><p>{{ it.detail }}</p><p style="margin-top:6px"><span class="badge {{ it.badge }}">{{ it.status }}</span> <span class="small muted">{{ it.window }}</span></p></div>
+<sc-if value="{{ it.canDispute }}" hint-placeholder-val="{{ false }}"><button class="btn btn-secondary btn-sm" type="button" onClick="{{ it.open }}">Dispute</button></sc-if>
+<sc-if value="{{ it.hasDispute }}" hint-placeholder-val="{{ false }}"><button class="btn btn-ghost btn-sm" type="button" onClick="{{ it.toggle }}">{{ it.toggleText }}</button></sc-if></div>
+<sc-if value="{{ it.showDetail }}" hint-placeholder-val="{{ false }}">
+<div style="margin:12px 0 0 44px;padding:14px 16px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;display:flex;flex-direction:column;gap:12px">
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+<div style="display:flex;gap:8px;align-items:flex-start"><span class="ico ico-green" style="width:26px;height:26px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><div><b style="font-size:13px;color:#1E293B">1. Dispute sent</b><div class="small muted">{{ it.sentText }}</div></div></div>
+<div style="display:flex;gap:8px;align-items:flex-start"><span class="ico {{ it.s2ico }}" style="width:26px;height:26px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b style="font-size:13px;color:#1E293B">2. Property Manager reviews</b><div class="small muted">{{ it.s2text }}</div></div></div>
+<div style="display:flex;gap:8px;align-items:flex-start"><span class="ico {{ it.s3ico }}" style="width:26px;height:26px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></span><div><b style="font-size:13px;color:#1E293B">3. Decision</b><div class="small muted">{{ it.s3text }}</div></div></div>
+</div>
+<div style="font-size:13px"><b style="color:#1E293B">You wrote</b><p style="margin-top:2px">"{{ it.reason }}"</p><p class="small muted" style="margin-top:4px">Proof attached: {{ it.proofText }}</p></div>
+<sc-if value="{{ it.decided }}" hint-placeholder-val="{{ false }}"><div class="alert {{ it.outCls }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div><b>{{ it.outTitle }}</b>{{ it.outText }}</div></div></sc-if>
+<sc-if value="{{ it.pending }}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:8px;border-top:1px dashed #CBD5E1"><span class="small muted">Demo only, to show the vendor what each decision looks like:</span><button class="btn btn-ghost btn-sm" type="button" onClick="{{ it.demoRemove }}">Property Manager removes it</button><button class="btn btn-ghost btn-sm" type="button" onClick="{{ it.demoUphold }}">Property Manager upholds it</button></div></sc-if>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div></section>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:24px">
+<section class="card card-b" style="display:flex;flex-direction:column;gap:10px"><h3>How disputes work</h3>
+<ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:14px">
+<li><b>Acknowledge first.</b> If you have a final warning, press I acknowledge. This does not mean you agree with the violations.</li>
+<li><b>Press Dispute</b> next to the violation, within 7 days of the day it was recorded. After 7 days the button is gone.</li>
+<li><b>Explain what happened</b> in at least 10 characters. Attach proof if you have it, such as an official receipt or a screenshot (PDF, PNG or JPEG, up to 5 MB).</li>
+<li><b>While it is reviewed</b>, the violation is marked Under dispute and does not count toward suspension.</li>
+<li><b>The Property Manager decides</b>, gives a reason, and you get a notification. <b>Removed:</b> it stays in your history as Removed and never counts. <b>Upheld:</b> it counts again.</li>
+</ol></section>
+<section class="card card-b" style="display:flex;flex-direction:column;gap:10px"><h3>How to get back to good standing</h3>
+<ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px"><li>Pay your balance at the property office before the due date each month, then upload your receipt under Payments &amp; Proofs.</li><li>Upload your renewed permit before it expires. You get reminders 30, 7 and 1 days before.</li><li>Violations stop counting 12 months after they were recorded.</li></ul></section>
+</div>
+
+<sc-if value="{{ mustAck }}" hint-placeholder-val="{{ true }}">
+<div class="scrim" role="dialog" aria-modal="true" aria-labelledby="fw-t"><div class="modal">
+<div class="modal-h"><span class="ico ico-red"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg></span><div style="flex:1"><h2 id="fw-t">Final warning</h2><p class="small muted" style="margin-top:4px">Boutique 7 now has 2 violations in the last 12 months.</p></div></div>
+<div class="modal-b"><div class="alert a-warn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><div><b>One more violation leads to suspension</b>While suspended you can still view your ledger, pay and upload a permit, but you cannot open for business.</div></div>
+<div style="font-size:14px;display:flex;flex-direction:column;gap:6px"><b style="color:#1E293B">Your violations</b>
+<sc-for list="{{ items }}" as="it" hint-placeholder-count="2"><div style="display:flex;justify-content:space-between;gap:12px"><span>{{ it.type }}</span><span class="small muted">{{ it.ackNote }}</span></div></sc-for></div>
+<p style="font-size:14px">Acknowledging means you have read this notice. It does not mean you agree. If you think a violation is wrong, you can dispute it on the next screen with the Dispute button next to it.</p></div>
+<div class="modal-f"><button class="btn btn-primary" type="button" onClick="{{ ack }}">I acknowledge</button></div>
+</div></div>
+</sc-if>
+
+<sc-if value="{{ isDispute }}" hint-placeholder-val="{{ false }}">
+<div class="scrim" role="dialog" aria-modal="true" aria-labelledby="dp-t"><div class="modal">
+<div class="modal-h"><span class="ico ico-blue"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span><div style="flex:1"><h2 id="dp-t">Dispute this violation</h2><p class="small muted" style="margin-top:4px">It will not count toward suspension while the Property Manager reviews it.</p></div></div>
+<div class="modal-b">
+<div style="padding:12px 14px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;font-size:13px"><b style="color:#1E293B">{{ dType }}</b><p style="margin-top:2px">{{ dDetail }}</p><p class="small muted" style="margin-top:4px">{{ dWhen }}</p></div>
+<div class="field"><label for="dp-r">Why is this violation wrong?<span class="req">*</span></label><textarea id="dp-r" class="input {{ rCls }}" value="{{ reason }}" onChange="{{ setReason }}" placeholder="Explain what happened"></textarea>
+<div style="display:flex;justify-content:space-between;gap:8px"><span class="small muted">{{ rCount }}</span><button class="btn btn-ghost btn-sm" type="button" onClick="{{ fillExample }}">Use demo text</button></div><sc-if value="{{ rErr }}" hint-placeholder-val="{{ false }}"><span class="err"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>{{ rErr }}</span></sc-if></div>
+<div class="field"><span class="flabel">Attach proof (optional)</span>
+<sc-if value="{{ noProof }}" hint-placeholder-val="{{ true }}"><label class="drop {{ pCls }}" style="padding:16px"><input type="file" accept=".pdf,.png,.jpg,.jpeg" onChange="{{ onProof }}" aria-label="Choose proof file"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#64748B"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg><b style="color:#334155;font-size:13px">Click to attach a receipt or screenshot</b><span class="small muted">PDF, PNG or JPEG · up to 5 MB</span></label>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-ghost btn-sm" type="button" onClick="{{ demoProofOk }}">Demo: city receipt PDF</button><button class="btn btn-ghost btn-sm" type="button" onClick="{{ demoProofBad }}">Demo: .heic photo</button></div></sc-if>
+<sc-if value="{{ hasProof }}" hint-placeholder-val="{{ false }}"><div class="chip" style="{{ pChip }}"><span class="ico ico-blue"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></span><div style="flex:1;min-width:0"><b style="color:#1E293B;font-size:13px">{{ pName }}</b><div class="small muted">{{ pMeta }}</div></div><button class="btn btn-ghost btn-sm" type="button" onClick="{{ removeProof }}">Remove</button></div></sc-if>
+<sc-if value="{{ pErr }}" hint-placeholder-val="{{ false }}"><span class="err"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>{{ pErr }}</span></sc-if></div>
+<div style="font-size:13px"><b style="color:#1E293B">What happens next</b><p class="muted" style="margin-top:2px">The violation changes to Under dispute right away. The Property Manager is asked to decide within 7 days, gives a reason, and you get a notification either way. You can only dispute a violation once.</p></div>
+</div>
+<div class="modal-f"><button class="btn btn-secondary" type="button" onClick="{{ close }}">Cancel</button><button class="btn btn-primary" type="button" onClick="{{ send }}">Send dispute</button></div>
+</div></div>
+</sc-if>
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div class="toasts"><div class="toast" role="status"><span class="bar" style="background:#16A34A"></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:#16A34A"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><div><b>{{ toastT }}</b>{{ toast }}</div><button class="x" type="button" aria-label="Dismiss" onClick="{{ dismiss }}"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg></button></div></div></sc-if>
+
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1560}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { acked: false, ackAt: null, hideNext: false, open: -1, reason: '', tried: false, proof: null, toast: '', toastT: '', expanded: -1, items: [
+      { type: 'Late payment', detail: 'November rent of ₱12,000.00 unpaid after the 5 grace days. A 3% penalty of ₱360.00 was added.', status: 'Active', back: 29 },
+      { type: 'Expired permit not renewed', detail: 'Your permit expired Nov 30, 2026 and no renewed permit was uploaded within 7 days.', status: 'Active', back: 3 } ] };
+  }
+  _rec(back) { return this._ymd(new Date(this._now().getTime() - back * 86400000)); }
+  _long(ymd) { const p = ymd.split('-'); return this._fmt(new Date(Date.UTC(+p[0], +p[1] - 1, +p[2], 4)), { month: 'short', day: 'numeric', year: 'numeric' }); }
+  _proofErr(f) {
+    if (!f) return '';
+    const ext = (f.name.split('.').pop() || '').toLowerCase();
+    if (['pdf', 'png', 'jpg', 'jpeg'].indexOf(ext) < 0) return f.name + ' can\'t be used. Attach a PDF, PNG or JPEG.';
+    if (f.size > 5 * 1048576) return f.name + ' is ' + (f.size / 1048576).toFixed(1) + ' MB. The limit is 5 MB.';
+    return '';
+  }
+  componentDidMount() { this._tick = setInterval(() => this.forceUpdate(), 30000); }
+  componentWillUnmount() { clearInterval(this._tick); if (this.t) clearTimeout(this.t); if (this.t2) clearTimeout(this.t2); }
+  _now() { return new Date(); }
+  _ymd(d) { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Manila', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d || this._now()); }
+  _dn(ymd) { const p = ymd.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000; }
+  _days(from, to) { return this._dn(to || this._ymd()) - this._dn(from); }
+  _pl(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+  _fmt(d, o) { return new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: 'Asia/Manila' }, o)).format(d); }
+  _late(due) { const n = this._days(due); return n > 0 ? this._pl(n, 'day') : (n === 0 ? 'due today' : 'not yet due'); }
+  _lateN(due) { return Math.max(0, this._days(due)); }
+  _lateCls(due) { const n = this._days(due); return n > 15 ? 'b-red' : (n > 0 ? 'b-orange' : 'b-gray'); }
+  _ago(iso) {
+    const d = new Date(iso), m = Math.floor((this._now() - d) / 60000);
+    if (m < 1) return 'just now';
+    if (m < 60) return m + ' min ago';
+    const days = this._days(this._ymd(d));
+    if (days === 0) return Math.floor(m / 60) + ' h ago';
+    if (days === 1) return 'Yesterday';
+    if (days < 7) return days + ' days ago';
+    return this._fmt(d, { month: 'short', day: 'numeric' });
+  }
+  _stamp(iso) {
+    const d = new Date(iso), n = this._days(this._ymd(d)), t = this._fmt(d, { hour: 'numeric', minute: '2-digit' });
+    return (n === 0 ? 'Today ' : n === 1 ? 'Yesterday ' : this._fmt(d, { month: 'short', day: 'numeric' }) + ', ') + t;
+  }
+  _left(ymd) { const n = -this._days(ymd); return n > 1 ? 'in ' + n + ' days' : n === 1 ? 'tomorrow' : n === 0 ? 'today' : this._pl(-n, 'day') + ' ago'; }
+  _ends(ymd) { const n = -this._days(ymd); return n > 0 ? 'Ends in ' + this._pl(n, 'day') : n === 0 ? 'Ends today' : 'Ended ' + this._pl(-n, 'day') + ' ago'; }
+  _endsCls(ymd) { const n = -this._days(ymd); return n <= 0 ? 'b-gray' : n <= 30 ? 'b-orange' : 'b-yellow'; }
+  _exp(ymd) { const n = -this._days(ymd); return n > 0 ? 'Expiring in ' + this._pl(n, 'day') : n === 0 ? 'Expires today' : 'Expired ' + this._pl(-n, 'day') + ' ago'; }
+  _waiting(ymd) { const n = this._days(ymd); return n <= 0 ? 'Submitted today' : 'Waiting ' + this._pl(n, 'day'); }
+  _cd(iso) { const ms = new Date(iso) - this._now(); if (ms <= 0) return ''; const m = Math.floor(ms / 60000), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mm = m % 60; return (d ? d + 'd ' : '') + (d || h ? h + 'h ' : '') + mm + 'm'; }
+  _past(iso) { return this._now() >= new Date(iso); }
+  _today() { return this._fmt(this._now(), { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }); }
+  _todayShort() { return this._fmt(this._now(), { month: 'short', day: 'numeric', year: 'numeric' }); }
+  _dayShort() { return this._fmt(this._now(), { weekday: 'short', month: 'short', day: 'numeric' }); }
+  _live() {
+    return {
+      today: this._today(), todayShort: this._todayShort(), dayShort: this._dayShort()
+    };
+  }
+  renderVals() {
+    const s = this.state;
+    const upd = (i, o) => this.setState({ items: this.state.items.map((q, j) => j === i ? Object.assign({}, q, o) : q) });
+    const items = s.items.map((it, i) => {
+      const rec = this._rec(it.back), days = this._days(rec), left = 7 - days;
+      const disputed = !!it.sentAt, pending = it.status === 'Under dispute', decided = !!it.decision;
+      const decideBy = disputed ? this._long(this._ymd(new Date(new Date(it.sentAt).getTime() + 7 * 86400000))) : '';
+      return {
+        type: it.type, detail: it.detail, status: it.status,
+        badge: it.status === 'Active' ? 'b-red' : (pending ? 'b-blue' : 'b-gray'), ico: it.status === 'Active' ? 'ico-red' : 'ico-slate',
+        window: pending ? 'Recorded ' + this._long(rec) + ' · waiting for the Property Manager'
+          : decided ? 'Recorded ' + this._long(rec) + ' · dispute ' + (it.decision === 'removed' ? 'accepted' : 'not accepted')
+          : (left > 0 ? 'Recorded ' + this._long(rec) + ' · ' + this._pl(left, 'day') + ' left to dispute' : 'Recorded ' + this._long(rec) + ' · dispute window closed'),
+        ackNote: left > 0 ? 'can be disputed for ' + this._pl(left, 'more day') : 'dispute window closed',
+        canDispute: s.acked && it.status === 'Active' && !disputed && left > 0,
+        hasDispute: disputed, showDetail: disputed && s.expanded === i, toggleText: s.expanded === i ? 'Hide my dispute' : 'View my dispute',
+        toggle: () => this.setState({ expanded: this.state.expanded === i ? -1 : i }),
+        sentText: disputed ? this._stamp(it.sentAt) : '',
+        s2ico: decided ? 'ico-green' : 'ico-blue', s2text: decided ? 'Done' : 'In progress · decision due by ' + decideBy,
+        s3ico: decided ? (it.decision === 'removed' ? 'ico-green' : 'ico-red') : 'ico-slate',
+        s3text: decided ? (it.decision === 'removed' ? 'Removed · ' + this._stamp(it.decidedAt) : 'Upheld · ' + this._stamp(it.decidedAt)) : 'Waiting',
+        reason: it.reason || '', proofText: it.proof || 'none',
+        decided, pending,
+        outCls: it.decision === 'removed' ? 'a-success' : 'a-warn',
+        outTitle: it.decision === 'removed' ? 'Violation removed' : 'Violation upheld',
+        outText: it.decision === 'removed' ? 'Reason from the Property Manager: "The city receipt shows the renewal was paid on Nov 26. The upload failure was on our side." It stays in your history as Removed and never counts.' : 'Reason from the Property Manager: "No renewed permit is on file. Upload your renewed permit to avoid another violation." It counts again toward your standing.',
+        demoRemove: () => { upd(i, { status: 'Removed', decision: 'removed', decidedAt: this._now().toISOString() }); this.setState({ toastT: 'Decision received', toast: 'The Property Manager removed this violation.' }); },
+        demoUphold: () => { upd(i, { status: 'Active', decision: 'upheld', decidedAt: this._now().toISOString() }); this.setState({ toastT: 'Decision received', toast: 'The Property Manager upheld this violation.' }); },
+        open: () => this.setState({ open: i, reason: '', tried: false, proof: null })
+      };
+    });
+    const count = s.items.filter((i) => i.status === 'Active').length;
+    const rErr = s.tried && s.reason.trim().length < 10 ? 'Write at least 10 characters.' : '';
+    const pErr = this._proofErr(s.proof);
+    const cur = s.open >= 0 ? s.items[s.open] : null, curRec = cur ? this._rec(cur.back) : '', curLeft = cur ? 7 - this._days(curRec) : 0;
+    const n = s.reason.trim().length;
+    return {
+      t: this._live(),
+      items, count, pct: (count / 4 * 100) + '%',
+      standing: count >= 2 ? 'Final warning' : (count === 1 ? 'Warning' : 'Good standing'),
+      standingNote: s.acked ? 'Acknowledged ' + this._stamp(s.ackAt) : 'Please acknowledge the final warning',
+      mustAck: !s.acked, ack: () => this.setState({ acked: true, ackAt: this._now().toISOString() }),
+      showNext: s.acked && !s.hideNext, ackText: s.acked ? this._stamp(s.ackAt) : '', hideNext: () => this.setState({ hideNext: true }),
+      isDispute: s.open >= 0, dType: cur ? cur.type : '', dDetail: cur ? cur.detail : '',
+      dWhen: cur ? 'Recorded ' + this._long(curRec) + ' · ' + this._pl(curLeft, 'day') + ' left to dispute' : '',
+      reason: s.reason, rErr, rCls: rErr ? 'is-err' : '', setReason: (ev) => this.setState({ reason: ev.target.value }),
+      rCount: n >= 10 ? n + ' characters' : n + ' of 10 characters minimum',
+      fillExample: () => this.setState({ reason: 'I uploaded the renewed permit on Nov 26 but the upload failed. Attached the official receipt from the city.' }),
+      noProof: !s.proof, hasProof: !!s.proof, pName: s.proof ? s.proof.name : '',
+      pMeta: s.proof ? (s.proof.size / 1048576).toFixed(1) + ' MB · ' + (pErr ? 'not accepted' : 'ready to send') : '',
+      pChip: pErr ? 'border-color:#FCA5A5;background:#FEF2F2' : 'border-color:#86EFAC;background:#F0FDF4', pErr, pCls: pErr ? 'is-err' : '',
+      onProof: (ev) => { const f = ev.target.files && ev.target.files[0]; if (f) this.setState({ proof: { name: f.name, size: f.size } }); },
+      demoProofOk: () => this.setState({ proof: { name: 'city_renewal_receipt.pdf', size: 864000 } }),
+      demoProofBad: () => this.setState({ proof: { name: 'receipt_photo.heic', size: 2100000 } }),
+      removeProof: () => this.setState({ proof: null }),
+      close: () => this.setState({ open: -1 }),
+      send: () => {
+        if (this.state.reason.trim().length < 10 || this._proofErr(this.state.proof)) { this.setState({ tried: true }); return; }
+        const i = this.state.open, pf = this.state.proof;
+        upd(i, { status: 'Under dispute', sentAt: this._now().toISOString(), reason: this.state.reason.trim(), proof: pf ? pf.name : '' });
+        this.setState({ open: -1, expanded: i, toastT: 'Dispute sent', toast: 'It no longer counts while the Property Manager reviews it. You will be notified of the decision.' });
+      },
+      toast: s.toast, toastT: s.toastT, dismiss: () => this.setState({ toast: '' })
+    };
+  }
+}
+</script>
+</body>
+</html>
