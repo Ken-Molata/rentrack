@@ -6,7 +6,7 @@ export function AuthAside() {
     <aside style={{ flex: "1 1 420px", background: "#0F172A", color: "#CBD5E1", padding: "48px clamp(24px,5vw,72px)", display: "flex", flexDirection: "column", gap: 40, justifyContent: "space-between" }}>
       <div className="brand" style={{ padding: 0 }}><div className="logo"><Icon name="building" /></div>Rent<span>Track</span></div>
       <div style={{ display: "flex", flexDirection: "column", gap: 20, maxWidth: 460 }}>
-        <h1 style={{ color: "#fff", fontSize: 36, lineHeight: 1.15 }}>Every unit, permit and peso — in one traceable workflow.</h1>
+        <h1 style={{ color: "#fff", fontSize: 30, lineHeight: 1.2, letterSpacing: "-.025em" }}>Every unit, permit and peso — in one traceable workflow.</h1>
         <p style={{ fontSize: 16, lineHeight: 1.6, color: "#94A3B8" }}>Commercial space allocation, ledger and compliance management for property teams and their vendors.</p>
         <div style={{ display: "flex", flexDirection: "column", gap: 14, marginTop: 8 }}>
           <div style={{ display: "flex", gap: 12, alignItems: "center" }}>

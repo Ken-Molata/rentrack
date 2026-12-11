@@ -295,3 +295,18 @@ a.u:hover{text-decoration:none;filter:brightness(.98)}
   .m-nav .tab.on{color:#2563EB}
   .app.vendor .ph{flex-direction:column;align-items:stretch}
 }
+
+/* Global polish (team request): one pass over shared pieces so every screen breathes. */
+.brand span{margin-left:-10px}                 /* "RentTrack" reads as one word next to the logo */
+.content{padding:28px 32px;gap:24px}
+.ph h1{font-size:26px}
+.nav a{height:auto;min-height:40px;padding:9px 12px;line-height:1.25}
+.nav.compact a{min-height:36px;padding:7px 12px}
+.t td{line-height:1.45}
+.t td:first-child{min-width:170px}
+.card-h{padding:18px 24px}.card-b{padding:24px}
+.kv{gap:14px 20px}
+.alert{line-height:1.5}
+.input,select.input{transition:border-color .15s,box-shadow .15s}
+.btn{transition:background .15s,border-color .15s,color .15s}
+@media (max-width:700px){.content{padding:20px 16px}.ph h1{font-size:22px}}
