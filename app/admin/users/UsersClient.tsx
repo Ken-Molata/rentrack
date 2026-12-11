@@ -16,14 +16,20 @@ async function post(url: string, body: unknown) {
 /** Shows a one-time password link for the admin to give the person at the office. */
 function LinkModal({ title, sub, link, onClose }: { title: string; sub: string; link: string; onClose: () => void }) {
   const [copied, setCopied] = useState(false);
-  const copy = async () => { try { await navigator.clipboard.writeText(link); setCopied(true); } catch { setCopied(false); } };
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(link); setCopied(true); }
+    catch { (document.getElementById("pw-link-v") as HTMLInputElement | null)?.select(); setCopied(false); }
+  };
   return (
     <Modal id="pw-link" title={title} icon="lock" tone="blue" onClose={onClose} sub={sub}
       footer={<><button className="btn btn-secondary" type="button" onClick={onClose}>Done</button>
-        <button className="btn btn-primary" type="button" onClick={copy}>{copied ? "Copied" : "Copy link"}</button></>}>
+        <button className="btn btn-primary" type="button" onClick={copy}>{copied ? "Copied. Paste it in your message app" : "Copy link"}</button></>}>
       <div className="field"><label htmlFor="pw-link-v">One-time link</label>
         <input id="pw-link-v" className="input" readOnly value={link} onFocus={(e) => e.target.select()} /></div>
-      <p className="small muted">Give it only to this person, in person or by message. It works once. Making a new link cancels this one.</p>
+      <div className="alert a-warn" role="note"><Icon name="alert" /><div><b>RentTrack does not send this link</b>
+        Copy link only copies it on this computer. To send it, paste it into your own phone or messaging app (SMS, Viber or Messenger) outside RentTrack.
+        Check the person&apos;s valid ID first, and send it only to their own number on file, never to a group chat. Anyone who has the link can set the password.
+        It works once; making a new link cancels this one.</div></div>
     </Modal>
   );
 }
