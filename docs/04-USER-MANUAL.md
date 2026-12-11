@@ -366,7 +366,7 @@ The decision is then **Approve**, **Request more info**, or **Reject**, each wit
 
 - Every required field is marked with a red asterisk.
 - Each field is checked as soon as the applicant types in it. A red message under the field says what is wrong and how to fix it. A green message confirms the field is correct.
-- The **Continue** and **Submit application** buttons stay locked until every field on that step is correct. Next to the button, RentTrack shows how many items are left, with a **Show me** link that highlights them.
+- If a field on the step is missing or wrong, clicking **Continue** or **Submit application** keeps you on the step, shows the message under each field to correct, and moves to the first one.
 - Each uploaded file is checked right away for type (PDF, PNG, or JPEG) and size (5 MB or less). A failed upload shows the reason and a **Try again** button.
 
 | Field | Rule | Example message |

@@ -71,7 +71,12 @@ export function ApplyClient(props: {
   const bad = keys.filter((k) => all[k]);
   const n = bad.length;
   const regBusy = checking && (step === 2 || (step === 1 && !skipAccount));
-  const left = n ? `${n === 1 ? "1 item left to fix" : `${n} items left to fix`}${all.docs && step === 3 ? ` (${all.docs})` : ""}` : "";
+  // Team decision 2026-12-11: no "N items left to fix" counter. Continue stays clickable; a click with errors
+  // shows every message on the step and moves to the first one.
+  const reveal = () => {
+    setShowAll((p) => ({ ...p, [step]: true }));
+    requestAnimationFrame(() => document.querySelector<HTMLElement>("main .is-err, main [role=alert], main .err")?.scrollIntoView({ block: "center" }));
+  };
 
   const set = (k: keyof ApplyForm) => (ev: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const v = ev.target.value;
@@ -141,8 +146,7 @@ export function ApplyClient(props: {
     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap", borderTop: "1px solid #F1F5F9", paddingTop: 16 }}>
       {backable ? <button className="btn btn-secondary" type="button" onClick={() => setStep((s) => Math.max(1, s - 1))}>Back</button> : <span />}
       <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
-        {left && <span className="small" style={{ color: "#854D0E" }}>{left} <button type="button" className="linkbtn" onClick={() => setShowAll((p) => ({ ...p, [step]: true }))}>Show me</button></span>}
-        <button className="btn btn-primary" type="button" onClick={next} disabled={n > 0 || regBusy}>Continue</button>
+        <button className="btn btn-primary" type="button" onClick={n > 0 ? reveal : next} disabled={regBusy}>Continue</button>
       </div>
     </div>
   );
@@ -182,7 +186,6 @@ export function ApplyClient(props: {
             <div className="field"><label htmlFor="ap-pw2">Confirm password<span className="req">*</span></label>
               <input id="ap-pw2" className={`input ${cls("pw2")}`} type="password" value={f.pw2} onChange={set("pw2")} autoComplete="new-password" /><Msg err={shown.pw2} ok={ok.pw2} /></div>
           </div>
-          <div className="alert a-info"><Icon name="info" /><div><b>No codes to enter</b>We don&apos;t send verification links or SMS codes. Type your email and number carefully. The compliance officer checks them against your documents, and the leasing office may call this number.</div></div>
           {footer(go(2), false)}
         </section>
       )}
@@ -305,6 +308,7 @@ export function ApplyClient(props: {
           })}
           {cam && <CameraCapture kind={cam.kind} onClose={() => setCam(null)} onPhoto={(file) => void pick(cam.k, file)} />}
           <p className="small muted">Applications must be submitted by the business owner. Applications filed by a representative are not accepted.</p>
+          <Msg err={shown.docs} />
           {footer(go(4))}
         </section>
       )}
@@ -324,8 +328,8 @@ export function ApplyClient(props: {
           {failMsg && <div className="alert a-error" role="alert"><Icon name="alert" /><div>{failMsg}</div></div>}
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap", borderTop: "1px solid #F1F5F9", paddingTop: 16 }}>
             <button className="btn btn-secondary" type="button" onClick={() => setStep(3)}>Back</button>
-            <div style={{ display: "flex", gap: 12, alignItems: "center" }}>{left && <span className="small" style={{ color: "#854D0E" }}>{left}</span>}
-              <button className="btn btn-primary" type="button" onClick={submit} disabled={n > 0 || submitting}>{submitting && <span className="spin" />}{submitting ? "Matching details and checking for duplicates…" : "Submit application"}</button></div>
+            <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+              <button className="btn btn-primary" type="button" onClick={n > 0 ? reveal : submit} disabled={submitting}>{submitting && <span className="spin" />}{submitting ? "Matching details and checking for duplicates…" : "Submit application"}</button></div>
           </div>
         </section>
       )}

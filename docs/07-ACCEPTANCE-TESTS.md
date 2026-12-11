@@ -59,8 +59,8 @@ test id, pass or fail, note.
 
 | ID | Check | Expected |
 |---|---|---|
-| M4-1 | Open /apply | 4 steps: "1. Create your account", "2. Owner, business and unit", "3. Upload your documents", "4. Review and submit". Info box "No codes to enter". No OTP, SMS or email code anywhere. |
-| M4-2 | Type an invalid mobile number | "Use an 11-digit number starting with 09, e.g. 0917 555 0143." Continue disabled with "N items left to fix" and a Show me link |
+| M4-1 | Open /apply | 4 steps: "1. Create your account", "2. Owner, business and unit", "3. Upload your documents", "4. Review and submit". No OTP, SMS or email code anywhere. (The "No codes to enter" box was removed by team decision 2026-12-11.) |
+| M4-2 | Type an invalid mobile number | "Use an 11-digit number starting with 09, e.g. 0917 555 0143." Clicking Continue stays on the step and shows every message (counter removed by team decision 2026-12-11) |
 | M4-3 | Step 2, TIN 100-200-304-000 | "This TIN is already registered to a vendor account. Log in instead, or visit the property office if you think this is a mistake." |
 | M4-4 | Step 2, business name "John's Coffee" | "A vendor with this business name is already registered. If it's yours, log in. If not, use the exact name on your registration certificate, including any branch name." |
 | M4-5 | Step 2, TIN 552-552-552-000 (banned V-066) | "We can't accept this online. Please visit the property office with your valid ID." on TIN, ID number and registration number; cannot continue; the word "banned" appears nowhere |

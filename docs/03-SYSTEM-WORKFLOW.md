@@ -421,7 +421,7 @@ This replaces the simple check in 5.2 step 4. The review screen shows the permit
 
 1. **System action (browser):** Validates each field when its value changes, using the same rules the server applies on submit.
 2. **System action:** Shows a red message under an invalid field (what is wrong and how to fix it), a green message under a correct one, and marks required fields with an asterisk.
-3. **System action:** Keeps **Continue** and **Submit application** disabled while any field on the step is invalid, and shows "N items left to fix" with a **Show me** link that reveals every remaining message.
+3. **System action:** While any field on the step is invalid, clicking **Continue** or **Submit application** does not move on; it shows every remaining message on the step and scrolls to the first one. (Team decision 2026-12-11: no "N items left to fix" counter.)
 4. **System action (upload):** Checks type and size the moment a file is chosen. On failure, shows the file name, the reason, and a **Try again** button. On success, shows a green confirmation.
 5. **System action (server, on submit):** Re-runs every rule. If anything fails, the submission is refused and the same messages are shown. Nothing is saved until all rules pass.
 

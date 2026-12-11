@@ -43,24 +43,24 @@ async function snap(page: Page, button: string, dialog: string) {
   await expect(cam).toHaveCount(0);
 }
 
-test("M4-1 /apply has four steps, a no-codes notice and no code fields", async ({ page }) => {
+test("M4-1 /apply has four steps and no code fields", async ({ page }) => {
   await page.goto("/apply");
   await expect(page.getByRole("heading", { name: "1. Create your account" })).toBeVisible();
   const steps = page.getByRole("navigation", { name: "Application steps" });
   for (const s of ["Account", "Owner and business", "Documents", "Review"]) await expect(steps).toContainText(s);
-  await expect(page.getByText("No codes to enter")).toBeVisible();
+  await expect(page.getByText("No codes to enter")).toHaveCount(0);
   const body = (await page.locator("main").innerText()).toLowerCase();
   expect(body).not.toMatch(/\botp\b|one-time|verification code|sms code to|enter the code/);
   await expect(page.locator("input[autocomplete='one-time-code']")).toHaveCount(0);
 });
 
-test("M4-2 invalid mobile: message, Continue disabled, items left with Show me", async ({ page }) => {
+test("M4-2 invalid mobile: message; Continue shows every message and stays on the step; no counter", async ({ page }) => {
   await page.goto("/apply");
   await page.locator("#ap-mob").fill("0917 55");
   await expect(page.getByText("Use an 11-digit number starting with 09, e.g. 0917 555 0143.")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Continue" })).toBeDisabled();
-  await expect(page.getByText("5 items left to fix")).toBeVisible();
-  await page.getByRole("button", { name: "Show me" }).click();
+  await expect(page.getByText(/items? left to fix/)).toHaveCount(0);
+  await page.getByRole("button", { name: "Continue" }).click();
+  await expect(page.getByRole("heading", { name: "1. Create your account" })).toBeVisible();
   await expect(page.getByText("Email is required.")).toBeVisible();
   await expect(page.getByText("Password is required.")).toBeVisible();
 });
@@ -75,7 +75,6 @@ test("M4-3, M4-4, M4-5, M4-6, M4-7 registry check and unit list on step 2", asyn
   // M4-3
   await step2(page, { tin: "100-200-304-000" });
   await expect(page.getByText("This TIN is already registered to a vendor account. Log in instead, or visit the property office if you think this is a mistake.")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Continue" })).toBeDisabled();
   // M4-4
   await page.locator("#ap-tin").fill("301-554-118-000");
   await page.locator("#ap-biz").fill("John's Coffee");
@@ -86,7 +85,6 @@ test("M4-3, M4-4, M4-5, M4-6, M4-7 registry check and unit list on step 2", asyn
   const msg = "We can't accept this online. Please visit the property office with your valid ID.";
   await expect(page.getByText(msg)).toHaveCount(3);
   await expect(page.getByText("We can't continue this application online")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Continue" })).toBeDisabled();
   expect((await page.content()).toLowerCase()).not.toContain("banned");
   // M4-6
   await page.locator("#ap-tin").fill("301-554-118-000");
@@ -145,7 +143,8 @@ test("5.6 full application: submit, reference issued, logged in, In review", asy
   await page.locator("#ap-pexp").fill("2027-12-31");
   await page.getByRole("button", { name: "Continue" }).click();
   await expect(page.getByRole("heading", { name: "4. Review and submit" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Submit application" })).toBeDisabled();
+  await page.getByRole("button", { name: "Submit application" }).click();
+  await expect(page.getByText("Tick the box to give consent.")).toBeVisible();
   await page.getByText("I confirm the information is true").click();
   await page.getByRole("button", { name: "Submit application" }).click();
   await expect(page.getByText("Application submitted")).toBeVisible();
