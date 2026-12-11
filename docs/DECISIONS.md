@@ -120,6 +120,7 @@ spec go in `08-KNOWN-GAPS-AND-DECISIONS.md` instead.
 | 2026-12-11 | Vendor dashboard texts | Screen G's yellow permit banner has no wording: "Renew your permit" / "Your permit expires <date> (Expiring in N days). Upload your renewal before then." with Upload renewal; after expiry the mirror screen's "Your permit expired. Upload a renewal within 7 days to avoid a violation." The standing card's summary lists the active violations by type and date and gives advice by type (pay your balance, keep your permit current, follow the space rules). The delinquent banner names the oldest unpaid due date and the latest late fee. | `03` 7.1, HF-Mirror-States 09. | G |
 | 2026-12-11 | Phone layout | Below 700 px the vendor portal uses Vendor-Mobile's layout: dark header with Open menu (a drawer with the full menu), RentTrack and the bell; a bottom bar with Home, Ledger, Permits, Log out; the dashboard switches to the phone cards. Other portal pages keep their content in one column; wide tables scroll sideways inside their card. Staff pages are not redesigned for phones. | `03` 7 intro; only the dashboard has a phone design. | G (mobile) |
 | 2026-12-11 | Staff notification panel | The Reminder rules panel on screen S is read-only; "Edit in Settings →" shows for the System Administrator only, the one role that can open Settings. | Screen S, RBAC. | S |
+| 2026-12-11 | No ban override | Team decision: the System Administrator override for assigning a banned vendor (`03` 10.6 step 4) is not built. A banned vendor can never be assigned a unit. | Team asked to keep the scope small. | AK |
 
 ## Schema changes after the seed
 
@@ -152,7 +153,6 @@ spec go in `08-KNOWN-GAPS-AND-DECISIONS.md` instead.
 | 2026-12-11 | Should the vendor be told when they are flagged for an in-person check (3 rejected permits)? Built: staff only. | No |
 | 2026-12-11 | Is the reservation fee credited to the deposit when the lease is signed (screen AR says so)? Built: the fee is posted and paid on the ledger; the deposit amount on Assign Vendor is not reduced automatically. | No |
 | 2026-12-11 | Should a vendor be able to reserve more than one unit at a time? Built: one live hold per vendor. | No |
-| 2026-12-11 | `03` 10.6 step 4 lets the System Administrator override a ban when assigning a unit. No screen shows it. Built: not offered. Is it wanted? | No |
 | 2026-12-11 | Should a vendor be asked to acknowledge again when a disputed violation is upheld? Built: only when a new violation is recorded after the last acknowledgment. | No |
 | 2026-12-11 | Can a suspended vendor dispute a violation? Built: no, they contact the property office. | No |
 | 2026-12-11 | Should a notification have its own stored link? Built: the link is worked out from the category and title. | No |
