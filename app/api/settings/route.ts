@@ -8,7 +8,7 @@ import { q1, tx } from "@/lib/db";
 import { parseBody } from "@/lib/api";
 import { requireApi } from "@/lib/guard";
 import { clientIp } from "@/lib/session";
-import { settingsErrors, VIOLATION_KEYS } from "@/lib/settings-rules";
+import { ALL_SETTING_FIELDS, settingsErrors, TAB_FIELDS, VIOLATION_KEYS } from "@/lib/settings-rules";
 
 const Body = z.object({ values: z.record(z.string(), z.string().max(10)), password: z.string().max(200).default("") });
 
@@ -18,7 +18,10 @@ export async function POST(req: Request) {
   const b = await parseBody(req, Body);
   if (b.error) return b.error;
   const ip = await clientIp();
-  const fields = settingsErrors(b.data.values);
+  // The tab being saved: Violations & Verification (screen AN) or a screen T tab with stored numbers.
+  const list = Object.values(TAB_FIELDS).find((l) => l.some((f) => f.key in b.data.values)) ?? VIOLATION_KEYS;
+  void ALL_SETTING_FIELDS;
+  const fields = settingsErrors(b.data.values, list);
   if (Object.keys(fields).length) {
     const n = Object.keys(fields).length;
     return NextResponse.json({ title: `Please fix ${n} ${n === 1 ? "field" : "fields"}`, error: "Your changes weren't saved.", fields }, { status: 422 });
@@ -30,7 +33,7 @@ export async function POST(req: Request) {
   }
   const changed = await tx(async (c) => {
     const before: Record<string, string> = {}, after: Record<string, string> = {};
-    for (const f of VIOLATION_KEYS) {
+    for (const f of list) {
       const next = String(Number(b.data.values[f.key]));
       const cur = (await c.query<{ value: string }>("SELECT value FROM settings WHERE key = $1 FOR UPDATE", [f.key])).rows[0]?.value;
       if (cur === next) continue;

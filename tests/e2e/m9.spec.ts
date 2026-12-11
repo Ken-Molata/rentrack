@@ -1,0 +1,92 @@
+// 07 M9. Admin modules and role dashboards (lean). Resets the database before it starts.
+import { execSync } from "node:child_process";
+import { expect, test, type Browser, type Page } from "@playwright/test";
+import { VIOLATION_KEYS } from "../../lib/settings-rules";
+import { db, loginAs, PW } from "./helpers";
+
+test.describe.configure({ mode: "serial" });
+test.beforeAll(() => { execSync("npm run -s db:reset", { stdio: "ignore" }); });
+
+const LANDING: Record<string, string> = { pm: "/pm", compliance: "/compliance", finance: "/finance", leasing: "/leasing", admin: "/admin" };
+async function staff(browser: Browser, who: string): Promise<Page> {
+  const p = await (await browser.newContext()).newPage();
+  await loginAs(p, `${who}@renttrack.demo`, LANDING[who]);
+  return p;
+}
+const post = (p: Page, url: string, body: unknown) => p.evaluate(async ([u, b]) => {
+  const r = await fetch(u as string, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) });
+  return { status: r.status, json: await r.json().catch(() => ({})) };
+}, [url, body] as const);
+
+test("M9-1 vendors list shows registry, ban date and blocked fields; Banned filter", async ({ browser }) => {
+  const p = await staff(browser, "admin");
+  await p.goto("/admin/vendors");
+  await expect(p.locator("[data-registry]", { hasText: "Registered" }).first()).toBeVisible();
+  const banned = p.locator("[data-ban]").first();
+  await expect(banned).toContainText(/Banned .* blocked/);
+  await p.goto("/admin/vendors?status=Banned");
+  const accounts = await p.locator("[data-account]").allTextContents();
+  expect(accounts.length).toBeGreaterThan(0);
+  expect(accounts.every((a) => a.includes("Banned"))).toBe(true);
+});
+
+test("M9-2 V-104 profile shows standing and registry", async ({ browser }) => {
+  const p = await staff(browser, "admin");
+  await p.goto("/admin/vendors/V-104");
+  const s = p.getByRole("region", { name: "Standing and registry" });
+  await expect(s).toContainText("3 of 4 active violations in 12 months");
+  await expect(s.locator("[data-standing]")).toContainText("Suspension recommended");
+  await expect(s.locator("[data-registry]")).toContainText("Registered");
+});
+
+test("M9-3 a deactivated staff email cannot be used for a new user", async ({ browser }) => {
+  const p = await staff(browser, "admin");
+  await p.goto("/admin/users");
+  const email = "temp.staff@renttrack.demo";
+  const made = await post(p, "/api/users", { name: "Temp Staff", email, role: "front_desk" });
+  expect(made.status).toBe(200);
+  const id = (await db<{ id: number }>("SELECT id FROM users WHERE email = $1", [email]))[0].id;
+  expect((await post(p, `/api/users/${id}/status`, { op: "deactivate", typed: "DEACTIVATE" })).status).toBe(200);
+  const again = await post(p, "/api/users", { name: "Temp Staff", email, role: "front_desk" });
+  expect(again.status).toBe(422);
+  expect(JSON.stringify(again.json)).toContain("This email belongs to a deactivated account (Temp Staff). Reactivate that account instead of creating a new one.");
+  expect((await db("SELECT 1 FROM audit_log WHERE action = 'USER_CREATE_BLOCKED'")).length).toBe(1);
+});
+
+test("M9-4 grace days change is saved and audited with before and after", async ({ browser }) => {
+  const p = await staff(browser, "admin");
+  await p.goto("/admin/settings");
+  const rows = await db<{ key: string; value: string }>("SELECT key, value FROM settings WHERE key = ANY($1)", [VIOLATION_KEYS.map((f) => f.key)]);
+  const values = Object.fromEntries(rows.map((r) => [r.key, r.value]));
+  values.grace_days = "6";
+  const r = await post(p, "/api/settings", { values, password: PW });
+  expect(r.status).toBe(200);
+  expect((await db<{ value: string }>("SELECT value FROM settings WHERE key = 'grace_days'"))[0].value).toBe("6");
+  const a = await db<{ before_val: Record<string, string>; after_val: Record<string, string> }>(
+    "SELECT before_val, after_val FROM audit_log WHERE action = 'SETTINGS_UPDATED' AND result = 'success' ORDER BY id DESC LIMIT 1");
+  expect(a[0].before_val.grace_days).toBe("5");
+  expect(a[0].after_val.grace_days).toBe("6");
+  // Jobs read settings on every run, so the next run uses the new value without a restart.
+  execSync("npm run -s job -- overdue", { stdio: "ignore" });
+});
+
+test("Dashboards: every role sees its KPI tiles", async ({ browser }) => {
+  const expectTile: Record<string, string> = { admin: "Total units", pm: "Occupied", leasing: "Available", finance: "Proofs to review", compliance: "Applications" };
+  for (const who of Object.keys(LANDING)) {
+    const p = await staff(browser, who);
+    await expect(p.locator(`[data-kpi='${expectTile[who]}']`)).toBeVisible();
+  }
+});
+
+test("Reports: tabs render and CSV export is logged", async ({ browser }) => {
+  const p = await staff(browser, "admin");
+  for (const t of ["Occupancy", "Compliance", "Outstanding balances", "Transactions", "Lease expiries"]) {
+    await p.goto("/admin/reports");
+    await p.getByRole("tab", { name: t }).click();
+    await expect(p.getByRole("table", { name: t })).toBeVisible();
+  }
+  const res = await p.request.get("/api/reports/occupancy");
+  expect(res.status()).toBe(200);
+  expect(await res.text()).toContain("Unit,Floor,Type,Status");
+  expect((await db("SELECT 1 FROM audit_log WHERE action = 'REPORT_EXPORTED' AND result = 'success'")).length).toBe(1);
+});

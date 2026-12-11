@@ -1,15 +1,17 @@
-// STUB: replaced in milestone M9. Route and server-side RBAC are final.
 import { AppShell } from "@/components/AppShell";
-import { Placeholder } from "@/components/Placeholder";
+import { Dashboard } from "@/components/Dashboard";
 import { requirePage } from "@/lib/guard";
+import { dashboard } from "@/lib/dashboards";
 
 export const metadata = { title: "RentTrack — Admin Dashboard" };
+export const dynamic = "force-dynamic";
 
 export default async function Page() {
   const user = await requirePage("/admin");
+  const d = await dashboard("admin");
   return (
     <AppShell user={user} active="/admin">
-      <Placeholder title="Admin Dashboard" milestone="M9" />
+      <Dashboard title="Admin Dashboard" tiles={d.tiles} lists={d.lists} actions={[{ label: "Add Unit", href: "/admin/spaces/new" }, { label: "Generate Invoices", href: "/admin/billing" }]} />
     </AppShell>
   );
 }

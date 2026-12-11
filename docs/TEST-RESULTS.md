@@ -155,3 +155,16 @@ Run: `npx playwright test --trace off` from a fresh database (97 e2e tests acros
 | M8-3 | Pass | Measured one by one: violation 1 (Warning), violation 2 (Final warning), dispute filed, dispute decided, suspended, permit approved, suspension lifted, permit rejected, proof accepted, proof rejected, unit reserved, reservation lapsed. Each gives the vendor exactly 1 notification and writes 1 audit row (the hold job adds its JOB_HOLDS run summary) |
 
 Extra checks: the dashboard shows only the session vendor's data; opening another vendor's notification returns 403; vendors get 403 on /admin/notifications; vendor tabs All, Unread, Payments, Permits filter and Mark all as read empties Unread ("You're all caught up", `NOTIFICATIONS_READ` logged); staff tabs All, Unread, Permits, Payments, Security, and an item opens its record. Screens checked visually: Vendor Portal (desktop), Vendor Portal at 390 px, My Ledger at 390 px, Staff Notifications.
+
+## M9. Admin modules and dashboards (lean)
+
+Run: `npx playwright test --trace off` from a fresh database (103 e2e tests across M0–M9 pass together). 22 unit tests pass; typecheck clean.
+
+| Check | Result | Notes |
+|---|---|---|
+| M9-1 | Pass | Tenants & Vendors shows Registered/Banned badges, "Banned <date> · <fields> blocked" on banned rows; the Banned filter shows only banned accounts |
+| M9-2 | Pass | V-104 profile: "Standing and registry" with "3 of 4 active violations in 12 months", Suspension recommended, Registered |
+| M9-3 | Pass | Creating a user with a deactivated staff email is blocked with the exact message and audited USER_CREATE_BLOCKED |
+| M9-4 | Pass | Grace days 5 → 6 saved after password confirmation; SETTINGS_UPDATED audit has before 5 and after 6; the overdue job runs with the new value without a restart |
+| Dashboards | Pass | Admin, PM, Leasing, Finance and Compliance dashboards show their KPI tiles |
+| Reports | Pass | Five tabs render; CSV export downloads and is logged REPORT_EXPORTED |

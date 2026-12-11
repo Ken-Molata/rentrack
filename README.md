@@ -48,7 +48,8 @@ Results per milestone: `docs/TEST-RESULTS.md`.
 | M6 Reservations and proof of payment | Done |
 | M7 Violations and standing | Done |
 | M8 Vendor portal and notifications | Done |
-| M9 to M11 | Not started. Every route already exists with its role check and a placeholder body. |
+| M9 Admin modules and dashboards | Done (lean: main functions only) |
+| M10 to M11 | Skipped by team decision. Routes exist with their role check and a placeholder body. |
 
 ## Deploy (free): Render + Neon
 
