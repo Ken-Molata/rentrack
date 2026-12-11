@@ -315,3 +315,19 @@ test("RBAC: only Compliance and Admin open applications and files; applicants se
   await loginAs(page, "leasing@renttrack.demo", "/leasing");
   expect((await page.goto("/compliance/applications/APP-2026-0144"))?.status()).toBe(403);
 });
+
+test("Submitted vs on record: staff see the applicant's details beside the matched vendor record", async ({ page }) => {
+  await loginAs(page, "compliance@renttrack.demo", "/compliance");
+  await page.goto("/compliance/applications/APP-2026-0142");
+  const c = page.locator("[data-compare]");
+  await expect(c.getByRole("heading", { name: "Submitted vs on record" })).toBeVisible();
+  await expect(c.locator("tbody tr")).toHaveCount(8);
+  await expect(c).toContainText("Owner name");
+  await expect(c.locator("tbody tr").first().locator("td").nth(3)).toHaveText("Same");
+  await page.screenshot({ path: "/tmp/claude-0/s/768748525030/scratchpad/compare.png", fullPage: false });
+  await page.goto("/compliance/applications/APP-2026-0145");
+  await expect(page.locator("[data-compare]")).toContainText("(banned record)");
+  // A clean application has no comparison.
+  await page.goto("/compliance/applications/APP-2026-0148");
+  await expect(page.locator("[data-compare]")).toHaveCount(0);
+});

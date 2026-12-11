@@ -10,7 +10,7 @@ import { q } from "@/lib/db";
 import { signedFileUrl } from "@/lib/files";
 import { requirePage } from "@/lib/guard";
 import { shortName } from "@/lib/rbac";
-import { registrySize } from "@/lib/registry";
+import { banMatch, compareWithRecord, duplicateMatch, registrySize } from "@/lib/registry";
 import { clock, mediumDate } from "@/lib/time";
 import { ReviewClient, type ClientDoc } from "./ReviewClient";
 
@@ -26,6 +26,10 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   // The footer shows the duplicate and ban result itself, whatever the decision was.
   const [label] = await registryLabel({ ...a, status: "pending_verification" });
   const size = await registrySize();
+  // Submitted vs on record, for the vendor the duplicate or ban check matched.
+  const hit = a.check_result === "matches_banned" || a.status === "blocked" ? await banMatch(a)
+    : a.check_result === "possible_duplicate" ? await duplicateMatch({ owner_name: a.owner_name, owner_birthdate: a.owner_birthdate, email: a.email, mobile: a.mobile }) : null;
+  const compare = hit?.vendorId ? { vendorId: hit.vendorId, banned: !("why" in hit), rows: await compareWithRecord(a, hit.vendorId) } : null;
   const reasons = await q<{ code: string; scope: string; label: string; needs_note: boolean }>(
     "SELECT code, scope, label, needs_note FROM rejection_reasons WHERE scope IN ('document','application') ORDER BY scope, ctid");
   const ocr = process.env.OCR_ENABLED === "true";
@@ -63,7 +67,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
       <ReviewClient
         app={{ id: a.id, status: a.status, vendorId: a.vendor_id, checkResult: a.check_result, ownerFirst: a.owner_name.split(/\s+/)[0], reason: a.decision_reason }}
         docs={client} idUrl={idDoc?.url ?? null} viewer={shortName(user.fullName)} ocr={ocr}
-        registry={{ label, vendors: size.vendors, bans: size.bans, clean: a.check_result === "no_match" && a.status !== "blocked" }}
+        registry={{ label, vendors: size.vendors, bans: size.bans, clean: a.check_result === "no_match" && a.status !== "blocked" }} compare={compare}
         docReasons={reasons.filter((r) => r.scope === "document").map((r) => ({ code: r.code, label: r.code === "other_doc" ? "Other (explain in the note)" : r.label, needsNote: r.needs_note }))}
         appReasons={reasons.filter((r) => r.scope === "application").map((r) => ({ code: r.code, label: r.label, needsNote: r.needs_note }))}
       />

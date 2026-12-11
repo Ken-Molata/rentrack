@@ -61,6 +61,7 @@ export function ReviewClient(props: {
   app: { id: string; status: string; vendorId: string | null; checkResult: string; ownerFirst: string; reason: string | null };
   docs: ClientDoc[]; idUrl: string | null; viewer: string; ocr: boolean;
   registry: { label: string; vendors: number; bans: number; clean: boolean };
+  compare: { vendorId: string; banned: boolean; rows: { field: string; submitted: string; onRecord: string; same: boolean }[] } | null;
   docReasons: Reason[]; appReasons: Reason[];
 }) {
   const { app, docs, ocr } = props;
@@ -111,8 +112,23 @@ export function ReviewClient(props: {
   const acceptHint = closed ? "" : !cur.hasFile ? "Nothing uploaded yet." : bad ? "Can't accept: a field is unreadable or doesn't match." : !allChecked ? "Tick the staff checks to accept." : cur.status === "accepted" ? "Accepted." : "";
   const reasonText = cur.fixReasons.map((c) => props.docReasons.find((r) => r.code === c)?.label ?? c).join("; ");
 
+  const cmp = props.compare;
   return (
     <>
+      {cmp && cmp.rows.length > 0 && (
+        <section className="card" style={{ overflow: "hidden" }} data-compare>
+          <div className="card-h"><div><h2>Submitted vs on record</h2>
+            <span className="small muted">The duplicate and ban check matched {cmp.vendorId}{cmp.banned ? " (banned record)" : ""}. Rows that agree are marked Same. The applicant never sees this.</span></div>
+            <span className={`badge ${cmp.banned ? "b-red" : "b-yellow"}`}><span className="dot" />{cmp.rows.filter((r) => r.same).length} of {cmp.rows.length} same</span></div>
+          <table className="t">
+            <thead><tr><th>Field</th><th>Submitted by applicant</th><th>On record · {cmp.vendorId}</th><th>Result</th></tr></thead>
+            <tbody>{cmp.rows.map((r) => (
+              <tr key={r.field}><td>{r.field}</td><td>{r.submitted}</td><td>{r.onRecord}</td>
+                <td><span className={`badge ${r.same ? (cmp.banned ? "b-red" : "b-yellow") : "b-gray"}`}><span className="dot" />{r.same ? "Same" : r.onRecord === "—" ? "Not on record" : "Different"}</span></td></tr>
+            ))}</tbody>
+          </table>
+        </section>
+      )}
       <div className="bento" style={{ gridTemplateColumns: "repeat(4,minmax(0,1fr))", gridAutoRows: "minmax(110px,auto)" }}>
         {([["Accepted", nAcc, "documents", "#15803D", "#FFFFFF"], ["Needs fix", nFix, "will be sent back with reasons", "#B91C1C", "#FFFFFF"],
           ["To review", nPend, "documents left", "#FBBF24", "#1E293B"], ["Auto-match", `${mOk} of ${mT}`, "fields matched what the applicant typed", "#1E3A8A", "#FFFFFF"]] as const).map(([l, v, s, bg, fg]) => (

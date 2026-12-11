@@ -98,3 +98,31 @@ export async function registrySize() {
   );
   return r.rows[0];
 }
+
+export type CompareRow = { field: string; submitted: string; onRecord: string; same: boolean };
+
+/**
+ * Staff only: what the applicant submitted beside the matched vendor record (team decision 2026-12-11).
+ * Never shown to applicants or vendors, so a banned record stays hidden from them.
+ */
+export async function compareWithRecord(
+  a: { owner_name: string; owner_birthdate: string | null; business_name: string; tin: string | null; id_number: string | null; registration_no: string | null; email: string | null; mobile: string | null },
+  vendorId: string,
+): Promise<CompareRow[]> {
+  const r = (await pool.query<{ owner_name: string; birthdate: string | null; business_name: string; tin: string | null; id_number: string | null; registration_no: string | null; email: string | null; mobile: string | null }>(
+    `SELECT v.owner_name, v.owner_birthdate::text AS birthdate, v.business_name, v.tin, v.id_number, v.registration_no, u.email, u.mobile
+       FROM vendors v LEFT JOIN users u ON u.id = v.user_id WHERE v.id = $1`, [vendorId])).rows[0];
+  if (!r) return [];
+  const row = (field: string, s: string | null, o: string | null, key: (v: string) => string = (v) => normalizeKey(v)) =>
+    ({ field, submitted: s || "—", onRecord: o || "—", same: !!s && !!o && key(s) === key(o) });
+  return [
+    row("Owner name", a.owner_name, r.owner_name),
+    row("Birthdate", a.owner_birthdate, r.birthdate),
+    row("Business name", a.business_name, r.business_name),
+    row("TIN", a.tin, r.tin),
+    row("ID number", a.id_number, r.id_number),
+    row("Registration number", a.registration_no, r.registration_no),
+    row("Email", a.email, r.email, (v) => v.trim().toLowerCase()),
+    row("Mobile", a.mobile, r.mobile, normalizeMobile),
+  ];
+}
