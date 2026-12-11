@@ -17,7 +17,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         <div style={{ width: "100%", maxWidth: 440, display: "flex", flexDirection: "column", gap: 24 }}>
           <LoginForm next={sp.next ?? ""} expired={sp.expired === "1"} loggedOut={sp.loggedout === "1"} reset={sp.reset === "1"} />
           <p className="small muted" style={{ textAlign: "center" }}>
-            No account? Accounts are created by your System Administrator. <a href="/units">Contact support</a>
+            Looking for a stall or shop? <a href="/units">See available units</a> and <a href="/apply">apply online</a>.
           </p>
         </div>
       </main>

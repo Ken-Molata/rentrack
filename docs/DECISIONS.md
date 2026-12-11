@@ -123,6 +123,7 @@ spec go in `08-KNOWN-GAPS-AND-DECISIONS.md` instead.
 | 2026-12-11 | No ban override | Team decision: the System Administrator override for assigning a banned vendor (`03` 10.6 step 4) is not built. A banned vendor can never be assigned a unit. | Team asked to keep the scope small. | AK |
 | 2026-12-11 | Deployment | Render free web service (`render.yaml`) + Neon free Postgres. First start loads the seed only into an empty database, then applies migrations. Jobs run from GitHub Actions instead of the in-app scheduler (the free service sleeps): daily jobs at 2:00 AM Manila, the hold release hourly instead of every 5 minutes to stay inside the free Actions minutes. Neon must use the direct (unpooled) connection because the app sets the Manila time zone at connect. | `01` section 2: free and hosted; user chose Render + Neon. | — |
 | 2026-12-11 | Login security note removed | Team decision: the line "HTTPS · 5 attempts per 15 min · sessions expire after 15 min idle" under the Log in button (screen A) is not shown. The limits themselves still apply. | Team found it unprofessional for users. | A |
+| 2026-12-11 | Entry for new vendors | Team decision: the site address opens the public Available Units page for visitors (it has Apply and Log in in its header); signed-in users still go to their dashboard. The login page's footer reads "Looking for a stall or shop? See available units and apply online." instead of "No account? Accounts are created by your System Administrator. Contact support", which wrongly told future vendors they could not sign up. | Applicants apply themselves (`03` 6). | A, public units |
 
 ## Schema changes after the seed
 
@@ -143,7 +144,6 @@ spec go in `08-KNOWN-GAPS-AND-DECISIONS.md` instead.
 | Date | Question | Blocking? |
 |---|---|---|
 | 2026-12-11 | Login screen offers "Keep me signed in on this device (7 days)", but `03` 2.5 ends every session after 8 hours. Built: 8 hours always, the checkbox only keeps the cookie after the browser closes. Should "remember me" allow 7 days? | No |
-| 2026-12-11 | Where should "Contact support" on the login page go? Built: the public units page. | No |
 | 2026-12-11 | Screen C says the first rent charge posts when a vendor is assigned; `03` 3.4 step 8 says rent is included in the next invoice run. Built: next invoice run. Which one is meant? | No |
 | 2026-12-11 | Screens L and N2 word two messages differently from `03` (duplicate unit code, unpaid balance on ending). Built: `03` wording. Should the screens or `03` change? | No |
 | 2026-12-11 | What is the "final charge" posted when an assignment ends (`03` 3.6 step 6): prorated rent, a fixed fee, or only what staff enter? Built: nothing automatic. | No |

@@ -4,5 +4,6 @@ import { readSession } from "@/lib/session";
 
 export default async function Home() {
   const { user } = await readSession();
-  redirect(user ? LANDING[user.role] : "/login");
+  // Visitors start on the public units page (they can apply from there); signed-in users go to their dashboard.
+  redirect(user ? LANDING[user.role] : "/units");
 }
