@@ -21,7 +21,7 @@ npm run jobs                  # background jobs (separate terminal)
 ```
 
 `npm run db:reset:today` loads the seed shifted so its snapshot day (2026-12-10) becomes today.
-Run one job by hand: `npm run job -- sessions`.
+Run one job by hand: `npm run job -- sessions` or `npm run job -- lease-ending`.
 
 Demo accounts and password: `docs/01-SETUP-GUIDE.md` section 4.4 (`Demo@2026!`).
 Reset emails are printed in the server console while `SMTP_URL` is empty.
@@ -41,4 +41,5 @@ Results per milestone: `docs/TEST-RESULTS.md`.
 |---|---|
 | M0 Foundation | Done |
 | M1 Auth and RBAC | Done |
-| M2 to M11 | Not started. Every route already exists with its role check and a placeholder body. |
+| M2 Units and leases | Done |
+| M3 to M11 | Not started. Every route already exists with its role check and a placeholder body. |

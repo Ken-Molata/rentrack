@@ -44,11 +44,14 @@ describe("M0-3 other label formats (03 9.6)", () => {
     expect(deadlineLabel("2026-11-30", "expiring", NOW)).toBe("Expired");
     expect(deadlineLabel("2026-12-01", "ends", NOW)).toBe("Ended");
     expect(deadlineLabel("2026-12-05", "due", NOW)).toBe("Overdue by 5 days");
+    expect(deadlineLabel("2026-12-10", "expiring", NOW)).toBe("Expires today");
+    expect(deadlineLabel("2026-12-10", "ends", NOW)).toBe("Ends today");
   });
   it("waiting", () => {
     expect(waitingLabel("2026-12-07T10:00:00+08:00", NOW)).toEqual({ text: "Waiting 3 days", overdue: false });
     expect(waitingLabel("2026-12-06T10:00:00+08:00", NOW)).toEqual({ text: "Waiting 4 days", overdue: true });
   });
+  it("submitted today", () => expect(waitingLabel("2026-12-10T08:00:00+08:00", NOW).text).toBe("Submitted today"));
   it("header date", () => expect(headerDate(NOW)).toBe("Thursday, December 10, 2026"));
   it("countdown", () => expect(countdown(872)).toBe("14:32"));
 });

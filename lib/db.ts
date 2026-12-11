@@ -3,6 +3,8 @@ import { Pool, types, type PoolClient, type QueryResultRow } from "pg";
 // Seed timestamps are TIMESTAMP WITHOUT TIME ZONE holding Asia/Manila wall-clock time.
 // Return them as ISO strings with the +08:00 offset so the browser and server agree on the instant.
 types.setTypeParser(1114, (v: string) => v.replace(" ", "T") + "+08:00");
+// TIMESTAMPTZ (e.g. reservations.hold_until) also becomes an ISO string.
+types.setTypeParser(1184, (v: string) => new Date(v).toISOString());
 // DATE columns stay plain "YYYY-MM-DD" strings (a calendar date, not an instant).
 types.setTypeParser(1082, (v: string) => v);
 // NUMERIC stays a string (money); bigint counts become numbers.

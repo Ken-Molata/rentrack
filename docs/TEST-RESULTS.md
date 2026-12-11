@@ -32,3 +32,19 @@ Chromium. Unit tests: `npm test` (21 passed). End-to-end: `npm run test:e2e` (25
 Extra checks in the same suite: reset password (rules, other sessions revoked, link single-use), log out with
 "Log out of all devices", 403 page text and "Go to my dashboard", change password (wrong current password, success,
 other sessions), vendor contact validation, 100-requests-per-minute limit (429 with the toast text).
+
+## M2. Units and leases
+
+Run: `npm run db:reset`, then `npx playwright test tests/e2e/m2.spec.ts --trace off` (all 34 e2e tests and 22 unit tests also pass together).
+
+| ID | Result | Note |
+|---|---|---|
+| M2-1 | Pass | /units without login: 106, 201, 202 Available; 107 Reserved; 101 and 108 Available soon (101 "From Jan 1, 2027"); 102–105 Occupied. No tenant names, vendor IDs, balances or permit words on the page or in its data |
+| M2-2 | Pass | A second officer assigns Unit 106 while the first has the modal open: "Unit already occupied · Unit 106 was assigned to another vendor just now. Refresh and pick another unit."; `assignment_conflict` +1 with subject "Unit 106"; `ASSIGNMENT_CONFLICT` logged; one lease only. Overlap on 108 names the lease end (Jan 31, 2027) |
+| M2-3 | Pass | V-066 and V-090 not in the vendor list; direct POST returns 422 without the word "banned"; no lease; `UNIT_ASSIGN_REFUSED` logged |
+| M2-4 | Pass | End Assignment opens "End assignment for Unit 108?" with "Balance ₱12,360.00 unpaid."; nothing changes until confirmed; past date refused; lease Ended (Non-payment), Unit 108 Available, charges unchanged, `LEASE_ENDED` logged with balance_left 12360 |
+
+Extra checks: add unit (size, 2-decimal and duplicate-code rules, "Unit 109 created" toast), archive blocked while
+occupied and allowed when Available, manual toggle blocked by an open lease, Leasing Officer gets 403 on the edit page,
+lease tabs and search, renew with timeline entry, vendor 403 on pages and API, lease-ending job (60-day move with
+"Lease ending" notice, expired lease closed and unit freed).

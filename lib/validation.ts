@@ -94,3 +94,81 @@ export const contactSchema = z.object({
   mobile: z.string().refine((v) => MOBILE_RE.test(normalizeMobile(v)), "Enter an 11-digit mobile number, e.g. 0917 123 4567"),
   emailReminders: z.boolean(),
 });
+
+// ---------- M2: units and leases (03 3.1 to 3.6; screens L, C, N) ----------
+
+const MONEY_2DP = /^\d+(\.\d{1,2})?$/;
+const YMD = /^\d{4}-\d{2}-\d{2}$/;
+const cleanMoney = (v: string) => v.replace(/[,\s₱]/g, "");
+
+export const UNIT_TYPES = ["stall", "kiosk", "shop", "office"] as const;
+export const UTILITIES = ["water", "power", "gas"] as const;
+
+export const unitSchema = z
+  .object({
+    code: z.string().trim().min(1, "Unit code is required.").max(10, "Use 10 characters or fewer.")
+      .regex(/^[A-Za-z0-9-]+$/, "Use letters, numbers or dashes only."),
+    floor: z.string().min(1, "Floor is required.").regex(/^\d+$/, "Floor is required."),
+    size: z.string().trim().min(1, "Size is required."),
+    rent: z.string().trim().min(1, "Base rent is required."),
+    type: z.enum(UNIT_TYPES, { message: "Choose a unit type." }),
+    location: z.string().max(300, "Use 300 characters or fewer.").optional(),
+    utilities: z.array(z.enum(UTILITIES)).optional(),
+  })
+  .superRefine((v, ctx) => {
+    const size = Number(cleanMoney(v.size));
+    if (v.size && !(Number.isFinite(size) && size > 0)) ctx.addIssue({ code: "custom", path: ["size"], message: "Size must be greater than 0." });
+    const rent = cleanMoney(v.rent);
+    if (v.rent) {
+      if (!Number.isFinite(Number(rent)) || !/^\d*\.?\d*$/.test(rent)) ctx.addIssue({ code: "custom", path: ["rent"], message: "Base rent must be greater than 0." });
+      else if (!MONEY_2DP.test(rent)) ctx.addIssue({ code: "custom", path: ["rent"], message: "Use at most 2 decimal places, e.g. 15000.50" });
+      else if (!(Number(rent) > 0)) ctx.addIssue({ code: "custom", path: ["rent"], message: "Base rent must be greater than 0." });
+    }
+  });
+export type UnitInput = z.infer<typeof unitSchema>;
+export const moneyValue = (v: string) => Number(cleanMoney(v));
+
+export const assignSchema = z
+  .object({
+    unit: z.string().min(1),
+    vendorId: z.string().min(1, "Choose a vendor to assign."),
+    start: z.string().regex(YMD, "Enter the lease start date."),
+    end: z.string().regex(YMD, "Enter the lease end date."),
+    rent: z.string().trim().min(1, "Rent must be greater than 0."),
+    deposit: z.string().trim().min(1, "Enter the deposit, or 0 if none."),
+    conditional: z.boolean().optional(),
+  })
+  .superRefine((v, ctx) => {
+    if (YMD.test(v.start) && YMD.test(v.end) && v.end <= v.start) {
+      ctx.addIssue({ code: "custom", path: ["end"], message: "End date must be after the start date." });
+    }
+    const r = cleanMoney(v.rent);
+    if (v.rent && (!MONEY_2DP.test(r) || !(Number(r) > 0))) ctx.addIssue({ code: "custom", path: ["rent"], message: "Rent must be greater than 0." });
+    const d = cleanMoney(v.deposit);
+    if (v.deposit && !MONEY_2DP.test(d)) ctx.addIssue({ code: "custom", path: ["deposit"], message: "Use at most 2 decimal places, e.g. 15000.50" });
+  });
+
+export const END_REASONS = ["Lease ended by mutual agreement", "Non-payment", "Vendor request", "Permit violation"] as const;
+
+/** End assignment (N2). `today` is "YYYY-MM-DD" in Manila; the message names it. */
+export function endLeaseSchema(today: string, todayShort: string) {
+  return z.object({
+    effective: z.string().regex(YMD, "Effective date is required.")
+      .refine((v) => v >= today, `Effective date can't be before today (${todayShort}).`),
+    reason: z.enum(END_REASONS, { message: "Choose a reason." }),
+    notes: z.string().max(500, "Use 500 characters or fewer.").optional(),
+  });
+}
+
+export function renewSchema(currentEnd: string) {
+  return z
+    .object({
+      end: z.string().regex(YMD, "Enter the new end date."),
+      rent: z.string().trim().min(1, "Rent must be greater than 0."),
+    })
+    .superRefine((v, ctx) => {
+      if (YMD.test(v.end) && v.end <= currentEnd) ctx.addIssue({ code: "custom", path: ["end"], message: "The new end date must be after the current end date." });
+      const r = cleanMoney(v.rent);
+      if (!MONEY_2DP.test(r) || !(Number(r) > 0)) ctx.addIssue({ code: "custom", path: ["rent"], message: "Rent must be greater than 0." });
+    });
+}

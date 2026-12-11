@@ -1,18 +1,20 @@
 // Background jobs (01 section 8). Run with `npm run jobs`; JOBS_ENABLED=false turns the schedule off.
 // Each job also runs once by hand: `npm run job -- <name>`.
 import cron from "node-cron";
+import { runLeaseEnding } from "./leases";
 import { runSessionCleanup } from "./sessions";
 
 const JOBS: Record<string, { schedule: string; run: () => Promise<unknown> }> = {
   sessions: { schedule: "* * * * *", run: runSessionCleanup },
-  // M3 to M7 add: overdue, permit-expiry, permit-reminders, payment-reminders, lease-ending, holds.
+  "lease-ending": { schedule: "10 0 * * *", run: runLeaseEnding }, // daily, 12:10 AM
+  // M3 to M7 add: overdue, permit-expiry, permit-reminders, payment-reminders, holds.
 };
 
 async function runOnce(name: string) {
   const job = JOBS[name];
   if (!job) throw new Error(`Unknown job "${name}". Jobs: ${Object.keys(JOBS).join(", ")}`);
   const result = await job.run();
-  console.log(`[job] ${name}:`, result);
+  console.log(`[job] ${name}: ${JSON.stringify(result)}`);
 }
 
 const [, , mode, name] = process.argv;

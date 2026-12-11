@@ -8,3 +8,8 @@ export function peso(value: string | number | null | undefined): string {
   const frac = String(cents % 100).padStart(2, "0");
   return `${n < 0 && cents > 0 ? "-" : ""}₱${whole}.${frac}`;
 }
+
+/** Whole pesos for cards and KPIs, as the screens show them: ₱15,000. */
+export function pesoWhole(value: string | number | null | undefined): string {
+  return peso(Math.round(Number(value ?? 0))).replace(/\.00$/, "");
+}

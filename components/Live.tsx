@@ -2,7 +2,7 @@
 // Labels computed in the browser from fixed timestamps, refreshed every 30 seconds (03 9.6 step 3).
 import { useEffect, useState } from "react";
 import {
-  auditTime, countdown, daysLateLabel, deadlineLabel, headerDate, lateBadge, relativePast, waitingLabel,
+  auditTime, countdown, daysLateLabel, deadlineLabel, endsBadge, headerDate, lateBadge, relativePast, waitingLabel,
   type DeadlineKind,
 } from "@/lib/time";
 
@@ -54,6 +54,13 @@ export function LateBadge({ due }: { due: string }) {
   const cls = lateBadge(due, now);
   if (!cls) return null;
   return <span key={mounted ? "c" : "s"} className={`badge ${cls}`} suppressHydrationWarning data-live="late">{daysLateLabel(due, now)}</span>;
+}
+
+/** Lease end badge: "Ends in 21 days" (yellow), orange within 30 days, gray once ended. */
+export function EndsBadge({ end }: { end: string }) {
+  const now = useNow();
+  const mounted = useMounted();
+  return <span key={mounted ? "c" : "s"} className={`badge ${endsBadge(end, now)}`} suppressHydrationWarning data-live="ends"><span className="dot" />{deadlineLabel(end, "ends", now)}</span>;
 }
 
 /** Countdown to a deadline, ticking every second ("14:32"). */

@@ -37,11 +37,12 @@ const STAFF: Role[] = ["system_admin", "property_manager", "leasing_officer", "f
 const PHASE2: Role[] = ["owner", "auditor", "facilities", "front_desk"];
 const A: Role = "system_admin";
 
-type Rule = { prefix: string; exact?: boolean; roles: Role[]; page: string };
+type Rule = { prefix: string; exact?: boolean; match?: RegExp; roles: Role[]; page: string };
 
 // Most specific first. The System Administrator can open every staff page ("Nothing is hidden", 03 1.2).
 export const ROUTES: Rule[] = [
   { prefix: "/admin/spaces/new", roles: [A, "property_manager"], page: "Add Unit" },
+  { prefix: "/admin/spaces", match: /^\/admin\/spaces\/[^/]+\/edit$/, roles: [A, "property_manager"], page: "Edit Unit" },
   { prefix: "/admin/spaces", roles: [A, "property_manager", "leasing_officer"], page: "Space Allocation" },
   { prefix: "/admin/leases", roles: [A, "property_manager", "leasing_officer"], page: "Leases" },
   { prefix: "/admin/ledger", roles: [A, "finance_officer", "property_manager"], page: "Ledger & Billing" },
@@ -74,6 +75,7 @@ export const ROUTES: Rule[] = [
 
 export function ruleFor(path: string): Rule | null {
   for (const r of ROUTES) {
+    if (r.match) { if (r.match.test(path)) return r; continue; }
     if (r.exact ? path === r.prefix : path === r.prefix || path.startsWith(r.prefix + "/")) return r;
   }
   return null;

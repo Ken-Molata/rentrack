@@ -107,7 +107,7 @@ export function deadlineLabel(date: TimeInput, kind: DeadlineKind, now: TimeInpu
   const n = calendarDays(now, date);
   const head = kind === "ends" ? "Ends" : kind === "expiring" ? "Expiring" : "Due";
   if (n > 0) return `${head} in ${plural(n, "day")}`;
-  if (n === 0) return `${head} today`;
+  if (n === 0) return kind === "expiring" ? "Expires today" : `${head} today`;
   if (kind === "ends") return "Ended";
   if (kind === "expiring") return "Expired";
   return `Overdue by ${plural(-n, "day")}`;
@@ -116,7 +116,7 @@ export function deadlineLabel(date: TimeInput, kind: DeadlineKind, now: TimeInpu
 /** Waiting time for applications and permit reviews; overdue for review after 3 days. */
 export function waitingLabel(since: TimeInput, now: TimeInput = Date.now()) {
   const n = Math.max(0, calendarDays(since, now));
-  return { text: n === 0 ? "Waiting since today" : `Waiting ${plural(n, "day")}`, overdue: n > 3 };
+  return { text: n === 0 ? "Submitted today" : `Waiting ${plural(n, "day")}`, overdue: n > 3 };
 }
 
 /** Header date: "Thursday, December 10, 2026". */
@@ -135,4 +135,17 @@ export function countdown(seconds: number): string {
 export function todayISO(now: TimeInput = Date.now()): string {
   const p = manila(now);
   return `${p.y}-${String(p.m + 1).padStart(2, "0")}-${String(p.d).padStart(2, "0")}`;
+}
+
+/** Badge class for a lease end date (screens M, N): ended gray, 30 days or less orange, else yellow. */
+export function endsBadge(date: TimeInput, now: TimeInput = Date.now()): "b-gray" | "b-orange" | "b-yellow" {
+  const n = calendarDays(now, date);
+  return n <= 0 ? "b-gray" : n <= 30 ? "b-orange" : "b-yellow";
+}
+
+/** Add calendar days to a "YYYY-MM-DD" date. */
+export function addDays(ymd: string, n: number): string {
+  const d = new Date(ymd + "T00:00:00Z");
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
 }
