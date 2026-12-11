@@ -22,5 +22,9 @@ services:
         value: "5"
       - key: OCR_ENABLED
         value: "false"
+      - key: SMTP_URL
+        sync: false
+      - key: SMTP_FROM
+        sync: false
       - key: NODE_VERSION
         value: "22"

@@ -4,7 +4,7 @@ import { NextResponse } from "next/server";
 import { audit } from "@/lib/audit";
 import { pool, q1 } from "@/lib/db";
 import { checkOrigin } from "@/lib/guard";
-import { sendEmail } from "@/lib/mailer";
+import { appUrl, sendEmail } from "@/lib/mailer";
 import { clientIp, sha256 } from "@/lib/session";
 import { forgotSchema } from "@/lib/validation";
 
@@ -39,8 +39,9 @@ export async function POST(req: Request) {
        VALUES ($1, $2, NOW(), NOW() + make_interval(mins => $3))`,
       [user.id, sha256(token), TOKEN_MINUTES],
     );
-    const link = `${process.env.APP_URL ?? "http://localhost:3000"}/reset-password?token=${token}`;
-    await sendEmail(email, "Reset your RentTrack password",
+    const link = `${appUrl()}/reset-password?token=${token}`;
+    // Not awaited: the answer must take the same time whether or not the account exists.
+    void sendEmail(email, "Reset your RentTrack password",
       `Use this link to set a new password. It expires in ${TOKEN_MINUTES} minutes and works once.\n${link}`);
     sent = true;
   }

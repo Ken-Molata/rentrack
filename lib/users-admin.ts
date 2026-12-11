@@ -3,7 +3,7 @@ import { randomBytes } from "node:crypto";
 import { audit } from "./audit";
 import { pool, q, q1 } from "./db";
 import { LeaseError } from "./leases";
-import { sendEmail } from "./mailer";
+import { appUrl, sendEmail } from "./mailer";
 import { revokeAllForUser, sha256 } from "./session";
 
 type Actor = { userId: number; ip: string | null };
@@ -54,7 +54,7 @@ export async function createUser(actor: Actor, input: { name: string; email: str
     await audit({ actorId: actor.userId, action: "USER_CREATED", entity: `user:${u.id}`, ip: actor.ip, after: { name, email, role: input.role } }, c);
     await c.query("COMMIT");
     await sendEmail(email, "Set up your RentTrack account",
-      `An account was created for you. Use this link to set your password. It expires in ${SETUP_HOURS} hours and works once.\n${process.env.APP_URL ?? "http://localhost:3000"}/reset-password?token=${token}`);
+      `An account was created for you. Use this link to set your password. It expires in ${SETUP_HOURS} hours and works once.\n${appUrl()}/reset-password?token=${token}`);
     return { id: u.id, email };
   } catch (e) { await c.query("ROLLBACK"); throw e; } finally { c.release(); }
 }
