@@ -274,13 +274,12 @@ Every night RentTrack checks all permit dates. It reminds vendors 30, 7, and 1 d
 | Valid government-issued ID, front and back (for example PhilSys National ID, passport, driver's license, UMID, or PRC ID) | Business owner | Clear photo, name and birthdate match the application, not expired |
 | Selfie holding the same ID | Business owner | The face matches the ID photo |
 | DTI Certificate of Business Name Registration (sole proprietor), SEC registration (partnership or corporation), or CDA registration (cooperative) | All applicants | Business name and owner match the application |
-| BIR Certificate of Registration (Form 2303) | All applicants | TIN and business name match |
-| Barangay Business Clearance | All applicants | Issued for the current year |
+| BIR Certificate of Registration (Form 2303) | Optional | TIN and business name match |
+| Barangay Business Clearance | Optional | Issued for the current year |
 | Mayor's or Business Permit | All applicants | Business name matches, not expired, expiration date recorded. A new business that cannot get a permit until it has a lease may upload it within 30 days of a conditional assignment (see 5.10) |
 | Sanitary Permit | Food businesses only | Not expired |
-| Authorization letter and the representative's ID | Only if someone applies on the owner's behalf | Signed by the owner, representative's ID valid |
 
-Each file must be a PDF, PNG, or JPEG no larger than 5 MB. RentTrack shows a checklist so the applicant can see which documents are still missing.
+Each file must be a PDF, PNG, or JPEG no larger than 5 MB. RentTrack shows a checklist so the applicant can see which documents are still missing. Only the business owner can apply; a representative cannot apply on the owner's behalf.
 
 ### 5.5 Verification statuses
 

@@ -334,11 +334,10 @@ A permit moves through these statuses: Missing, Pending Review, Approved, Expiri
    1. Government-issued ID, front and back (PhilSys National ID, passport, driver's license, UMID, or PRC ID)
    2. Selfie holding the same ID
    3. DTI, SEC, or CDA registration, depending on the business type
-   4. BIR Certificate of Registration (Form 2303)
-   5. Barangay Business Clearance
+   4. BIR Certificate of Registration (Form 2303), optional (team decision, see DECISIONS.md)
+   5. Barangay Business Clearance, optional (team decision, see DECISIONS.md)
    6. Mayor's or Business Permit with its permit type and expiration date, or a note that the permit will follow a conditional assignment (5.11)
    7. Sanitary Permit, required only when the business type is food
-   8. Authorization letter and representative's ID, required only when a representative applies
 9. **System action:** Checks each file the same way as 5.1 (PDF, PNG, or JPEG, 5 MB or less, real file type checked on the server, renamed and stored privately). A checklist shows which items are still missing.
 10. **User action:** Reads the Data Privacy Act notice, ticks consent, and clicks **Submit application**.
 11. **System action:** Blocks submission if any required item is missing. Otherwise saves the application with status Pending Verification, issues a reference number (for example APP-2026-0147), runs the duplicate and ban check (5.8), notifies the Compliance Officer, and emails the applicant a confirmation.

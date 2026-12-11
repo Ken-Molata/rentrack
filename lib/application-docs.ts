@@ -67,11 +67,10 @@ export const RESULT_LABEL: Record<MatchResult, [string, string]> = {
 };
 
 /** Required document types for an application (03 5.6 step 8). */
-export function requiredDocTypes(a: { registration: string; business_type: string; permit_type: string | null; representative: boolean }): DocType[] {
-  const l: DocType[] = ["government_id", "selfie_with_id", a.registration.toLowerCase() as DocType, "bir_2303", "barangay_clearance"];
+export function requiredDocTypes(a: { registration: string; business_type: string; permit_type: string | null }): DocType[] {
+  const l: DocType[] = ["government_id", "selfie_with_id", a.registration.toLowerCase() as DocType];
   if (a.permit_type !== "later") l.push("business_permit");
   if (a.business_type === "food") l.push("sanitary_permit");
-  if (a.representative) l.push("authorization_letter");
   return l;
 }
 

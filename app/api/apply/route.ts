@@ -21,7 +21,6 @@ export async function POST(req: Request) {
   const b = (await req.json().catch(() => ({}))) as { form?: Record<string, unknown>; files?: Record<string, unknown> };
   const raw = b.form ?? {};
   const form = Object.fromEntries(STR.map((k) => [k, typeof raw[k] === "string" ? (raw[k] as string).slice(0, 200) : ""])) as unknown as ApplyForm;
-  form.rep = raw.rep === true;
   form.consent = raw.consent === true;
   if (!["food", "retail", "services"].includes(form.btype)) form.btype = "food";
   if (!["DTI", "SEC", "CDA"].includes(form.reg)) form.reg = "DTI";

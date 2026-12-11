@@ -122,7 +122,7 @@ export async function submitApplication(input: SubmitInput, actor: Actor, existi
        VALUES ($1, $2, $3, $4, $5::date, $6, $7, $8, $9, $10, $11, $12, 'pending_verification', $13, $14, NOW(), NOW(), $15, $16, $17, $18::date, $19)`,
       [id, userId, f.biz.trim(), f.name.trim(), f.bday, f.btype, f.reg, f.regno.trim(), f.tin.trim(), f.idtype, f.idno.trim(), f.unit,
         dup ? "possible_duplicate" : "no_match", detail, f.addr.trim(), f.ptype, f.ptype === "later" ? null : f.pno.trim(),
-        f.ptype === "later" ? null : f.pexp, f.rep]);
+        f.ptype === "later" ? null : f.pexp, false]);
     const typed = (await getApplication(id, c))!;
     for (const d of docs) {
       const key = input.files[d.k];

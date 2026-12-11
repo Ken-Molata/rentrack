@@ -121,7 +121,7 @@ test("5.6 full application: submit, reference issued, logged in, In review", asy
     ["Barangay Business Clearance", png("brgy.png")], ["Mayor's or Business Permit", pdf("permit.pdf")], ["Sanitary Permit", pdf("sanitary.pdf")]] as const) {
     await page.getByLabel(`File for ${label}`).setInputFiles(f);
   }
-  await expect(page.getByText("7 of 7 required uploaded")).toBeVisible();
+  await expect(page.getByText("5 of 5 required uploaded")).toBeVisible();
   await page.locator("#ap-pno").fill("NC-BP-DEMO-2101");
   await page.locator("#ap-pexp").fill("2027-12-31");
   await page.getByRole("button", { name: "Continue" }).click();

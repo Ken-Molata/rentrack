@@ -14,7 +14,7 @@ type Up = { state: "uploading" | "ok" | "err"; name: string; key?: string; err?:
 
 const EMPTY: ApplyForm = {
   email: "", email2: "", mobile: "", pw: "", pw2: "", name: "", bday: "", addr: "", idtype: "PhilSys National ID", idno: "",
-  biz: "", btype: "food", reg: "DTI", regno: "", tin: "", unit: "", ptype: "new", pno: "", pexp: "", rep: false, consent: false,
+  biz: "", btype: "food", reg: "DTI", regno: "", tin: "", unit: "", ptype: "new", pno: "", pexp: "", consent: false,
 };
 
 function Msg({ err, ok }: { err?: string; ok?: string }) {
@@ -224,20 +224,23 @@ export function ApplyClient(props: {
       )}
 
       {step === 3 && (
-        <section className="card card-b" style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: 12, flexWrap: "wrap" }}>
+        <section className="card card-b" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: 12, flexWrap: "wrap", marginBottom: 4 }}>
             <div><h2>3. Upload your documents</h2><p className="small muted" style={{ marginTop: 4 }}>PDF, PNG or JPEG, up to {maxMb} MB each. Each file is checked the moment you upload it.</p></div>
             <span className={`badge ${upN === req.length ? "b-green" : "b-yellow"}`}>{upN} of {req.length} required uploaded</span>
           </div>
-          {docs.map((d) => {
+          {docs.map((d, i) => {
             const u = up[d.k];
+            const optHead = !d.req && (i === 0 || docs[i - 1].req);
             const isOk = u?.state === "ok", failed = u?.state === "err", busy = u?.state === "uploading";
             return (
-              <div key={d.k} data-doc={d.k} style={{ display: "flex", flexDirection: "column", gap: 10, padding: 14, border: `1px solid ${isOk ? "#BBF7D0" : failed ? "#FECACA" : "#E2E8F0"}`, borderRadius: 12, background: isOk ? "#F0FDF4" : failed ? "#FEF2F2" : "#fff" }}>
+              <div key={d.k} style={{ display: "contents" }}>
+              {optHead && <p className="flabel" style={{ marginTop: 8 }}>Optional</p>}
+              <div data-doc={d.k} style={{ display: "flex", flexDirection: "column", gap: 8, padding: "10px 14px", border: `1px solid ${isOk ? "#BBF7D0" : failed ? "#FECACA" : "#E2E8F0"}`, borderRadius: 12, background: isOk ? "#F0FDF4" : failed ? "#FEF2F2" : "#fff" }}>
                 <div style={{ display: "flex", gap: 14, alignItems: "center", flexWrap: "wrap" }}>
-                  <span className={`ico ${isOk ? "ico-green" : failed ? "ico-red" : "ico-slate"}`} style={{ width: 36, height: 36 }}><Icon name="file" size="sm" /></span>
+                  <span className={`ico ${isOk ? "ico-green" : failed ? "ico-red" : "ico-slate"}`} style={{ width: 30, height: 30 }}><Icon name={isOk ? "tick" : "file"} size="sm" /></span>
                   <div style={{ flex: 1, minWidth: 220 }}><b style={{ color: "#1E293B", display: "block", fontSize: 14 }}>{d.label}{d.req && <span className="req">*</span>}</b><span className="small muted">{d.hint}</span></div>
-                  <span className={`badge ${isOk ? "b-green" : failed ? "b-red" : d.req ? "b-yellow" : "b-gray"}`}><span className="dot" />{isOk ? "Uploaded" : failed ? "Upload failed" : busy ? "Uploading…" : d.req ? "Required" : "Optional"}</span>
+                  {(isOk || failed || busy) && <span className={`badge ${isOk ? "b-green" : failed ? "b-red" : "b-gray"}`}><span className="dot" />{isOk ? "Uploaded" : failed ? "Upload failed" : "Uploading…"}</span>}
                   <input ref={(el) => { fileRefs.current[d.k] = el; }} type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg" hidden aria-label={`File for ${d.label}`}
                     onChange={(e) => { const file = e.target.files?.[0]; e.target.value = ""; if (file) void pick(d.k, file); }} />
                   <button className="btn btn-secondary btn-sm" type="button" disabled={busy} onClick={() => fileRefs.current[d.k]?.click()}><Icon name="upload" size="sm" />{isOk ? "Replace" : failed ? "Try again" : "Upload"}</button>
@@ -258,9 +261,10 @@ export function ApplyClient(props: {
                   </>
                 )}
               </div>
+              </div>
             );
           })}
-          <label className="check"><input type="checkbox" checked={f.rep} onChange={() => setF((p) => ({ ...p, rep: !p.rep }))} />Someone else is applying on the owner&apos;s behalf (adds an authorization letter and the representative&apos;s ID)</label>
+          <p className="small muted">The business owner must apply in person or online. Representatives can&apos;t apply for the owner.</p>
           {footer(go(4))}
         </section>
       )}

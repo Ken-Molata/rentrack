@@ -42,7 +42,7 @@ export type ApplyForm = {
   email: string; email2: string; mobile: string; pw: string; pw2: string;
   name: string; bday: string; addr: string; idtype: string; idno: string;
   biz: string; btype: BusinessType; reg: Registration; regno: string; tin: string; unit: string;
-  ptype: PermitType; pno: string; pexp: string; rep: boolean; consent: boolean;
+  ptype: PermitType; pno: string; pexp: string; consent: boolean;
 };
 
 /** Registry result for the four "one registration per business" fields (10.11). No vendor IDs: the page is public. */
@@ -73,14 +73,14 @@ export type DocKey = "id" | "selfie" | "reg" | "bir" | "brgy" | "permit" | "sani
 export type DocSpec = { k: DocKey; docType: string; label: string; hint: string; req: boolean; isPermit?: boolean };
 
 /** The documents an application needs (03 5.6 step 8), in the order screen AH lists them. */
-export function docList(f: Pick<ApplyForm, "ptype" | "reg" | "btype" | "rep" | "idtype" | "biz" | "name">): DocSpec[] {
+export function docList(f: Pick<ApplyForm, "ptype" | "reg" | "btype" | "idtype" | "biz" | "name">): DocSpec[] {
   const later = f.ptype === "later";
   const l: DocSpec[] = [
     { k: "id", docType: "government_id", label: "Government-issued ID, front and back", hint: `${f.idtype} · all four corners visible`, req: true },
     { k: "selfie", docType: "selfie_with_id", label: "Selfie holding the same ID", hint: "Face and ID both clear", req: true },
     { k: "reg", docType: f.reg.toLowerCase(), label: `${f.reg} registration certificate`, hint: "Business name and owner must match step 2", req: true },
-    { k: "bir", docType: "bir_2303", label: "BIR Certificate of Registration (Form 2303)", hint: "Shows your TIN", req: true },
-    { k: "brgy", docType: "barangay_clearance", label: "Barangay Business Clearance", hint: "Issued for the current year", req: true },
+    { k: "bir", docType: "bir_2303", label: "BIR Certificate of Registration (Form 2303)", hint: "Optional. Upload it if you have it", req: false },
+    { k: "brgy", docType: "barangay_clearance", label: "Barangay Business Clearance", hint: "Optional. Upload it if you have it", req: false },
     {
       k: "permit", docType: "business_permit", label: "Mayor's or Business Permit", isPermit: true, req: !later,
       hint: later
@@ -89,8 +89,7 @@ export function docList(f: Pick<ApplyForm, "ptype" | "reg" | "btype" | "rep" | "
     },
   ];
   if (f.btype === "food") l.push({ k: "sanitary", docType: "sanitary_permit", label: "Sanitary Permit", hint: "Required for food businesses", req: true });
-  if (f.rep) l.push({ k: "auth", docType: "authorization_letter", label: "Authorization letter and representative's ID", hint: "Signed by the owner", req: true });
-  return l;
+  return [...l.filter((d) => d.req), ...l.filter((d) => !d.req)];
 }
 
 export const STEP_KEYS: Record<number, string[]> = {
