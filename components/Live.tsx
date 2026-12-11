@@ -2,7 +2,7 @@
 // Labels computed in the browser from fixed timestamps, refreshed every 30 seconds (03 9.6 step 3).
 import { useEffect, useState } from "react";
 import {
-  auditTime, countdown, daysLateLabel, deadlineLabel, endsBadge, headerDate, lateBadge, relativePast, waitingLabel,
+  auditTime, countdown, dayShort, daysLateLabel, daysPastLabel, deadlineLabel, endsBadge, headerDate, lateBadge, relativePast, waitingLabel,
   type DeadlineKind,
 } from "@/lib/time";
 
@@ -25,7 +25,7 @@ export function useNow(intervalMs = 30_000): number {
   return now ?? Date.now();
 }
 
-export type LiveKind = "ago" | "audit" | "late" | "header" | "waiting" | DeadlineKind;
+export type LiveKind = "ago" | "audit" | "late" | "header" | "waiting" | "days" | "dayshort" | DeadlineKind;
 
 export function liveText(kind: LiveKind, value: string, now: number): string {
   switch (kind) {
@@ -34,6 +34,8 @@ export function liveText(kind: LiveKind, value: string, now: number): string {
     case "late": return daysLateLabel(value, now);
     case "header": return headerDate(now);
     case "waiting": return waitingLabel(value, now).text;
+    case "days": return daysPastLabel(value, now);
+    case "dayshort": return dayShort(now);
     default: return deadlineLabel(value, kind, now);
   }
 }

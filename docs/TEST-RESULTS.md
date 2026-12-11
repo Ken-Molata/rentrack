@@ -143,3 +143,15 @@ Run: `npx playwright test --trace off` from a fresh database (91 e2e tests acros
 | M7-15 | Pass | PM upholds; lito notified "Violation upheld"; My dispute shows Upheld with the reason; no Dispute button; no second acknowledgment asked |
 
 Extra checks: vendors get 403 on the violations page, suspend and dispute decisions; Compliance gets 403 on suspend; the Property Manager gets 403 on terminate and settings. Screens checked visually: Violations (AK), My Standing (AL), System Health (AM), Settings (AN), Front Desk (AG).
+
+## M8. Vendor portal and notifications
+
+Run: `npx playwright test --trace off` from a fresh database (97 e2e tests across M0–M8 pass together). 22 unit tests pass; typecheck clean.
+
+| ID | Result | Evidence |
+|---|---|---|
+| M8-1 | Pass | juan's dashboard: "Welcome back, John's Coffee (Unit 104)", balance ₱15,450.00, Delinquent account warning, permit Pending Review, standing card "My standing: Final warning · 3 of 4 violations" linking to /portal/standing; the word "recommend" appears nowhere |
+| M8-2 | Pass | At 390 × 844: "Hi, John's Coffee", Account delinquent alert, phone cards, Upload permit; sidebar hidden; bottom bar Home, Ledger, Permits, Log out (each ≥ 44 px tall); Open menu drawer works; no sideways scroll |
+| M8-3 | Pass | Measured one by one: violation 1 (Warning), violation 2 (Final warning), dispute filed, dispute decided, suspended, permit approved, suspension lifted, permit rejected, proof accepted, proof rejected, unit reserved, reservation lapsed. Each gives the vendor exactly 1 notification and writes 1 audit row (the hold job adds its JOB_HOLDS run summary) |
+
+Extra checks: the dashboard shows only the session vendor's data; opening another vendor's notification returns 403; vendors get 403 on /admin/notifications; vendor tabs All, Unread, Payments, Permits filter and Mark all as read empties Unread ("You're all caught up", `NOTIFICATIONS_READ` logged); staff tabs All, Unread, Permits, Payments, Security, and an item opens its record. Screens checked visually: Vendor Portal (desktop), Vendor Portal at 390 px, My Ledger at 390 px, Staff Notifications.

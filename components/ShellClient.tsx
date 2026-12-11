@@ -187,3 +187,41 @@ export function ShellClient(props: {
     </>
   );
 }
+
+/** Phone header menu (Vendor-Mobile.dc.html "Open menu"): the full vendor menu in a drawer. */
+export function MobileMenu({ items, active }: { items: { href: string; label: string; n: number }[]; active?: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button type="button" className="m-iconbtn" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)}>
+        <svg className="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+      </button>
+      {open && (
+        <div className="scrim m-drawer-scrim" role="dialog" aria-modal="true" aria-label="Menu" onClick={() => setOpen(false)}>
+          <nav className="m-drawer nav" aria-label="Main" onClick={(e) => e.stopPropagation()}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+              <div className="brand" style={{ fontSize: 18, padding: 0 }}>Rent<span>Track</span></div>
+              <button type="button" className="m-iconbtn" aria-label="Close menu" onClick={() => setOpen(false)}><Icon name="x" /></button></div>
+            {items.map((i) => (
+              <Link key={i.href} href={i.href} className={i.href === active ? "on" : undefined} aria-current={i.href === active ? "page" : undefined} onClick={() => setOpen(false)}>
+                {i.label}{i.n ? <span className="cnt">{i.n}</span> : null}</Link>
+            ))}
+          </nav>
+        </div>
+      )}
+    </>
+  );
+}
+
+/** Phone bottom navigation (Vendor-Mobile.dc.html): Home, Ledger, Permits, Log out. */
+export function MobileTabs({ active, icons }: { active?: string; icons: Record<string, React.ReactNode> }) {
+  const tabs = [{ href: "/portal", label: "Home" }, { href: "/portal/ledger", label: "Ledger" }, { href: "/portal/compliance", label: "Permits" }];
+  return (
+    <nav className="m-nav" aria-label="Bottom navigation">
+      {tabs.map((t) => (
+        <Link key={t.href} className={`tab${active === t.href ? " on" : ""}`} href={t.href} aria-current={active === t.href ? "page" : undefined}>{icons[t.label]}{t.label}</Link>
+      ))}
+      <a className="tab" href="#" onClick={(e) => { e.preventDefault(); window.dispatchEvent(new Event(OPEN_LOGOUT)); }}>{icons["Log out"]}Log out</a>
+    </nav>
+  );
+}

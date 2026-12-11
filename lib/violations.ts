@@ -56,7 +56,7 @@ async function lockVendor(c: PoolClient, id: string): Promise<VendorRow | undefi
  * Suspended and banned vendors keep their status; a suspended vendor reaching termination alerts the admin
  * when `alert` is set (a new or upheld violation), so the daily run does not repeat it.
  */
-export async function escalate(c: PoolClient, vendorId: string, actorId: number | null, alert = true) {
+export async function escalate(c: PoolClient, vendorId: string, actorId: number | null, alert = true, inline = false) {
   const v = await lockVendor(c, vendorId);
   if (!v || v.standing === "banned") return null;
   const { count, unpaid90, level } = await vendorLevel(vendorId, c);
@@ -70,23 +70,31 @@ export async function escalate(c: PoolClient, vendorId: string, actorId: number 
   }
   if (level === v.standing) return { level, count, changed: false };
   const up = RANK[level] > RANK[v.standing];
+  const from = v.standing;
   // A new final warning needs a new acknowledgment, but an upheld dispute on a violation the vendor already
   // acknowledged does not: only a counted violation recorded after the last acknowledgment resets it.
   const resetAck = RANK[level] >= RANK.final_warning && RANK[v.standing] < RANK.final_warning && !!v.final_warning_ack &&
     (await c.query("SELECT 1 FROM violations WHERE vendor_id = $1 AND status = 'active' AND recorded_at > $2 LIMIT 1", [vendorId, v.final_warning_ack])).rowCount! > 0;
   await c.query(`UPDATE vendors SET standing = $2${resetAck ? ", final_warning_ack = NULL" : ""} WHERE id = $1`, [vendorId, level]);
-  await audit({ actorId, action: "STANDING_CHANGED", entity: vendorId, before: { standing: v.standing }, after: { standing: level, count, unpaid90 } }, c);
-  if (up) await levelNotice(c, v, level, count, why);
-  return { level, count, changed: true };
+  // M8-3: one status change, one vendor notification and one audit row. Called from another action (`inline`),
+  // the caller writes the vendor's notice and its own audit row; staff alerts still go out here.
+  if (!inline) await audit({ actorId, action: "STANDING_CHANGED", entity: vendorId, before: { standing: v.standing }, after: { standing: level, count, unpaid90 } }, c);
+  if (up) await levelNotice(c, v, level, count, why, !inline);
+  return { level, count, changed: true, up, from };
 }
 
-async function levelNotice(c: PoolClient, v: VendorRow, level: Level, count: number, why: string) {
-  if (level === "warning" && v.user_id) {
+async function levelNotice(c: PoolClient, v: VendorRow, level: Level, count: number, why: string, toVendor = true) {
+  if (!toVendor) {
+    // The caller's notice carries the level; the email still goes out.
+    if (level === "warning" && v.email) await sendEmail(v.email, "Warning", `You have ${count} violation in the last 12 months. Another one leads to a final warning.`);
+    if (level === "final_warning" && v.email) await sendEmail(v.email, "Final warning", `You have ${count} violations. Log in to the vendor portal and open My Standing to acknowledge.`);
+  }
+  if (level === "warning" && v.user_id && toVendor) {
     const body = `You have ${count} violation in the last 12 months. Another one leads to a final warning. See My Standing.`;
     await notify(v.user_id, "violation", "Warning", body, c);
     if (v.email) await sendEmail(v.email, "Warning", body);
   }
-  if (level === "final_warning" && v.user_id) {
+  if (level === "final_warning" && v.user_id && toVendor) {
     const body = `You have ${count} violations. Please acknowledge.`;
     await notify(v.user_id, "violation", "Final warning", body, c);
     if (v.email) await sendEmail(v.email, "Final warning", `${body} Log in to the vendor portal and open My Standing.`);
@@ -101,7 +109,7 @@ async function levelNotice(c: PoolClient, v: VendorRow, level: Level, count: num
 
 export async function recordViolation(c: PoolClient, v: {
   vendorId: string; vtype: string; description: string; source: "system" | "staff"; actorId: number | null; ip?: string;
-  fileKey?: string | null; fileName?: string | null;
+  fileKey?: string | null; fileName?: string | null; detail?: string;
 }) {
   const r = (await c.query<{ id: number }>(
     `INSERT INTO violations (vendor_id, vtype, description, status, source, recorded_by, recorded_at, file_key, file_name)
@@ -110,10 +118,18 @@ export async function recordViolation(c: PoolClient, v: {
   const n = await activeViolationCount(v.vendorId, c);
   const limit = await setting("termination_at");
   const ven = (await c.query<{ user_id: number | null }>("SELECT user_id FROM vendors WHERE id = $1", [v.vendorId])).rows[0];
-  if (ven?.user_id) await notify(ven.user_id, "violation", "Violation recorded", `${VTYPE_LABEL[v.vtype]}; you now have ${n} of ${limit} violations`, c);
+  const e = await escalate(c, v.vendorId, v.actorId, true, true);
+  const rose = e && "up" in e && e.up ? e.level : null;
+  if (ven?.user_id) {
+    // One notice per violation (M8-3): the level it led to is part of it (HF-Mirror-States 10 and 11).
+    const title = rose === "final_warning" ? "Final warning" : v.vtype === "late_payment" ? "Late payment warning" : rose === "warning" ? "Warning" : "Violation recorded";
+    const what = v.detail ?? `${VTYPE_LABEL[v.vtype]}: ${v.description}`;
+    const next = rose === "final_warning" ? " Please acknowledge it in My Standing." : rose === "warning" ? " Another one leads to a final warning." : "";
+    await notify(ven.user_id, "violation", title, `${what} You have ${n} of ${limit} violations.${next}`, c);
+  }
   await audit({ actorId: v.actorId, action: "VIOLATION_RECORDED", entity: `${v.vendorId} violation ${r.id}`, ip: v.ip ?? null,
-    after: { vtype: v.vtype, source: v.source, description: v.description, active_count: n, photo: v.fileName ?? undefined } }, c);
-  const e = await escalate(c, v.vendorId, v.actorId);
+    after: { vtype: v.vtype, source: v.source, description: v.description, active_count: n, photo: v.fileName ?? undefined,
+      standing: e && e.changed ? { from: "from" in e ? e.from : undefined, to: e.level } : undefined } }, c);
   return { id: r.id, count: n, level: e?.level ?? null };
 }
 
@@ -181,9 +197,13 @@ export async function liftSuspension(actor: Actor, vendorId: string) {
     const { level } = await vendorLevel(vendorId, c);
     await c.query("UPDATE vendors SET standing = $2, suspended_at = NULL, suspend_reason = NULL WHERE id = $1", [vendorId, level]);
     await audit({ actorId: actor.userId, action: "SUSPENSION_LIFTED", entity: vendorId, ip: actor.ip, before: { standing: "suspended" }, after: { standing: level, because: why } }, c);
-    const body = "Your account is active again. Your violation count does not reset.";
-    if (v.user_id) await notify(v.user_id, "violation", "Suspension lifted", body, c);
-    if (v.email) await sendEmail(v.email, "Suspension lifted", body);
+    const { count } = await vendorLevel(vendorId, c);
+    const limit = (await thresholds()).termination;
+    // HF-Mirror-States 14.
+    const body = count === limit - 1 ? "Full access restored. One more violation within 12 months leads to termination."
+      : `Full access restored. You have ${count} of ${limit} violations; they stop counting 12 months after they were recorded.`;
+    if (v.user_id) await notify(v.user_id, "violation", "Your suspension was lifted", body, c);
+    if (v.email) await sendEmail(v.email, "Your suspension was lifted", body);
     return { vendor: v.business_name };
   });
 }
@@ -289,7 +309,9 @@ export async function fileDispute(actor: Actor, vendorId: string, violationId: n
       before: { status: "active" }, after: { status: "under_dispute", dispute: d.id, proof: stored?.name } }, c);
     const due = mediumDate(new Date(new Date(d.filed_at).getTime() + 7 * 86400000));
     await notifyRole("property_manager", "violation", `Dispute received: ${name}`, `${VTYPE_LABEL[v.vtype]} violation; decide by ${due.replace(/, \d{4}$/, "")}`, c);
-    await escalate(c, vendorId, actor.userId, false);
+    await escalate(c, vendorId, actor.userId, false, true);
+    // HF-Mirror-States 16, vendor side.
+    await notify(actor.userId, "violation", "Dispute sent", "Waiting for the Property Manager. This violation doesn't count toward suspension until decided.", c);
     return { id: d.id };
   });
   if (blocked) throw blocked;
@@ -311,11 +333,12 @@ export async function decideDispute(actor: Actor, disputeId: number, decision: "
     await c.query("UPDATE violations SET status = $2 WHERE id = $1", [d.violation_id, decision === "upheld" ? "active" : "removed"]);
     await audit({ actorId: actor.userId, action: decision === "upheld" ? "DISPUTE_UPHELD" : "DISPUTE_REMOVED", entity: `${d.vendor_id} violation ${d.violation_id}`, ip: actor.ip,
       before: { status: "under_dispute" }, after: { status: decision === "upheld" ? "active" : "removed", reason: reason.trim() } }, c);
+    const e = await escalate(c, d.vendor_id, actor.userId, decision === "upheld", true);
     if (d.user_id) {
+      const again = e && "up" in e && e.up && e.level === "final_warning" ? " You are at final warning again." : "";
       await notify(d.user_id, "violation", decision === "upheld" ? "Violation upheld" : "Violation removed",
-        `${VTYPE_LABEL[d.vtype]}: reason from the Property Manager: "${reason.trim()}"${decision === "removed" ? " It stays in your history as Removed and never counts." : " It counts again toward your standing."}`, c);
+        `${VTYPE_LABEL[d.vtype]}: reason from the Property Manager: "${reason.trim()}"${decision === "removed" ? " It stays in your history as Removed and never counts." : " It counts again toward your standing."}${again}`, c);
     }
-    await escalate(c, d.vendor_id, actor.userId, decision === "upheld");
     return { vendor: d.business_name, vendorId: d.vendor_id };
   });
 }

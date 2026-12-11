@@ -175,3 +175,14 @@ export function decideLabel(filedAt: TimeInput, now: TimeInput = Date.now(), day
   const n = dayIndex(filedAt) + days - dayIndex(now);
   return n > 0 ? `decide within ${plural(n, "day")}` : n === 0 ? "decide today" : `decision overdue by ${plural(-n, "day")}`;
 }
+
+/** Vendor Portal badge and mobile alert: "N days" past a due date, "due today", "not yet due" (screen G). */
+export function daysPastLabel(due: TimeInput, now: TimeInput = Date.now()): string {
+  const n = calendarDays(due, now);
+  return n > 0 ? plural(n, "day") : n === 0 ? "due today" : "not yet due";
+}
+
+/** Mobile greeting date: "Fri, Dec 11". */
+export function dayShort(now: TimeInput = Date.now()): string {
+  return new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Manila", weekday: "short", month: "short", day: "numeric" }).format(toDate(now));
+}

@@ -152,6 +152,7 @@ export async function acceptProof(actor: Actor, id: number) {
     }
     const v = (await c.query<{ business_name: string; user_id: number | null }>("SELECT business_name, user_id FROM vendors WHERE id = $1", [p.vendor_id])).rows[0];
     let unit: string | null = null;
+    let confirmed: { reservation: number; unit: string; from: string; fee: number } | null = null;
     // Reservation fee: post the fee as a charge, then the payment settles it (4.8 step 5).
     if (p.purpose === "reservation_fee" && p.reservation_id) {
       const r = (await c.query<{ id: number; unit_code: string; fee: string; status: string }>(
@@ -166,8 +167,7 @@ export async function acceptProof(actor: Actor, id: number) {
          VALUES ($1, 'other', $2, CURRENT_DATE, $3, $4, NOW(), $5) ON CONFLICT DO NOTHING`,
         [p.vendor_id, `RES-${r.id}`, r.fee, actor.userId, `Reservation fee · Unit ${r.unit_code}`]);
       await c.query("UPDATE reservations SET status = 'confirmed' WHERE id = $1", [r.id]);
-      await audit({ actorId: actor.userId, action: "RESERVATION_CONFIRMED", entity: `Unit ${r.unit_code} -> ${p.vendor_id}`, ip: actor.ip,
-        before: { status: r.status }, after: { status: "confirmed", fee: Number(r.fee), proof: id } }, c);
+      confirmed = { reservation: r.id, unit: r.unit_code, from: r.status, fee: Number(r.fee) };
       await notifyRole("leasing_officer", "lease", "Reservation confirmed",
         `${v.business_name} (${p.vendor_id}) paid the Unit ${r.unit_code} reservation fee. Schedule the lease signing.`, c);
     }
@@ -178,10 +178,11 @@ export async function acceptProof(actor: Actor, id: number) {
       [p.vendor_id, p.reference.toUpperCase(), p.amount, p.paid_on, actor.userId, `Proof of payment #${id}`])).rows[0];
     await c.query("UPDATE payment_proofs SET status = 'accepted', payment_id = $2, reviewed_by = $3, reviewed_at = NOW() WHERE id = $1", [id, pay.id, actor.userId]);
     const after = Math.round((Number(before.balance) - Number(p.amount)) * 100) / 100;
-    await audit({ actorId: actor.userId, action: "PROOF_ACCEPTED", entity: `proof ${id}`, ip: actor.ip,
-      before: { status: "pending", balance: Number(before.balance) }, after: { status: "accepted", payment: pay.id, reference: p.reference, amount: Number(p.amount), balance: after } }, c);
-    await audit({ actorId: actor.userId, action: "PAYMENT_RECORDED", entity: `${p.vendor_id} ${p.reference}`, ip: actor.ip,
-      before: { balance: Number(before.balance) }, after: { amount: Number(p.amount), paid_on: p.paid_on, balance: after, proof: id } }, c);
+    // One action, one audit row (M8-3): it names the payment posted and the reservation it confirmed.
+    await audit({ actorId: actor.userId, action: "PROOF_ACCEPTED", entity: `proof ${id} · ${p.vendor_id} ${p.reference}`, ip: actor.ip,
+      before: { status: "pending", balance: Number(before.balance), reservation: confirmed ? confirmed.from : undefined },
+      after: { status: "accepted", payment: pay.id, reference: p.reference, amount: Number(p.amount), paid_on: p.paid_on, balance: after,
+        reservation: confirmed ? { id: confirmed.reservation, unit: confirmed.unit, status: "confirmed", fee: confirmed.fee } : undefined } }, c);
     if (v.user_id) {
       await notify(v.user_id, "payment", "Proof accepted", unit
         ? `${peso(p.amount)} (${p.reference}) was posted to your ledger. Your Unit ${unit} reservation is confirmed. The leasing office will contact you to sign the lease.`

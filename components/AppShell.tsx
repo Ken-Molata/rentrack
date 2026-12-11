@@ -5,7 +5,7 @@ import { initials, NAV, ROLE_LABEL, shortName } from "@/lib/rbac";
 import type { SessionUser } from "@/lib/session";
 import { Icon, NavIcon } from "./Icon";
 import { Live } from "./Live";
-import { LogoutLink, ShellClient, type BellItem } from "./ShellClient";
+import { LogoutLink, MobileMenu, MobileTabs, ShellClient, type BellItem } from "./ShellClient";
 import { setting } from "@/lib/settings";
 
 async function navCounts(user: SessionUser): Promise<Record<string, number>> {
@@ -31,8 +31,9 @@ export async function AppShell({ user, active, children }: { user: SessionUser; 
   );
   const idleMinutes = await setting("idle_timeout_minutes");
   // 10.5 step 4: a suspended vendor sees why most actions are disabled (screen AO, vendor portal banners).
-  const suspended = user.role === "vendor" && user.vendorId
-    ? (await q1<{ standing: string }>("SELECT standing FROM vendors WHERE id = $1", [user.vendorId]))?.standing === "suspended" : false;
+  const st = user.role === "vendor" && user.vendorId
+    ? await q1<{ standing: string; suspend_reason: string | null }>("SELECT standing, suspend_reason FROM vendors WHERE id = $1", [user.vendorId]) : null;
+  const suspended = st?.standing === "suspended";
   const isVendor = user.role === "vendor";
   const display = isVendor && user.businessName ? user.businessName : shortName(user.fullName);
   const subtitle = isVendor ? `${user.vendorId} · Vendor` : ROLE_LABEL[user.role];
@@ -43,7 +44,7 @@ export async function AppShell({ user, active, children }: { user: SessionUser; 
     .sort((a, b) => b.href.length - a.href.length)[0]?.href;
 
   return (
-    <div className="app">
+    <div className={`app${isVendor ? " vendor" : ""}`}>
       <aside className="side">
         <Link className="brand" href={nav.items[0]?.href ?? "/"} style={{ textDecoration: "none" }}>
           <div className="logo"><Icon name="building" /></div>Rent<span>Track</span>
@@ -67,9 +68,11 @@ export async function AppShell({ user, active, children }: { user: SessionUser; 
       </aside>
       <div className="main">
         <header className="top">
-          <div style={{ display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
+          <div className="d-only" style={{ display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
             <Live kind="header" className="muted" />
           </div>
+          {isVendor && <MobileMenu active={activeHref} items={nav.items.map((i) => ({ href: i.href, label: i.label, n: i.count ? counts[i.count] ?? 0 : 0 }))} />}
+          {isVendor && <div className="brand m-only" style={{ fontSize: 18, padding: 0, gap: 0 }}>Rent<span>Track</span></div>}
           <ShellClient
             display={display} subtitle={subtitle} email={user.email} roleBadge={ROLE_LABEL[user.role]}
             initials={initials(display)} bell={bell} unread={counts.unread ?? 0}
@@ -77,9 +80,10 @@ export async function AppShell({ user, active, children }: { user: SessionUser; 
           />
         </header>
         <main className="content">
-          {suspended && <div className="alert a-error" role="status" data-banner="suspended"><Icon name="lock" /><div><b>Your account is suspended</b>You can view your ledger, pay and upload a permit. Contact the property office to resolve the suspension.</div></div>}
+          {suspended && <div className="alert a-error" role="status" data-banner="suspended"><Icon name="lock" /><div><b>Your account is suspended</b>You can view your ledger, pay and upload a permit. Contact the property office to resolve the suspension.{st?.suspend_reason ? <> Reason: {st.suspend_reason}</> : null}</div></div>}
           {children}
         </main>
+        {isVendor && <MobileTabs active={activeHref} icons={{ Home: <NavIcon label="Dashboard" />, Ledger: <NavIcon label="My Ledger" />, Permits: <NavIcon label="Permit Compliance" />, "Log out": <Icon name="logout" /> }} />}
       </div>
     </div>
   );

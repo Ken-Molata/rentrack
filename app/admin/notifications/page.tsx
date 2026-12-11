@@ -1,15 +1,16 @@
-// STUB: replaced in milestone M8. Route and server-side RBAC are final.
+// HF-Notifications.dc.html, screen S (03 9.1). The reader's own notifications only.
 import { AppShell } from "@/components/AppShell";
-import { Placeholder } from "@/components/Placeholder";
+import { NotificationsPage } from "@/components/NotificationsPage";
 import { requirePage } from "@/lib/guard";
 
 export const metadata = { title: "RentTrack — Notifications" };
 
-export default async function Page() {
+export default async function Page({ searchParams }: { searchParams: Promise<{ tab?: string }> }) {
   const user = await requirePage("/admin/notifications");
+  const { tab } = await searchParams;
   return (
     <AppShell user={user} active="/admin/notifications">
-      <Placeholder title="Notifications" milestone="M8" />
+      <NotificationsPage user={user} path="/admin/notifications" tab={tab} />
     </AppShell>
   );
 }

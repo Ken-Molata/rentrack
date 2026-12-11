@@ -264,3 +264,23 @@ a.u:hover{text-decoration:none;filter:brightness(.98)}
 .modal{display:flex;flex-direction:column;max-height:calc(100vh - 2*clamp(16px,6vh,96px))}
 .modal-b{overflow-y:auto;min-height:0;flex:1 1 auto}
 .modal-h,.modal-f{flex:none}
+/* Vendor portal on a phone (Vendor-Mobile.dc.html, 390 px). Desktop markup is .d-only, phone markup .m-only. */
+.m-only,.m-nav,.m-iconbtn{display:none}
+.m-drawer-scrim{padding:0;justify-content:flex-start}
+.m-drawer{background:#0F172A;width:min(300px,85vw);min-height:100%;padding:16px;display:flex;flex-direction:column;gap:2px}
+@media (max-width:700px){
+  .d-only{display:none !important}
+  .m-only{display:flex !important}
+  .app.vendor .side{display:none}
+  .app.vendor .top{background:#0F172A;border-bottom:0;padding:16px;flex-wrap:nowrap;min-height:0}
+  .app.vendor .top .who{display:none}
+  .app.vendor .top .iconbtn,.m-iconbtn{width:44px;height:44px;border:0;background:rgba(148,163,184,.15);color:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;position:relative}
+  .app.vendor .top .iconbtn .pip{box-shadow:0 0 0 2px #0F172A}
+  .app.vendor .top .menu{position:fixed;left:8px;right:8px;width:auto !important;top:76px !important}
+  .app.vendor .content{padding:16px 16px 96px;gap:14px}
+  .app.vendor .content h1{font-size:22px}
+  .m-nav{display:flex;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #E2E8F0;padding:4px 8px 12px;z-index:4}
+  .m-nav .tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:600;color:#64748B;text-decoration:none;min-height:56px}
+  .m-nav .tab.on{color:#2563EB}
+  .app.vendor .ph{flex-direction:column;align-items:stretch}
+}

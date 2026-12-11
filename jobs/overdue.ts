@@ -53,18 +53,21 @@ export async function runOverdue(today = todayISO()) {
           if (!ins.rowCount) continue;
           penalties++;
           await audit({ actorId: null, action: "PENALTY_POSTED", entity: `${vid} ${period}`, after: { amount, base: Number(rent.unpaid), pct, nth: k } }, c);
-          if (user) await notify(user, "payment", "Late penalty posted", `${pct}% penalty ${peso(amount)} added for unpaid ${MONTH(rent.period)} rent`, c);
-          // One late-payment violation per vendor per billing month (10.1 step 1.1).
+          // One late-payment violation per vendor per billing month (10.1 step 1.1). Its notice also tells the
+          // vendor about the penalty (HF-Mirror-States 10), so the penalty gets its own notice only otherwise.
+          let told = false;
           if (k === 1) {
             const exists = (await c.query(
               `SELECT 1 FROM violations WHERE vendor_id = $1 AND vtype = 'late_payment' AND source = 'system'
                   AND to_char(recorded_at, 'YYYY-MM') = to_char($2::date, 'YYYY-MM')`, [vid, rent.due_date])).rowCount;
             if (!exists) {
               await recordViolation(c, { vendorId: vid, vtype: "late_payment", source: "system", actorId: null,
-                description: `${MONTH(rent.period)} rent unpaid after grace days; ${pct}% penalty ${peso(amount)} posted` });
-              violations++;
+                description: `${MONTH(rent.period)} rent unpaid after grace days; ${pct}% penalty ${peso(amount)} posted`,
+                detail: `${MONTH(rent.period)} rent is past its grace days. A ${peso(amount)} penalty was added.` });
+              violations++; told = true;
             }
           }
+          if (user && !told) await notify(user, "payment", "Late penalty posted", `${pct}% penalty ${peso(amount)} added for unpaid ${MONTH(rent.period)} rent`, c);
         }
       }
       // Overdue reminders, day 1, 7 and 15 (4.6 step 1.4).
