@@ -86,3 +86,20 @@ Run: `npx playwright test --trace off` (56 e2e tests across M0–M4 pass togethe
 | M4-12 | Pass | Full submit and verify of Carmen's application creates V-1081 (Registered); her TIN then gives the M4-3 message |
 
 Extra checks: full submit flow (reference issued, logged in, In review); reject with a reason and note, then the applicant starts a new application from the same login; applicant gets 403 on the queue, the review page and the review API; a file link with a bad signature returns 403; screens checked visually against HF-Applications and HF-Application-Review. Not covered by a test: the staff walk-in submit and link expiry after 5 minutes.
+
+## M5. Permits
+
+Run: `npx playwright test --trace off` (67 e2e tests across M0–M5 pass together; each suite from M3 on resets the database before it starts). 22 unit tests pass; typecheck clean.
+
+| ID | Result | Note |
+|---|---|---|
+| M5-1 | Pass | V-104 sees "We only accept a permit issued to your verified business and owner" naming John's Coffee and Juan Dela Cruz; Permit type options New business permit, Renewal, Amended permit (…), Special or temporary permit (…); Special adds "Permit start date" |
+| M5-2 | Pass | Owner "Maria Cruz": "This doesn't match the verified owner (Juan Dela Cruz). We only accept a permit issued to the account owner." and "Please fix 1 item / Your permit wasn't submitted."; a direct API call returns 422 with the same message; no permit saved |
+| M5-3 | Pass | Expiration today: "This permit is already expired. Upload a current permit."; also the screen's file messages for a .docx and an 8.4 MB file |
+| M5-4 | Pass | 10 uploads succeed, the 11th returns 429 "You've used all 10 uploads this hour. Try again at …"; 10 `permit_upload` counter rows in the hour; `PERMIT_UPLOAD_BLOCKED` logged; page shows "0 of 10 uploads left this hour" |
+| M5-5 | Pass | V-108 uploads (Pending Review, "Permit received", compliance "New permit submitted"); staff reject with "Permit is not issued to this business or owner" (a 6-character note gets "Reason must be at least 10 characters"); V-108 sees Rejected with "Reason: Permit is not issued to this business or owner. …" and can upload again |
+| M5-6 | Pass | Third rejection in a row: `in_person_check_at` set, toast "In-person check needed", `VENDOR_IN_PERSON_CHECK` logged, compliance notified |
+| M5-7 | Pass | V-108's NC-BP-DEMO-0108 is in Flagged – Expired. V-101's permit (exp Dec 31, 2026) gets "Permit expiring" at 30, 7 and 1 days, once each over repeated runs. Expiry check as of Jan 1, 2027 sets it Expired, sends "Permit expired" and the "Nightly check complete. N permits flagged as expired." summary; a second run changes nothing |
+| M5-8 | Pass | 80 vendors V-1001 to V-1080; 20 per permit type |
+
+Extra checks: approve V-104 with all 8 checklist items (number typed in lower case still matches), status Approved, vendor sees "Permit approved"; a second decision returns 409; a differing typed number is highlighted and item 6 stays disabled; Mark for city verification keeps the permit in Pending Review with the checklist saved; signed permit file link opens the PDF and a tampered one returns 403; vendors get 403 on the review page, decisions and files; Property Manager reads only (no Approve, 403 on the API); Leasing Officer gets 403; staff can't upload as a vendor. Screens checked visually against Permit-Upload and Compliance-Review.

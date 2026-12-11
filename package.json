@@ -21,7 +21,9 @@
     "job:sessions": "tsx --env-file=.env jobs/scheduler.ts once sessions",
     "job:lease-ending": "tsx --env-file=.env jobs/scheduler.ts once lease-ending",
     "job:overdue": "tsx --env-file=.env jobs/scheduler.ts once overdue",
-    "job:payment-reminders": "tsx --env-file=.env jobs/scheduler.ts once payment-reminders"
+    "job:payment-reminders": "tsx --env-file=.env jobs/scheduler.ts once payment-reminders",
+    "job:permit-expiry": "tsx --env-file=.env jobs/scheduler.ts once permit-expiry",
+    "job:permit-reminders": "tsx --env-file=.env jobs/scheduler.ts once permit-reminders"
   },
   "author": "",
   "license": "ISC",

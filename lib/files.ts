@@ -36,14 +36,19 @@ export async function storeUpload(file: File, uploadedBy: number | null, c?: Poo
 const secret = () => process.env.SESSION_SECRET || "dev-secret";
 
 /** Signed link to a stored file, valid for 5 minutes (screen AJ "Signed link · expires in 5 minutes"). */
-export function signedFileUrl(docId: number, now = Date.now()) {
+// `kind` keeps a document link from opening a permit with the same number, and the other way round.
+export type FileKind = "doc" | "permit";
+const ROUTE: Record<FileKind, string> = { doc: "/api/files", permit: "/api/permit-files" };
+const payload = (kind: FileKind, id: number, exp: number | string) => (kind === "doc" ? `${id}.${exp}` : `${kind}:${id}.${exp}`);
+
+export function signedFileUrl(docId: number, now = Date.now(), kind: FileKind = "doc") {
   const exp = Math.floor(now / 1000) + 300;
-  const sig = createHmac("sha256", secret()).update(`${docId}.${exp}`).digest("hex").slice(0, 32);
-  return `/api/files/${docId}?exp=${exp}&sig=${sig}`;
+  const sig = createHmac("sha256", secret()).update(payload(kind, docId, exp)).digest("hex").slice(0, 32);
+  return `${ROUTE[kind]}/${docId}?exp=${exp}&sig=${sig}`;
 }
 
-export function checkSignature(docId: number, exp: string | null, sig: string | null) {
+export function checkSignature(docId: number, exp: string | null, sig: string | null, kind: FileKind = "doc") {
   if (!exp || !sig || Number(exp) * 1000 < Date.now()) return false;
-  const want = createHmac("sha256", secret()).update(`${docId}.${exp}`).digest("hex").slice(0, 32);
+  const want = createHmac("sha256", secret()).update(payload(kind, docId, exp)).digest("hex").slice(0, 32);
   return want.length === sig.length && timingSafeEqual(Buffer.from(want), Buffer.from(sig));
 }
