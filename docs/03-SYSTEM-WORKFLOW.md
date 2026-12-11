@@ -331,7 +331,7 @@ A permit moves through these statuses: Missing, Pending Review, Approved, Expiri
 6. **User action:** Fills the owner section (full name, birthdate, home address) and the business section (business name, business type, TIN, preferred space type).
 7. **System action:** Validates the fields. TIN must follow the 9 or 12 digit format, birthdate must show the owner is at least 18, and all required fields must be filled.
 8. **User action:** Uploads each required document:
-   1. Government-issued ID (PhilSys National ID, passport, driver's license, UMID, or PRC ID), uploaded in two steps: front, then back
+   1. Government-issued ID (PhilSys National ID, passport, driver's license, UMID, or PRC ID), photographed in two steps with the device camera: front, then back; there is no file upload for it
    2. Selfie of the applicant (face only), taken with the device camera in the browser; there is no file upload for it
    3. DTI, SEC, or CDA registration, depending on the business type
    4. BIR Certificate of Registration (Form 2303), optional (team decision, see DECISIONS.md)

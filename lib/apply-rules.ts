@@ -76,8 +76,8 @@ export type DocSpec = { k: DocKey; docType: string; label: string; hint: string;
 export function docList(f: Pick<ApplyForm, "ptype" | "reg" | "btype" | "idtype" | "biz" | "name">): DocSpec[] {
   const later = f.ptype === "later";
   const l: DocSpec[] = [
-    { k: "id", docType: "government_id", label: "Front of ID", hint: `${f.idtype} · all four corners visible`, req: true },
-    { k: "idback", docType: "government_id_back", label: "Back of ID", hint: "Same card · all four corners visible", req: true, partOf: "id" },
+    { k: "id", docType: "government_id", label: "Front of ID", hint: "Taken with your camera · all four corners visible", req: true },
+    { k: "idback", docType: "government_id_back", label: "Back of ID", hint: "Same card, taken with your camera · all four corners visible", req: true, partOf: "id" },
     { k: "selfie", docType: "selfie_with_id", label: "Selfie", hint: "Taken with your camera. Face only, clear and well lit. No hat or sunglasses.", req: true },
     { k: "reg", docType: f.reg.toLowerCase(), label: `${f.reg} registration certificate`, hint: "Business name and owner must match step 2", req: true },
     { k: "bir", docType: "bir_2303", label: "BIR Certificate of Registration (Form 2303)", hint: "Not required. Submit if available.", req: false },

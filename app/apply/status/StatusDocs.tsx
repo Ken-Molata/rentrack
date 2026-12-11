@@ -5,7 +5,10 @@ import { useRef, useState } from "react";
 import { Icon } from "@/components/Icon";
 import { useToast } from "@/components/Toaster";
 import { fileProblem } from "@/lib/apply-rules";
-import { SelfieCamera } from "../SelfieCamera";
+import { CameraCapture, type CameraKind } from "../CameraCapture";
+
+// Identity photos are retaken with the camera only.
+const CAM: Record<string, CameraKind> = { selfie_with_id: "selfie", government_id: "id-front", government_id_back: "id-back" };
 
 type D = { type: string; label: string; fixId: number | null; status: string; reasons: string[]; note: string | null; newFile: string | null; reviewedLabel: string | null };
 
@@ -39,7 +42,7 @@ export function StatusDocs({ docs, maxMb, fixMode }: { docs: D[]; maxMb: number;
   const left = docs.filter((d) => d.status === "fix").length;
   return (
     <section className="card" style={{ overflow: "hidden" }}>
-      {cam && <SelfieCamera onClose={() => setCam(null)} onPhoto={(f) => void upload(cam, f)} />}
+      {cam && <CameraCapture kind={CAM[cam.type]} onClose={() => setCam(null)} onPhoto={(f) => void upload(cam, f)} />}
       <div className="card-h"><h2>Documents</h2><span className={`badge ${accepted === docs.length ? "b-green" : "b-yellow"}`}>{accepted} of {docs.length} accepted</span></div>
       <div style={{ display: "flex", flexDirection: "column" }}>
         {docs.map((d) => {
@@ -61,8 +64,8 @@ export function StatusDocs({ docs, maxMb, fixMode }: { docs: D[]; maxMb: number;
                   <input ref={(el) => { refs.current[d.type] = el; }} type="file" hidden accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg" aria-label={`New file for ${d.label}`}
                     onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) void upload(d, f); }} />
                   <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
-                    {d.type === "selfie_with_id"
-                      ? <><button className="btn btn-primary btn-sm" type="button" disabled={busy === d.type} onClick={() => setCam(d)}><Icon name="camera" size="sm" />{tries[d.type] ? "Try again" : "Take a new selfie"}</button>
+                    {CAM[d.type]
+                      ? <><button className="btn btn-primary btn-sm" type="button" disabled={busy === d.type} onClick={() => setCam(d)}><Icon name="camera" size="sm" />{tries[d.type] ? "Try again" : d.type === "selfie_with_id" ? "Take a new selfie" : "Take a new photo"}</button>
                           <span className="small muted">Taken with your camera</span></>
                       : <><button className="btn btn-primary btn-sm" type="button" disabled={busy === d.type} onClick={() => refs.current[d.type]?.click()}>{tries[d.type] ? "Try again" : "Upload a new file"}</button>
                           <span className="small muted">PDF, PNG or JPEG · {maxMb} MB max · we check readability right away</span></>}</div>

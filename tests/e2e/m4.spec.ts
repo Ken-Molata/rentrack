@@ -35,6 +35,14 @@ async function step2(page: Page, o: Partial<Record<string, string>> = {}) {
   await page.locator("#ap-unit").selectOption(v.unit);
 }
 
+async function snap(page: Page, button: string, dialog: string) {
+  await page.getByRole("button", { name: button }).click();
+  const cam = page.getByRole("dialog", { name: dialog });
+  await cam.getByRole("button", { name: "Take photo" }).click();
+  await cam.getByRole("button", { name: "Use photo" }).click();
+  await expect(cam).toHaveCount(0);
+}
+
 test("M4-1 /apply has four steps, a no-codes notice and no code fields", async ({ page }) => {
   await page.goto("/apply");
   await expect(page.getByRole("heading", { name: "1. Create your account" })).toBeVisible();
@@ -93,9 +101,12 @@ test("M4-8 a too-large file and a .heic file fail on their own; others keep thei
   await step2(page);
   await page.getByRole("button", { name: "Continue" }).click();
   await expect(page.getByRole("heading", { name: "3. Upload your documents" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Upload" }).nth(1)).toBeDisabled(); // back waits for the front
-  await page.getByLabel("File for Front of ID").setInputFiles(png("national_id.png"));
-  await expect(page.locator("[data-doc='id']")).toContainText("national_id.png · PDF, PNG or JPEG under 5 MB · checks passed");
+  // ID photos are taken with the camera only; the back waits for the front.
+  await expect(page.getByLabel("File for Front of ID")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Take photo of the back of the ID" })).toBeDisabled();
+  await snap(page, "Take photo of the front of the ID", "Take a photo of the front of your ID");
+  await expect(page.locator("[data-doc='id']")).toContainText(/id_front_\d+\.jpg · PDF, PNG or JPEG under 5 MB · checks passed/);
+  await expect(page.getByRole("button", { name: "Take photo of the back of the ID" })).toBeEnabled();
   const big = Buffer.alloc(Math.round(7.2 * 1024 * 1024), 0x20);
   PDF.copy(big);
   await page.getByLabel("File for BIR Certificate of Registration (Form 2303)").setInputFiles({ name: "BIR_2303_scan.pdf", mimeType: "application/pdf", buffer: big });
@@ -117,17 +128,17 @@ test("5.6 full application: submit, reference issued, logged in, In review", asy
   await step1(page);
   await step2(page);
   await page.getByRole("button", { name: "Continue" }).click();
-  for (const [label, f] of [["Front of ID", png("national_id.png")], ["Back of ID", png("id_back.png")],
+  for (const [label, f] of [
     ["DTI registration certificate", pdf("dti.pdf")], ["BIR Certificate of Registration (Form 2303)", pdf("bir.pdf")],
     ["Barangay Business Clearance", png("brgy.png")], ["Mayor's or Business Permit", pdf("permit.pdf")], ["Sanitary Permit", pdf("sanitary.pdf")]] as const) {
     await page.getByLabel(`File for ${label}`).setInputFiles(f);
   }
-  // The selfie can only be taken with the camera: there is no file picker for it.
+  // The ID and the selfie can only be taken with the camera: there is no file picker for them.
   await expect(page.getByLabel("File for Selfie")).toHaveCount(0);
-  await page.getByRole("button", { name: "Take selfie" }).click();
-  const cam = page.getByRole("dialog", { name: "Take a selfie" });
-  await cam.getByRole("button", { name: "Take photo" }).click();
-  await cam.getByRole("button", { name: "Use photo" }).click();
+  await snap(page, "Take photo of the front of the ID", "Take a photo of the front of your ID");
+  await snap(page, "Take photo of the back of the ID", "Take a photo of the back of your ID");
+  await expect(page.locator("[data-doc='idcard']")).toContainText("Uploaded");
+  await snap(page, "Take selfie", "Take a selfie");
   await expect(page.locator("[data-doc='selfie']")).toContainText("checks passed");
   await expect(page.getByText("5 of 5 required uploaded")).toBeVisible();
   await page.locator("#ap-pno").fill("NC-BP-DEMO-2101");
