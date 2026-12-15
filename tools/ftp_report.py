@@ -47,7 +47,7 @@ NOTE = {
  "JU-4":"Defect D-1 found and fixed: a locked account was never shown as Locked, so Unlock never appeared (also not for vendor logins).",
  "JO-1":"Defect D-2 found and fixed: the Billed, Collected and Outstanding totals ignored the charge type filter.",
  "JO-12":"Defect D-3 found and fixed: the vendor profile had no Overview, Lease, Permits, Ledger and Activity tabs.",
- "JO-25":"Defect D-4: every recent run of the Scheduled jobs workflow failed because the repository secret DATABASE_URL is not set.",
+ "JO-25":"Defect D-4 found and fixed: the repository secret DATABASE_URL was missing, so every run failed. After it was added, the run of Dec 15 passed and System Health shows the new run (JO-25-system-health.jpg).",
  "KH-22":"Plan step corrected: Add Unit belongs to the Property Manager and Admin (screen map). The Leasing Officer is refused, which the test also checks.",
  "JO-16":"Lift suspension is offered only after the cause is cleared, so the test first posts V-104's balance as Finance.",
  "JO-18":"The screen shows Not authorized for V-108 Boutique 7 with the line \"Ask the vendor to contact the property office.\"",

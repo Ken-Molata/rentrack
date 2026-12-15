@@ -1,6 +1,6 @@
 # RentTrack Functional Test Plan: Results
 
-Run on 2026-12-15 13:38 (Asia/Manila) against a local build of the app with a freshly reset demo database. Each case of the Functional Test Plan was executed by an automated browser test (Playwright, Chromium) that performs the plan's steps through the real screens and then checks the expected result on screen and in the database. The scheduled jobs case (JO-25) was checked against the GitHub Actions run history.
+Run on 2026-12-15 13:58 (Asia/Manila) against a local build of the app with a freshly reset demo database. Each case of the Functional Test Plan was executed by an automated browser test (Playwright, Chromium) that performs the plan's steps through the real screens and then checks the expected result on screen and in the database. The scheduled jobs case (JO-25) was checked against the GitHub Actions run history.
 
 ## How to run it again
 
@@ -25,8 +25,8 @@ Run on 2026-12-15 13:38 (Asia/Manila) against a local build of the app with a fr
 | :- | :- | :- | :- | :- | :- |
 | 1 | John Kent Molata | 16 | 16 | 0 | 0 |
 | 2 | John Kent Molata | 29 | 29 | 0 | 0 |
-| 3 | Joshua Pielago | 29 | 28 | 1 | 0 |
-| All | | 74 | 73 | 1 | 0 |
+| 3 | Joshua Pielago | 29 | 29 | 0 | 0 |
+| All | | 74 | 74 | 0 | 0 |
 
 Automated tests in this run: feature and responsive specs 134 passed, 0 failed, 0 flaky; plan spec 26 passed, 0 failed.
 
@@ -113,7 +113,7 @@ Automated tests in this run: feature and responsive specs 134 passed, 0 failed, 
 | JO-22 | Settings | Pass | M9-4 grace days change is saved and audited with before and after [passed] (m9.spec.ts:56) | raw JSON output |  |
 | JO-23 | Reports | Pass | Reports: tabs render and CSV export is logged [passed] (m9.spec.ts:81) | raw JSON output |  |
 | JO-24 | System Health | Pass | M7-10 System Health counters link to their audit rows [passed] (m7.spec.ts:264) | raw JSON output |  |
-| JO-25 | Scheduled jobs | Fail | GitHub Actions Scheduled jobs, last run 2026-12-14T15:32:18Z: failure | raw JSON output | Defect D-4: every recent run of the Scheduled jobs workflow failed because the repository secret DATABASE_URL is not set. |
+| JO-25 | Scheduled jobs | Pass | GitHub Actions Scheduled jobs, last run 2026-12-15T05:53:30Z: success | JO-25-system-health.jpg | Defect D-4 found and fixed: the repository secret DATABASE_URL was missing, so every run failed. After it was added, the run of Dec 15 passed and System Health shows the new run (JO-25-system-health.jpg). |
 | JO-26 | Staff notifications | Pass | S staff notifications: tabs and links to the record [passed] (m8.spec.ts:107) | raw JSON output |  |
 | JO-27 | Admin dashboard | Pass | Dashboards: every role sees its KPI tiles [passed] (m9.spec.ts:73) | raw JSON output |  |
 | JO-28 | Two-sided updates | Pass | JO-28 two-sided: staff payment shows in Ramon's ledger; Ramon's proof shows in Finance queue [passed] (ftp.spec.ts:482) | JO-28-vendor-ledger.jpg, JO-28.jpg |  |
@@ -126,7 +126,7 @@ Automated tests in this run: feature and responsive specs 134 passed, 0 failed, 
 | D-1 | JU-4 | After five wrong passwords the login was blocked, but the user's status stayed Active, so Users & Audit never showed Unlock and the office could not unlock the account early. | The fifth wrong password sets the status to Locked; Unlock is shown for every locked login, including vendors, and clears the failed attempts; a login after the lock window sets the status back to Active (lib/auth.ts, app/api/auth/login/route.ts, app/admin/users/UsersClient.tsx). | Fixed and retested |
 | D-2 | JO-1 | The Billed, Collected and Outstanding totals on Rent & Dues did not change with the charge type filter. | The totals are computed from the filtered rows (app/admin/billing/page.tsx). | Fixed and retested |
 | D-3 | JO-12 | The vendor profile had no Overview, Lease, Permits, Ledger and Activity tabs shown in the design. | Tabs added (app/admin/vendors/[id]/page.tsx). | Fixed and retested |
-| D-4 | JO-25 | The Scheduled jobs workflow fails on every run: the repository secret DATABASE_URL is not set, so the jobs try a local database. | The workflow now stops with a clear message when the secret is missing. The secret itself must be added by the repository owner (Settings, Secrets and variables, Actions). | Open: needs the repository secret |
+| D-4 | JO-25 | The Scheduled jobs workflow fails on every run: the repository secret DATABASE_URL is not set, so the jobs try a local database. | The workflow now stops with a clear message when the secret is missing. The secret itself must be added by the repository owner (Settings, Secrets and variables, Actions). | Fixed |
 
 ## Sign-off
 
@@ -134,4 +134,4 @@ Automated tests in this run: feature and responsive specs 134 passed, 0 failed, 
 | :- | :- | :- | :- | :- | :- | :- |
 | John Kent Molata | 1 | 16 | 0 | 0 | 2026-12-15 | |
 | John Kent Molata | 2 | 29 | 0 | 0 | 2026-12-15 | |
-| Joshua Pielago | 3 | 28 | 1 | 0 | 2026-12-15 | |
+| Joshua Pielago | 3 | 29 | 0 | 0 | 2026-12-15 | |
