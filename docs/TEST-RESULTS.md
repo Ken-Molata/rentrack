@@ -72,8 +72,8 @@ Run: `npx playwright test --trace off` (56 e2e tests across M0–M4 pass togethe
 
 | ID | Result | Note |
 |---|---|---|
-| M4-1 | Pass | /apply shows "1. Create your account", "2. Owner, business and unit", "3. Upload your documents", "4. Review and submit" (plus the "Submitted" stepper item) and the "No codes to enter" box; no OTP, SMS or code field |
-| M4-2 | Pass | Mobile "0917 55" shows "Use an 11-digit number starting with 09, e.g. 0917 555 0143."; Continue disabled with "5 items left to fix"; Show me reveals the other missing fields |
+| M4-1 | Pass | /apply shows "1. Create your account" and the stepper items Account, Owner and business, Documents, Review; no OTP, SMS or email code field, and no "No codes to enter" box (removed by team decision 2026-12-11) |
+| M4-2 | Pass | Mobile "0917 55" shows "Use an 11-digit number starting with 09, e.g. 0917 555 0143."; clicking Continue stays on step 1 and shows every message ("Email is required.", "Password is required."); no items-left counter (removed 2026-12-11) |
 | M4-3 | Pass | TIN 100-200-304-000 shows the "already registered to a vendor account" message |
 | M4-4 | Pass | "John's Coffee" shows the "business name is already registered" message |
 | M4-5 | Pass | TIN 552-552-552-000 shows the generic message on TIN, ID number and registration number; cannot continue; "banned" not on the page or in the check response |
