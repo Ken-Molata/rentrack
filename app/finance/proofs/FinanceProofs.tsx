@@ -89,7 +89,7 @@ export function FinanceProofs({ proofs, holds, selId, holdDays, reasons }: {
           ))}
         </tbody></table></div></section>
 
-      <div style={{ display: "grid", gridTemplateColumns: "minmax(240px,1fr) minmax(0,2.2fr)", gap: 20, alignItems: "start" }}>
+      <div className="fp-split" style={{ display: "grid", gridTemplateColumns: "minmax(240px,1fr) minmax(0,2.2fr)", gap: 20, alignItems: "start" }}>
         <section className="card"><div className="card-h"><h3>Submitted proofs</h3></div>
           <div className="card-b" style={{ display: "flex", flexDirection: "column", gap: 4, padding: 10 }} aria-label="Submitted proofs">
             {proofs.length === 0 && <span className="small muted">No proofs yet.</span>}
@@ -111,7 +111,7 @@ export function FinanceProofs({ proofs, holds, selId, holdDays, reasons }: {
           <section className="card" aria-label="Selected proof"><div className="card-h"><div><h2>{cur.vendor} · {cur.what}</h2>
             <span className="small muted" suppressHydrationWarning>{cur.vid} · sent {stampLabel(cur.sent, now)} · {cur.fileName ?? "receipt"}</span></div>
             <span className={`badge ${LAB[cur.status][1]}`}><span className="dot" />{LAB[cur.status][0]}</span></div>
-            <div className="card-b" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 18 }}>
+            <div className="card-b fp-two" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 18 }}>
               <div style={{ minHeight: 200, borderRadius: 12, gridColumn: "span 2", background: "#F1F5F9", border: "1px dashed #CBD5E1", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 8, color: "#64748B", padding: 16, textAlign: "center" }}>
                 {cur.url && /\.(png|jpe?g)$/i.test(cur.fileName ?? "") ? <img src={cur.url} alt="Receipt" style={{ maxWidth: "100%", maxHeight: 320, objectFit: "contain", borderRadius: 8 }} /> : <Icon name="file" size="xl" />}
                 <b style={{ color: "#334155" }}>Receipt preview</b>

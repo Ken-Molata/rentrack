@@ -311,3 +311,13 @@ a.u:hover{text-decoration:none;filter:brightness(.98)}
 .btn{transition:background .15s,border-color .15s,color .15s}
 @media (max-width:700px){.content{padding:20px 16px}.ph h1{font-size:22px}}
 @media (max-width:640px){.grid2{grid-template-columns:1fr !important}}
+
+/* Responsive fixes from the automated phone/tablet/desktop check (2026-12-15). */
+.content{min-width:0}
+@media (max-width:700px){
+  .toasts{left:12px;right:12px;bottom:12px}
+  .toast{width:auto}
+  .fp-split,.fp-two{grid-template-columns:minmax(0,1fr) !important}
+}
+@media (max-width:900px){.dash-kpis{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.dash-lists{grid-template-columns:minmax(0,1fr) !important}}
+@media (max-width:480px){.dash-kpis{grid-template-columns:minmax(0,1fr) !important}}
