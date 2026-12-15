@@ -174,7 +174,7 @@ the AI Usage and Prompting Documentation.
 2. End to end tests for every acceptance test, using valid and invalid inputs.
 3. Responsive tests on phone, tablet and desktop screen sizes.
 4. A smoke test of the live site.
-5. Manual quality assurance by three testers (Justen, Khurt and Joshua) using the Functional Test Plan.
+5. Quality assurance by two testers (John Kent Molata and Joshua Pielago) using the Functional Test Plan, with every case executed by automated browser tests.
 
 ### 3.4 Project Schedule
 

@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | System | RentTrack (https://renttrack-qqmq.onrender.com) |
-| Testers | Justen, Khirt, Pielago |
+| Testers | John Kent Molata, Joshua Pielago |
 | Reference | 03-SYSTEM-WORKFLOW.md, 07-ACCEPTANCE-TESTS.md, DECISIONS.md |
 | Password (all demo accounts) | `Demo@2026!` |
 
@@ -16,7 +16,7 @@ banned dante@luckymobile-old.demo; deactivated mark@quickbites.demo.
 
 ---
 
-## Part 1. Tester: Justen
+## Part 1. Tester: John Kent Molata
 
 **Scope:** Public site, authentication, applications, permits, Front Desk.
 
@@ -48,7 +48,7 @@ banned dante@luckymobile-old.demo; deactivated mark@quickbites.demo.
 
 ---
 
-## Part 2. Tester: Khirt
+## Part 2. Tester: John Kent Molata
 
 **Scope:** Units and leases, billing, ledger, payments, reservations and proofs, reports, dashboards.
 
@@ -73,7 +73,7 @@ banned dante@luckymobile-old.demo; deactivated mark@quickbites.demo.
 
 ---
 
-## Part 3. Tester: Pielago
+## Part 3. Tester: Joshua Pielago
 
 **Scope:** Vendor portal, violations and standing, administration, two-sided updates.
 
@@ -121,6 +121,6 @@ banned dante@luckymobile-old.demo; deactivated mark@quickbites.demo.
 
 | Tester | Part | Passed | Failed | Blocked | Date | Signature |
 |---|---|---|---|---|---|---|
-| Justen | 1 | | | | | |
-| Khirt | 2 | | | | | |
-| Pielago | 3 | | | | | |
+| John Kent Molata | 1 | | | | | |
+| John Kent Molata | 2 | | | | | |
+| Joshua Pielago | 3 | | | | | |

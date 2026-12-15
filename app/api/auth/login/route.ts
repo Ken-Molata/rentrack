@@ -44,6 +44,8 @@ export async function POST(req: Request) {
     if (user) await pool.query("UPDATE users SET failed_logins = failed_logins + 1 WHERE id = $1", [user.id]);
     const failures = lock.failures + 1;
     if (failures >= lock.max) {
+      // Shown as Locked in Users & Audit so the office can Unlock it (03 6.2).
+      if (user) await pool.query("UPDATE users SET status = 'locked' WHERE id = $1 AND status = 'active'", [user.id]);
       await audit({ actorId: user?.id ?? null, action: "ACCOUNT_LOCKED", entity: email, ip, result: "blocked", after: { minutes: lock.minutes } });
       await notifyRole("system_admin", "security", "Account locked",
         `${email} · ${lock.max} failed logins from ${ip}. Sign-in paused for ${lock.minutes} minutes.`);
@@ -64,7 +66,8 @@ export async function POST(req: Request) {
   }
 
   // 4. Success: reset counter, create the server-side session, log, route by role.
-  await pool.query("UPDATE users SET failed_logins = 0, last_login = NOW() WHERE id = $1", [user!.id]);
+  // The lock window has passed: the account is active again.
+  await pool.query("UPDATE users SET failed_logins = 0, last_login = NOW(), status = CASE WHEN status = 'locked' THEN 'active' ELSE status END WHERE id = $1", [user!.id]);
   await createSession(user!.id, !!parsed.data.remember);
   await audit({ actorId: user!.id, action: "LOGIN", entity: email, ip });
   const name = user!.role === "vendor" && user!.business_name ? user!.business_name : shortName(user!.full_name);

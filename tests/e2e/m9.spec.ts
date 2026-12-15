@@ -86,7 +86,7 @@ test("Reports: tabs render and CSV export is logged", async ({ browser }) => {
     await expect(p.getByRole("table", { name: t })).toBeVisible();
   }
   const res = await p.request.get("/api/reports/occupancy");
-  expect(res.status()).toBe(200);
+  expect(res.status(), await res.text()).toBe(200);
   expect(await res.text()).toContain("Unit,Floor,Type,Status");
   expect((await db("SELECT 1 FROM audit_log WHERE action = 'REPORT_EXPORTED' AND result = 'success'")).length).toBe(1);
 });

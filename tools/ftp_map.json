@@ -1,0 +1,19 @@
+{
+  "JU-1": ["JU-1 ", "M2-1 "], "JU-2": ["JU-2 "], "JU-3": ["M1-1 ", "M1-2 ", "Log out:"], "JU-4": ["M1-5 ", "JU-4 "],
+  "JU-5": ["M1-11 "], "JU-6": ["Office password link", "AC reset password"], "JU-7": ["M1-8 ", "2.7 a vendor opening an admin page"],
+  "JU-8": ["5.6 full application"], "JU-9": ["M4-3, M4-4", "M4-9 "], "JU-10": ["JU-10, JU-11"], "JU-11": ["JU-10, JU-11"],
+  "JU-12": ["JU-10, JU-11"], "JU-13": ["JU-10, JU-11"], "JU-14": ["M4-8 "], "JU-15": ["M4-11 "], "JU-16": ["M4-11 "],
+  "KH-1": ["M8-1 "], "KH-2": ["KH-2 "], "KH-3": ["KH-3 ", "AA vendor contact"], "KH-4": ["Z vendor notifications"],
+  "KH-5": ["M8-2 ", "phone 390x844: juan@johnscoffee.demo"], "KH-6": ["KH-6 ", "M5-2 "], "KH-7": ["KH-7 "], "KH-8": ["M6-3 "],
+  "KH-9": ["M6-1 "], "KH-10": ["M7-9, M7-11", "M7-12 "], "KH-11": ["M7-14 "], "KH-12": ["M4-10 "], "KH-13": ["M4-11 ", "M4-12 "],
+  "KH-14": ["Submitted vs on record"], "KH-15": ["Office Edit details"], "KH-16": ["KH-16 "], "KH-17": ["5.1 upload", "5.3 approve"],
+  "KH-18": ["KH-18 "], "KH-19": ["KH-19 "], "KH-20": ["Dashboards:"], "KH-21": ["KH-21 "], "KH-22": ["KH-22 ", "3.1 add a unit"],
+  "KH-23": ["KH-23 "], "KH-24": ["KH-24 "], "KH-25": ["M2-2 "], "KH-26": ["3.5 leases"], "KH-27": ["3.5 leases"], "KH-28": ["M2-4 "],
+  "KH-29": ["Dashboards:"],
+  "JO-1": ["JO-1 "], "JO-2": ["M3-1 "], "JO-3": ["M3-2 "], "JO-4": ["4.4 record a payment"], "JO-5": ["M3-4 "], "JO-6": ["M3-5 "],
+  "JO-7": ["Export CSV:"], "JO-8": ["M6-5 ", "M6-4 "], "JO-9": ["JO-9 "], "JO-10": ["JO-10 "], "JO-11": ["Dashboards:"],
+  "JO-12": ["JO-12 ", "M9-1 "], "JO-13": ["Office Edit details"], "JO-14": ["JO-14 "], "JO-15": ["M7-7 ", "M7-15 "],
+  "JO-16": ["M7-3 ", "JO-16 "], "JO-17": ["Dashboards:"], "JO-18": ["JO-18 ", "M7-3 "], "JO-19": ["New staff user"],
+  "JO-20": ["JO-20 "], "JO-21": ["JO-21 "], "JO-22": ["M9-4 "], "JO-23": ["Reports:"], "JO-24": ["M7-10 "],
+  "JO-25": ["GITHUB:jobs.yml"], "JO-26": ["S staff notifications"], "JO-27": ["Dashboards:"], "JO-28": ["JO-28 "], "JO-29": ["JO-29 ", "M7-4 "]
+}

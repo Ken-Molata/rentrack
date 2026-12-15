@@ -33,9 +33,10 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ p
     `SELECT a.*, v.business_name FROM (${CHARGE_ALLOC}) a JOIN vendors v ON v.id = a.vendor_id
       WHERE left(a.period, 7) = $2 ORDER BY v.business_name, a.due_date, a.id`, [null, period]);
   const rows = all.filter((r) => !type || r.charge_type === type);
-  const billed = all.reduce((t, r) => t + Number(r.amount), 0);
-  const unpaid = all.reduce((t, r) => t + Number(r.unpaid), 0);
-  const pastDue = new Set(all.filter((r) => Number(r.unpaid) > 0 && r.due_date < today).map((r) => r.vendor_id)).size;
+  // The totals follow the charge type filter (Functional Test Plan JO-1).
+  const billed = rows.reduce((t, r) => t + Number(r.amount), 0);
+  const unpaid = rows.reduce((t, r) => t + Number(r.unpaid), 0);
+  const pastDue = new Set(rows.filter((r) => Number(r.unpaid) > 0 && r.due_date < today).map((r) => r.vendor_id)).size;
   const pct = billed ? Math.round(((billed - unpaid) / billed) * 100) : 0;
   const link = (p: string) => `/admin/billing?period=${p}${type ? `&type=${type}` : ""}`;
 
@@ -50,7 +51,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ p
         <Link className="iconbtn" href={link(shift(period, 1))} aria-label="Next period" style={{ transform: "rotate(-90deg)" }}><Icon name="chevron" /></Link>
         <span className="badge b-blue">Due {shortDate(due, today)} · grace to {shortDate(addDays(due, grace), today)}</span></div>
       <div className="kpis">
-        <div className="card kpi"><span className="label">Billed</span><div className="kpi-val">{pesoWhole(billed)}</div><span className="small muted">{new Set(all.map((r) => r.vendor_id)).size} vendors</span></div>
+        <div className="card kpi"><span className="label">Billed</span><div className="kpi-val">{pesoWhole(billed)}</div><span className="small muted">{new Set(rows.map((r) => r.vendor_id)).size} vendors</span></div>
         <div className="card kpi"><span className="label">Collected</span><div className="kpi-val" style={{ color: "#15803D" }}>{pesoWhole(billed - unpaid)}</div><div className="meter"><i style={{ width: `${pct}%`, background: "#16A34A" }} /></div></div>
         <div className="card kpi"><span className="label">Outstanding</span><div className="kpi-val" style={{ color: "#DC2626" }}>{pesoWhole(unpaid)}</div><span className="small" style={{ color: "#B91C1C" }}>{pastDue} {pastDue === 1 ? "vendor" : "vendors"} past due</span></div>
       </div>

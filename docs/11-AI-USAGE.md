@@ -3,7 +3,7 @@
 **Course:** AI-Driven Software Engineering, BSCS-4A, Naga College Foundation
 **Project:** RentTrack, a vendor and unit management system for a single property office
 **Development period:** December 10 to December 15, 2026
-**Testers:** Justen, Khurt and Joshua
+**Testers:** John Kent Molata and Joshua Pielago
 
 ## Chapter 1. Introduction
 
@@ -137,7 +137,7 @@ ways:
    `docs/10-TESTING-REPORT.md` and `docs/test-evidence/`.
 3. **Live checks.** The group opened the live site after each deployment and reported problems directly (prompts
    15, 18, 21 and 22). A read only smoke test of the live site passed 11 of 11 checks.
-4. **Manual QA.** Justen, Khurt and Joshua carry out the QA Test Plan by hand using the demo accounts.
+4. **Functional Test Plan.** The 74 plan cases were executed by automated browser tests (tests/e2e/ftp.spec.ts and the feature specs linked in tools/ftp_map.json). The run found four defects, three of which were fixed in the app and retested. John Kent Molata and Joshua Pielago review and sign the results in docs/15-FUNCTIONAL-TEST-RESULTS.md.
 5. **Rule checks.** The group compared outputs with the rules in `CLAUDE.md`, for example that the word "banned"
    is never shown to applicants and that no payment method field exists.
 6. **Code review of decisions.** Each change made by the AI is recorded in `docs/DECISIONS.md` with its reason, so

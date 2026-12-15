@@ -52,7 +52,7 @@ w("# RentTrack: Test Scenarios, Test Cases and Results\n")
 w("**Course:** AI-Driven Software Engineering, BSCS-4A, Naga College Foundation")
 w("**Application tested:** RentTrack (local production build and live site https://renttrack-qqmq.onrender.com)")
 w("**Date of final test run:** December 15, 2026")
-w("**Testers:** Justen, Khurt and Joshua\n")
+w("**Testers:** John Kent Molata and Joshua Pielago\n")
 
 w("## 1. Introduction\n")
 w("This document lists the test scenarios and test cases used to check RentTrack, with the expected result, the actual "
@@ -194,7 +194,7 @@ w("All executed test cases passed. The application accepts valid input, refuses 
 
 w("## 10. Sign-off\n")
 w("| Tester | Test scenarios reviewed | Signature | Date |\n|---|---|---|---|")
-w("| Justen | | | |\n| Khurt | | | |\n| Joshua | | | |")
+w("| John Kent Molata | | | |\n| Joshua Pielago | | | |")
 
 open("docs/14-TEST-CASES-AND-RESULTS.md", "w", encoding="utf-8").write("\n".join(L) + "\n")
 print("cases", total, "passed", passed, tot)

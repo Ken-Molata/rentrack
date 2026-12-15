@@ -3,7 +3,7 @@
 **Course:** AI-Driven Software Engineering, BSCS-4A, Naga College Foundation
 **Application tested:** RentTrack (local production build and live site https://renttrack-qqmq.onrender.com)
 **Date of final test run:** December 15, 2026
-**Testers:** Justen, Khurt and Joshua
+**Testers:** John Kent Molata and Joshua Pielago
 
 ## 1. Introduction
 
@@ -320,6 +320,5 @@ All executed test cases passed. The application accepts valid input, refuses inv
 
 | Tester | Test scenarios reviewed | Signature | Date |
 |---|---|---|---|
-| Justen | | | |
-| Khurt | | | |
-| Joshua | | | |
+| John Kent Molata | | | |
+| Joshua Pielago | | | |

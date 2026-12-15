@@ -97,7 +97,7 @@ export function UserActions({ u }: { u: UserRow }) {
         sub={`They open it to set a new password. It expires in ${link.hours} hours and works once.`} />}
       {u.role !== "vendor" && u.status === "active" && <button className="btn btn-ghost btn-sm" type="button" onClick={() => { setTyped(""); setOpen(true); }}>Deactivate</button>}
       {u.role !== "vendor" && u.status === "deactivated" && <button className="btn btn-secondary btn-sm" type="button" onClick={() => run("reactivate")}>Reactivate</button>}
-      {u.role !== "vendor" && u.status === "locked" && <button className="btn btn-secondary btn-sm" type="button" onClick={() => run("unlock")}>Unlock</button>}
+      {u.status === "locked" && <button className="btn btn-secondary btn-sm" type="button" onClick={() => run("unlock")}>Unlock</button>}
       {open && (
         <Modal id={`ud-${u.id}`} title={`Deactivate ${u.full_name}?`} icon="lock" tone="red" onClose={() => setOpen(false)}
           sub="They'll be logged out everywhere and can't sign in. Their history stays in the audit log. You can reactivate later."
