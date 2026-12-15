@@ -43,7 +43,7 @@ Each row is one automated test. *Input* says whether the test feeds correct data
 | Test | Input | Expected result | Actual result | Status |
 |---|---|---|---|---|
 | M0-4 | Valid | M0-4 live labels roll over at midnight without reload | As expected | Pass |
-| — | Invalid | M0 shell: 404 page and design tokens | As expected | Pass |
+| N/A | Invalid | M0 shell: 404 page and design tokens | As expected | Pass |
 
 ### Authentication and access
 
@@ -66,12 +66,12 @@ Each row is one automated test. *Input* says whether the test feeds correct data
 | M1-10 | Valid | M1-10 idle 15 minutes ends the session; logging in returns to the same page | As expected | Pass |
 | M1-10b | Valid | M1-10b the server also ends a session idle for 15 minutes | As expected | Pass |
 | M1-11 | Invalid | M1-11 forgot password: same message for every email, no link for banned | As expected | Pass |
-| — | Valid | AC reset password: rules, sessions revoked, link works once | As expected | Pass |
-| — | Valid | Log out: confirmation, all devices option, toast | As expected | Pass |
-| — | Invalid | 2.7 a vendor opening an admin page gets 403 and it is logged | As expected | Pass |
-| — | Invalid | U change password: wrong current password and success | As expected | Pass |
-| — | Valid | AA vendor contact validation | As expected | Pass |
-| — | Invalid | 2.7 more than 100 requests a minute from one user gets 429 | As expected | Pass |
+| N/A | Valid | AC reset password: rules, sessions revoked, link works once | As expected | Pass |
+| N/A | Valid | Log out: confirmation, all devices option, toast | As expected | Pass |
+| N/A | Invalid | 2.7 a vendor opening an admin page gets 403 and it is logged | As expected | Pass |
+| N/A | Invalid | U change password: wrong current password and success | As expected | Pass |
+| N/A | Valid | AA vendor contact validation | As expected | Pass |
+| N/A | Invalid | 2.7 more than 100 requests a minute from one user gets 429 | As expected | Pass |
 
 ### Units and leases
 
@@ -81,27 +81,27 @@ Each row is one automated test. *Input* says whether the test feeds correct data
 | M2-2 | Invalid | M2-2 assignment conflict is blocked, counted and the unit listed as contested | As expected | Pass |
 | M2-3 | Invalid | M2-3 banned V-066 is not listed and a direct request is refused | As expected | Pass |
 | M2-4 | Valid | M2-4 end V-108's assignment: confirm first, unit Available, balance stays, logged | As expected | Pass |
-| — | Invalid | 3.1 add a unit: field rules, duplicate code, success toast; 3.2 archive | As expected | Pass |
-| — | Invalid | 3.3 manual toggle to Available is blocked while a lease is open | As expected | Pass |
-| — | Valid | 3.5 leases list tabs and renew with overlap check | As expected | Pass |
-| — | Invalid | vendors can't open staff unit pages or call the API | As expected | Pass |
-| — | Invalid | 9.2 lease ending job: 60-day move with notice, and expired leases close | As expected | Pass |
+| N/A | Invalid | 3.1 add a unit: field rules, duplicate code, success toast; 3.2 archive | As expected | Pass |
+| N/A | Invalid | 3.3 manual toggle to Available is blocked while a lease is open | As expected | Pass |
+| N/A | Valid | 3.5 leases list tabs and renew with overlap check | As expected | Pass |
+| N/A | Invalid | vendors can't open staff unit pages or call the API | As expected | Pass |
+| N/A | Invalid | 9.2 lease ending job: 60-day move with notice, and expired leases close | As expected | Pass |
 
 ### Ledger and billing
 
 | Test | Input | Expected result | Actual result | Status |
 |---|---|---|---|---|
 | M3-7 | Valid | M3-7 v_overdue for V-104: November penalty and December rent, with live days_late | As expected | Pass |
-| — | Valid | 7.2 vendor sees only their own statement | As expected | Pass |
+| N/A | Valid | 7.2 vendor sees only their own statement | As expected | Pass |
 | M3-1 | Invalid | M3-1 generate invoices twice: the second run posts nothing | As expected | Pass |
 | M3-2 | Invalid | M3-2 the same charge type twice for one vendor and period is blocked | As expected | Pass |
 | M3-3 | Invalid | M3-3 a payment dated in the future is blocked | As expected | Pass |
 | M3-4 | Invalid | M3-4 duplicate reference is blocked, counted and Finance alerted | As expected | Pass |
-| — | Valid | 4.4 record a payment: toast with new balance, logged | As expected | Pass |
+| N/A | Valid | 4.4 record a payment: toast with new balance, logged | As expected | Pass |
 | M3-5 | Invalid | M3-5 payments can't be edited or deleted; only a reversal with a reason | As expected | Pass |
 | M3-6 | Valid | M3-6 overdue job: V-103 December penalty, Delinquent, one violation; second run adds nothing | As expected | Pass |
-| — | Valid | 4.7 Property Manager sees the ledger read-only | As expected | Pass |
-| — | Invalid | Export CSV: ledger for Finance and PM, payments for Finance only, never for vendors | As expected | Pass |
+| N/A | Valid | 4.7 Property Manager sees the ledger read-only | As expected | Pass |
+| N/A | Invalid | Export CSV: ledger for Finance and PM, payments for Finance only, never for vendors | As expected | Pass |
 
 ### Applications and verification
 
@@ -111,14 +111,14 @@ Each row is one automated test. *Input* says whether the test feeds correct data
 | M4-2 | Invalid | M4-2 invalid mobile: message; Continue shows every message and stays on the step; no counter | As expected | Pass |
 | M4-3, | Valid | M4-3, M4-4, M4-5, M4-6, M4-7 registry check and unit list on step 2 | As expected | Pass |
 | M4-8 | Invalid | M4-8 a too-large file and a .heic file fail on their own; others keep their success | As expected | Pass |
-| — | Valid | 5.6 full application: submit, reference issued, logged in, In review | As expected | Pass |
+| N/A | Valid | 5.6 full application: submit, reference issued, logged in, In review | As expected | Pass |
 | M4-9 | Invalid | M4-9 a direct submit with a banned TIN is blocked with the generic message | As expected | Pass |
 | M4-10 | Valid | M4-10 queue registry check column for the seeded applications | As expected | Pass |
 | M4-11 | Valid | M4-11 send back with a preset reason; applicant re-uploads and resubmits; back in the queue | As expected | Pass |
 | M4-12 | Valid | M4-12 verify: vendor created as Registered; its numbers now count as registered | As expected | Pass |
-| — | Invalid | 5.15 step 8 reject with a reason; the applicant can apply again with the same login | As expected | Pass |
-| — | Valid | RBAC: only Compliance and Admin open applications and files; applicants see only their own | As expected | Pass |
-| — | Valid | Submitted vs on record: staff see the applicant's details beside the matched vendor record | As expected | Pass |
+| N/A | Invalid | 5.15 step 8 reject with a reason; the applicant can apply again with the same login | As expected | Pass |
+| N/A | Valid | RBAC: only Compliance and Admin open applications and files; applicants see only their own | As expected | Pass |
+| N/A | Valid | Submitted vs on record: staff see the applicant's details beside the matched vendor record | As expected | Pass |
 
 ### Permits
 
@@ -128,13 +128,13 @@ Each row is one automated test. *Input* says whether the test feeds correct data
 | M5-2 | Invalid | M5-2 owner name that isn't the verified owner: error under the field, nothing submitted | As expected | Pass |
 | M5-3 | Invalid | M5-3 expiration date today or earlier: already expired | As expected | Pass |
 | M5-4 | Invalid | M5-4 the 11th upload in one hour is blocked; the counter is at the threshold | As expected | Pass |
-| — | Invalid | 5.1 upload: Pending Review, history, notifications; 5.12 checklist; 5.4 reject with reason (M5-5) | As expected | Pass |
+| N/A | Invalid | 5.1 upload: Pending Review, history, notifications; 5.12 checklist; 5.4 reject with reason (M5-5) | As expected | Pass |
 | M5-6 | Invalid | M5-6 third rejected permit in a row flags the vendor for an in-person check | As expected | Pass |
-| — | Valid | 5.3 approve V-104's pending permit with the full checklist; vendor sees it approved | As expected | Pass |
-| — | Valid | 5.12 item 7: mark for city verification keeps it in Pending Review | As expected | Pass |
+| N/A | Valid | 5.3 approve V-104's pending permit with the full checklist; vendor sees it approved | As expected | Pass |
+| N/A | Valid | 5.12 item 7: mark for city verification keeps it in Pending Review | As expected | Pass |
 | M5-7 | Invalid | M5-7 V-108's permit shows Expired; reminders at 30, 7 and 1 days are created once each | As expected | Pass |
 | M5-8 | Valid | M5-8 seeded permit vendors: 80 vendors V-1001 to V-1080, 20 per permit type | As expected | Pass |
-| — | Invalid | RBAC: vendors can't open the review or decide; Property Manager reads only; staff can't upload as a vendor | As expected | Pass |
+| N/A | Invalid | RBAC: vendors can't open the review or decide; Property Manager reads only; staff can't upload as a vendor | As expected | Pass |
 
 ### Reservations and proof of payment
 
@@ -148,7 +148,7 @@ Each row is one automated test. *Input* says whether the test feeds correct data
 | M6-5 | Valid | M6-5 finance accepts Sari-Sari Express's ₱10,000.00 proof | As expected | Pass |
 | M6-5b | Valid | M6-5b the confirmed reservation becomes a lease with that vendor only | As expected | Pass |
 | M6-7 | Invalid | M6-7 rejecting a proof after the hold deadline gives the vendor 24 hours | As expected | Pass |
-| — | Invalid | M6 RBAC: vendors and other staff can't review proofs | As expected | Pass |
+| N/A | Invalid | M6 RBAC: vendors and other staff can't review proofs | As expected | Pass |
 
 ### Violations and standing
 
@@ -168,7 +168,7 @@ Each row is one automated test. *Input* says whether the test feeds correct data
 | M7-14 | Valid | M7-14 a valid dispute is sent; Under dispute; View my dispute shows the steps | As expected | Pass |
 | M7-15 | Valid | M7-15 Property Manager upholds; vendor notified and sees Upheld with the reason | As expected | Pass |
 | M7-10 | Valid | M7-10 System Health counters link to their audit rows | As expected | Pass |
-| — | Invalid | M7 RBAC: vendors, compliance and PM are limited to their own actions | As expected | Pass |
+| N/A | Invalid | M7 RBAC: vendors, compliance and PM are limited to their own actions | As expected | Pass |
 
 ### Vendor portal, notifications, mobile
 
@@ -177,8 +177,8 @@ Each row is one automated test. *Input* says whether the test feeds correct data
 | M8-1 | Valid | M8-1 V-104 dashboard: balance, standing card linking to My Standing, no recommendation | As expected | Pass |
 | M8-1b | Invalid | M8-1b dashboard data comes from the session; other vendors' records are refused | As expected | Pass |
 | M8-2 | Valid | M8-2 the portal at 390 px matches the phone layout | As expected | Pass |
-| — | Valid | Z vendor notifications: tabs, open an item, Mark all as read | As expected | Pass |
-| — | Valid | S staff notifications: tabs and links to the record | As expected | Pass |
+| N/A | Valid | Z vendor notifications: tabs, open an item, Mark all as read | As expected | Pass |
+| N/A | Valid | S staff notifications: tabs and links to the record | As expected | Pass |
 | M8-3 | Valid | M8-3 every status change sends the vendor exactly one notification and writes one audit row | As expected | Pass |
 
 ### Admin modules and dashboards
@@ -189,11 +189,11 @@ Each row is one automated test. *Input* says whether the test feeds correct data
 | M9-2 | Valid | M9-2 V-104 profile shows standing and registry | As expected | Pass |
 | M9-3 | Invalid | M9-3 a deactivated staff email cannot be used for a new user | As expected | Pass |
 | M9-4 | Valid | M9-4 grace days change is saved and audited with before and after | As expected | Pass |
-| — | Valid | Dashboards: every role sees its KPI tiles | As expected | Pass |
-| — | Valid | Reports: tabs render and CSV export is logged | As expected | Pass |
-| — | Valid | Office password link: admin issues it on screen, the vendor sets a new password, old link stops working | As expected | Pass |
-| — | Valid | New staff user: setup link is shown on screen after Create user | As expected | Pass |
-| — | Valid | Office Edit details: PM corrects a vendor, Compliance corrects an open application, both audited | As expected | Pass |
+| N/A | Valid | Dashboards: every role sees its KPI tiles | As expected | Pass |
+| N/A | Valid | Reports: tabs render and CSV export is logged | As expected | Pass |
+| N/A | Valid | Office password link: admin issues it on screen, the vendor sets a new password, old link stops working | As expected | Pass |
+| N/A | Valid | New staff user: setup link is shown on screen after Create user | As expected | Pass |
+| N/A | Valid | Office Edit details: PM corrects a vendor, Compliance corrects an open application, both audited | As expected | Pass |
 
 ## 4. Responsive layout (phone, tablet, desktop)
 

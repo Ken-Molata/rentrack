@@ -59,7 +59,7 @@ cur = None
 for s, mod, title in e2e_func:
     if mod != cur:
         cur = mod; w(f"\n### {MODULE.get(mod, mod)}\n"); w("| Test | Input | Expected result | Actual result | Status |\n|---|---|---|---|---|")
-    tid = title.split(" ")[0] if re.match(r"M\d+-\d+", title) else "—"
+    tid = title.split(" ")[0] if re.match(r"M\d+-\d+", title) else "N/A"
     kind = "Invalid" if NEG.search(title) else "Valid"
     w(f"| {tid} | {kind} | {title.replace('|', '/')} | {'As expected' if s=='✓' else 'Did not match'} | {st(s)} |")
 w("\n## 4. Responsive layout (phone, tablet, desktop)\n")
@@ -70,7 +70,7 @@ w("| Page | Signed in as | Phone 390x844 | Tablet 820x1180 | Desktop 1440x900 | 
 for path, who in paths.items():
     cells = []
     for d in ("phone", "tablet", "desktop"):
-        r = resp.get((d, path)); cells.append("Pass" if r and r["ok"] else ("Fail" if r else "—"))
+        r = resp.get((d, path)); cells.append("Pass" if r and r["ok"] else ("Fail" if r else "N/A"))
     ev = resp[("phone", path)]["file"].replace("docs/", "") if ("phone", path) in resp else ""
     w(f"| `{path}` | {who} | {' | '.join(cells)} | {ev} |")
 w("\n## 5. Live site smoke test\n")
