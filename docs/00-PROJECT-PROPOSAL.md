@@ -5,7 +5,7 @@
 **Course:** AI-Driven Software Engineering, BSCS-4A
 **Institution:** Naga College Foundation
 **Proponents:** John Kent Molata, Joshua Pielago, Francis Rian Padua, Mary Jane Hinayas
-**Adviser:** [Name of the instructor]
+**Adviser:** Marichris Remiter
 **Date:** December 2026
 
 ## Chapter 1. Introduction
