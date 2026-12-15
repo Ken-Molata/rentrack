@@ -24,7 +24,9 @@ export async function lockoutState(email: string, ip: string) {
   const r = await q1<{ n: number; last: string | null; left: number | null }>(
     `WITH ok AS (
        SELECT MAX(created_at) AS t FROM audit_log
-        WHERE action = 'LOGIN' AND entity = $1 AND ip_address = $2
+        WHERE (action = 'LOGIN' AND entity = $1 AND ip_address = $2)
+           -- an office Unlock (03 6.2) clears the lockout from every address
+           OR (action = 'USER_UNLOCKED' AND entity = (SELECT 'user:' || id FROM users WHERE lower(email) = lower($1)))
      ), f AS (
        SELECT created_at FROM audit_log
         WHERE action = 'LOGIN_FAILED' AND entity = $1 AND ip_address = $2
