@@ -171,6 +171,11 @@ def d10():
     body = body.replace('<div class="part"><h2>', '<div><h2 class="brk">')
     return body
 
+def d13():
+    sys.path.insert(0, S)
+    from d13 import d13_md
+    return md_to_html(d13_md())
+
 DOCS = [
     ('01', 'Project Proposal', d01, True),
     ('02', 'Planning and Design Documents', d02, True),
@@ -182,6 +187,7 @@ DOCS = [
     ('08', 'Functional Test Plan and Results', d08, True),
     ('09', 'AI Usage and Prompting Documentation', d09, True),
     ('10', 'System Demonstration', d10, False),
+    ('13', 'UI and UX Design Documents', d13, True),
 ]
 
 def norm(s):
